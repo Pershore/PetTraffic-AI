@@ -1232,3 +1232,5 @@ GitHub API patvirtino, kad Daily-suite run #44119444026 buvo tikras event=schedu
 - **Saugumas:** nebuvo kodo ar viešo turinio pakeitimų, PR merge, Worker deploy, D1 write/migration, DNS, secrets, repository permissions, billing ar ARO Vet pakeitimų.
 
 **Kitas veiksmas:** po 13:20 LT patikrinti vienintelį tos dienos Worker ciklą per /health ir 14:00 verifier; D1 sync lieka blokuotas iki PR #323 saugumo pataisos patvirtinimo ir sujungimo. Kito Daily-suite event=schedule įrodymo laukti atskirai.
+
+- **Live Worker /health 2026-11-29T10:20:23Z – PATIKRINTA:** HTTP 200, `ok=true`, D1 ir Control Core schema connected; heartbeat `site_ok=true`, `site_status=200`, `database_ok=true`. Paskutinis agentų ciklas yra 2026-11-28 (`completed`, 5 AI calls, `error_code=null`), tačiau Control Core `needs_evidence` su 4 spragomis; analytics, technical-seo ir content-review `needs_evidence`, topics `reviewed`. Memory `updated_at=2026-11-28T15:30:20.617Z`. 2026-11-29 ciklas iki 13:20 LT dar LAUKIA; ši patikra jo nepaleidžia ir nekeičia dienos limito.
