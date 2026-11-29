@@ -33,6 +33,8 @@
 - automation-history/reports/history/project-state/latest.md/json rankiniu būdu nekeisti; naujo Control Center snapshot nėra.
 - Nepakeisti main, viešas turinys, Worker production, D1 schema/duomenys, DNS, secrets, permissions, billing ar ARO Vet.
 
+- **Live Worker /health 2026-11-29T10:20:23Z – PATIKRINTA:** HTTP 200, `ok=true`, D1 ir Control Core schema connected; heartbeat `site_ok=true`, `site_status=200`, `database_ok=true`. Paskutinis agentų ciklas yra 2026-11-28 (`completed`, 5 AI calls, `error_code=null`), tačiau Control Core `needs_evidence` su 4 spragomis; analytics, technical-seo ir content-review `needs_evidence`, topics `reviewed`. Memory `updated_at=2026-11-28T15:30:20.617Z`. 2026-11-29 ciklas iki 13:20 LT dar LAUKIA; ši patikra jo nepaleidžia ir nekeičia dienos limito.
+
 ## Nuorodos
 
 - [Daily-suite fallback #46249968578](https://github.com/Pershore/PetTraffic-AI/actions/runs/46249968578)
