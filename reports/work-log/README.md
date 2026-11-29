@@ -1651,3 +1651,6 @@ Kitas veiksmas: tikrinti kitą tikrą Daily-suite `event=schedule`; po jo laukti
 - **SAUGUMAS:** nebuvo main/code/public content/Worker production/D1 write/DNS/secrets/permissions/billing/ARO Vet pakeitimų. Manual dispatch nėra schedule įrodymas.
 
 **Kitas veiksmas:** po 13:20 LT patikrinti /health ir 14:00 verifier; D1 sync lieka blokuotas PR #323 pataisos patvirtinimu.
+
+- **PATIKRINTA – Worker /health 10:20:23Z:** `ok=true`, D1/Control Core connected, site heartbeat HTTP 200 ir DB healthy. Paskutinis agentų ciklas 2026-11-28 completed, 5 calls, `error_code=null`, bet Control Core `needs_evidence` su 4 spragomis; analytics/technical-seo/content-review needs_evidence, topics reviewed; memory updated 2026-11-28T15:30:20.617Z.
+- **LAUKIA – 2026-11-29 AI ciklas:** iki 13:20 LT jo nebuvimas normalus; po šio laiko tikrinti /health ir esamą 14:00 verifier, ciklo nekartoti.
