@@ -1,26 +1,19 @@
 {
   "schema_version": 1,
   "project": "PetTraffic AI",
-  "generated_at": "2026-11-28T15:26:49.601982+00:00",
-  "run_id": "46159894565",
-  "source_commit": "7f0ec51fec27288c9b5bca029dcaad10373b7f49",
+  "generated_at": "2026-11-29T12:20:57.035357+00:00",
+  "run_id": "46261782472",
+  "source_commit": "10392928250cdcbbad60bcb4846d6cd2f77f65f2",
   "overall_status": "needs_attention",
   "last_verified_stage": "Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataskaitoje.",
-  "next_action": "Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (stale). Po 13:20 Lietuvos laiku nėra šiandienos AI agentų ciklo; paskutinis įrašas: 2026-11-27.",
+  "next_action": "Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas (warning). Suplanuotas ciklas nuo 2026-11-29 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-11-28T15:26:02Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
   "verified_processes": [
-    {
-      "name": "GA4, temų radaras ir svetainės stebėjimas",
-      "state": "success",
-      "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/46159838003",
-      "created_at": "2026-11-28T15:26:02Z"
-    },
     {
       "name": "Centrinis valdymo centras",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/46145708221",
-      "created_at": "2026-11-28T12:38:57Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/46159894565",
+      "created_at": "2026-11-28T15:26:42Z"
     },
     {
       "name": "Debesijos read-only užduočių vykdytojas",
@@ -32,28 +25,35 @@
     {
       "name": "Cloudflare Worker + D1",
       "state": "success",
-      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 11 min.",
+      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 5 min.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }
   ],
   "problems": [
     {
+      "name": "GA4, temų radaras ir svetainės stebėjimas",
+      "state": "warning",
+      "detail": "Suplanuotas ciklas nuo 2026-11-29 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-11-28T15:26:02Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/46249968578",
+      "created_at": "2026-11-29T09:58:11Z"
+    },
+    {
+      "name": "Centrinės API sinchronizavimas",
+      "state": "failure",
+      "detail": "Paskutinis paleidimas nepavyko.",
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/46250390418",
+      "created_at": "2026-11-29T10:03:13Z"
+    },
+    {
       "name": "AI agentai + control-core atmintis",
       "state": "stale",
-      "detail": "Po 13:20 Lietuvos laiku nėra šiandienos AI agentų ciklo; paskutinis įrašas: 2026-11-27.",
+      "detail": "Po 13:20 Lietuvos laiku nėra šiandienos AI agentų ciklo; paskutinis įrašas: 2026-11-28.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }
   ],
   "pending_checks": [
-    {
-      "name": "Centrinės API sinchronizavimas",
-      "state": "running",
-      "detail": "Vyksta (in_progress).",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/46159894515",
-      "created_at": "2026-11-28T15:26:41Z"
-    },
     {
       "name": "Lighthouse auditas",
       "state": "waiting",
@@ -65,7 +65,7 @@
   "ai_agent_memory_check": {
     "name": "AI agentai + control-core atmintis",
     "state": "stale",
-    "detail": "Po 13:20 Lietuvos laiku nėra šiandienos AI agentų ciklo; paskutinis įrašas: 2026-11-27.",
+    "detail": "Po 13:20 Lietuvos laiku nėra šiandienos AI agentų ciklo; paskutinis įrašas: 2026-11-28.",
     "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
     "created_at": null
   },
@@ -81,6 +81,12 @@
       "priority": "info",
       "title": "Stebėti Google sitemap apdorojimą",
       "next_action": "Pakartotinai patikrinti kitame cikle; sitemap pakartotinai neteikti, jei jis jau pateiktas."
+    },
+    {
+      "id": "topic-rss-gaps",
+      "priority": "low",
+      "title": "Stebėti tuščias temų RSS užklausas",
+      "next_action": "Patikrinti, ar tai laikinas Google News RSS rezultatų nebuvimas; nekurti temų paklausos išvadų iš šių skaičių."
     },
     {
       "id": "automation-health",
