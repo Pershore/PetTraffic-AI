@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-30",
+  "snapshots": [
+    {
+      "generated_at": "2026-11-30T12:22:45.812039+00:00",
+      "run_id": "46418001990",
+      "recommendations": [
+        {
+          "id": "search-visibility",
+          "priority": "medium",
+          "title": "Patikrinti Google paieškos matomumą",
+          "evidence": "Dviejuose naujausiuose prieinamuose Search Console laikotarpiuose parodymai ir paspaudimai buvo nuliniai.",
+          "next_action": "Patikrinti URL indeksavimo būseną, sitemap apdorojimą ir ar svarbiausi puslapiai prieinami Googlebot.",
+          "status": "monitor"
+        },
+        {
+          "id": "sitemap-processing",
+          "priority": "info",
+          "title": "Stebėti Google sitemap apdorojimą",
+          "evidence": "Search Console nurodo, kad sitemap dar laukia apdorojimo.",
+          "next_action": "Pakartotinai patikrinti kitame cikle; sitemap pakartotinai neteikti, jei jis jau pateiktas.",
+          "status": "monitor"
+        },
+        {
+          "id": "topic-rss-gaps",
+          "priority": "low",
+          "title": "Stebėti tuščias temų RSS užklausas",
+          "evidence": "Tuščių RSS temų užklausų: 2 iš 7.",
+          "next_action": "Patikrinti, ar tai laikinas Google News RSS rezultatų nebuvimas; nekurti temų paklausos išvadų iš šių skaičių.",
+          "status": "monitor"
+        },
+        {
+          "id": "automation-health",
+          "priority": "high",
+          "title": "Pašalinti automatizacijų būklės problemas",
+          "evidence": "GA4, temų radaras ir svetainės stebėjimas: warning; Centrinės API sinchronizavimas: failure; Lighthouse auditas: warning; AI agentai + control-core atmintis: stale",
+          "next_action": "Atidaryti centrinio valdymo GitHub įspėjimą ir taisyti konkretaus proceso klaidą.",
+          "status": "monitor"
+        }
+      ]
+    }
+  ]
+}
