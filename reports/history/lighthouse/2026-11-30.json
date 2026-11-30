@@ -1,0 +1,193 @@
+{
+  "date": "2026-11-30",
+  "snapshots": [
+    {
+      "run_id": "46505542604",
+      "generated_at": "2026-11-30T20:25:49.976880+00:00",
+      "page_count": 10,
+      "pages": [
+        {
+          "page": "cat-diarrhea",
+          "device": "desktop",
+          "path": "/articles/kate-viduriuoja-ka-daryti",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 441.059,
+            "lcp_ms": 591.021,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 441.059
+          }
+        },
+        {
+          "page": "cat-diarrhea",
+          "device": "mobile",
+          "path": "/articles/kate-viduriuoja-ka-daryti",
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 1234.443,
+            "lcp_ms": 2680.351,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 1435.887
+          }
+        },
+        {
+          "page": "cat-emergency",
+          "device": "desktop",
+          "path": "/articles/kate-negali-pasislapinti-skubi-pagalba",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 424.157,
+            "lcp_ms": 663.47,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 424.157
+          }
+        },
+        {
+          "page": "cat-emergency",
+          "device": "mobile",
+          "path": "/articles/kate-negali-pasislapinti-skubi-pagalba",
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 1227.374,
+            "lcp_ms": 2777.092,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 1227.374
+          }
+        },
+        {
+          "page": "dog-diarrhea",
+          "device": "desktop",
+          "path": "/articles/suo-viduriuoja-ka-daryti",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 582.856,
+            "lcp_ms": 612.819,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 582.856
+          }
+        },
+        {
+          "page": "dog-diarrhea",
+          "device": "mobile",
+          "path": "/articles/suo-viduriuoja-ka-daryti",
+          "scores": {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 1251.878,
+            "lcp_ms": 2537.109,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 1303.997
+          }
+        },
+        {
+          "page": "home",
+          "device": "desktop",
+          "path": "/",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 363.089,
+            "lcp_ms": 964.698,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 363.089
+          }
+        },
+        {
+          "page": "home",
+          "device": "mobile",
+          "path": "/",
+          "scores": {
+            "performance": 91,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 1291.738,
+            "lcp_ms": 1607.738,
+            "tbt_ms": 347,
+            "cls": 0,
+            "speed_index_ms": 1587.389
+          }
+        },
+        {
+          "page": "vet-visit",
+          "device": "desktop",
+          "path": "/articles/kada-kreiptis-i-veterinara",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 470.851,
+            "lcp_ms": 623.29,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 470.851
+          }
+        },
+        {
+          "page": "vet-visit",
+          "device": "mobile",
+          "path": "/articles/kada-kreiptis-i-veterinara",
+          "scores": {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 1255.752,
+            "lcp_ms": 2358.336,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 1255.752
+          }
+        }
+      ],
+      "privacy": "Aggregate category scores and Core Web Vitals only; no full audit payloads."
+    }
+  ]
+}
