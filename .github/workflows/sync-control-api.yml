@@ -63,6 +63,8 @@ jobs:
           python-version: "3.x"
       - name: Test event payload builder
         run: python -m unittest discover -s worker/test -p '*_test.py' -v
+      - name: Test owner-bridge and snapshot-sync regressions
+        run: python -m unittest discover -s tests -p 'test_*workflow.py' -v
 
   sync:
     permissions:
