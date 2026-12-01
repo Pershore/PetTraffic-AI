@@ -1,53 +1,48 @@
 {
   "schema_version": 1,
-  "run_id": "45323581220",
-  "generated_at": "2026-11-24T04:02:31.450039+00:00",
+  "run_id": "46609290910",
+  "generated_at": "2026-12-01T08:41:54.160887+00:00",
   "reporting_window_days": 7,
   "analytics": {
     "ga4": {
       "status": "available",
-      "period": "2026-11-16 – 2026-11-22",
-      "baseline_period": "2026-11-09 – 2026-11-15",
-      "generated_at": "2026-11-23T10:42:56.915536+00:00",
+      "period": "2026-11-23 – 2026-11-29",
+      "baseline_period": "2026-11-16 – 2026-11-22",
+      "generated_at": "2026-11-30T19:00:04.751930+00:00",
       "metrics": {
         "active_users": {
-          "current": 2.0,
-          "previous": 7.0,
-          "change": "-71.4 %"
+          "current": 0.0,
+          "previous": 2.0,
+          "change": "-100.0 %"
         },
         "new_users": {
-          "current": 2.0,
-          "previous": 7.0,
-          "change": "-71.4 %"
+          "current": 0.0,
+          "previous": 2.0,
+          "change": "-100.0 %"
         },
         "sessions": {
-          "current": 2.0,
-          "previous": 19.0,
-          "change": "-89.5 %"
+          "current": 0.0,
+          "previous": 2.0,
+          "change": "-100.0 %"
         },
         "page_views": {
-          "current": 2.0,
-          "previous": 82.0,
-          "change": "-97.6 %"
+          "current": 0.0,
+          "previous": 2.0,
+          "change": "-100.0 %"
         },
         "organic_sessions_verified": {
-          "current": 0.0,
+          "current": null,
           "previous": 0.0,
-          "change": "0 %"
+          "change": "nėra palyginimo duomenų"
         }
       },
-      "top_pages": [
-        {
-          "path": "/",
-          "views": 2.0
-        }
-      ]
+      "top_pages": []
     },
     "search_console": {
       "status": "available",
-      "period": "2026-11-14 – 2026-11-20 (duomenys gali vėluoti kelias dienas).",
-      "baseline_period": "2026-11-07 – 2026-11-13 (duomenys gali vėluoti kelias dienas).",
-      "generated_at": "2026-11-23T10:42:56.915536+00:00",
+      "period": "2026-11-21 – 2026-11-27 (duomenys gali vėluoti kelias dienas).",
+      "baseline_period": "2026-11-14 – 2026-11-20 (duomenys gali vėluoti kelias dienas).",
+      "generated_at": "2026-11-30T19:00:04.751930+00:00",
       "metrics": {
         "search_impressions": {
           "current": 0.0,
@@ -128,42 +123,42 @@
   "topics": {
     "source": "Viešų naujienų RSS antraštės; ne Google paieškų apimtis.",
     "days_covered": 7,
-    "latest_at": "2026-11-23T10:42:39.831421+00:00",
-    "unique_article_links_sum": 206,
+    "latest_at": "2026-11-30T18:59:44.924935+00:00",
+    "unique_article_links_sum": 210,
     "topic_counts": {
       "kačių priežiūra": {
-        "current": 56,
-        "previous": 88
+        "current": 55,
+        "previous": 104
       },
       "šunų priežiūra": {
-        "current": 55,
-        "previous": 86
-      },
-      "augintinio sveikata veterinaras": {
-        "current": 52,
-        "previous": 80
+        "current": 53,
+        "previous": 102
       },
       "augintinių mityba": {
-        "current": 48,
-        "previous": 64
+        "current": 52,
+        "previous": 90
+      },
+      "augintinio sveikata veterinaras": {
+        "current": 46,
+        "previous": 97
       },
       "augintinio ženklinimas registravimas Lietuva": {
-        "current": 21,
-        "previous": 45
+        "current": 20,
+        "previous": 40
       },
       "kačių dantų priežiūra": {
-        "current": 7,
-        "previous": 18
+        "current": 5,
+        "previous": 13
       },
       "šunų dantų priežiūra": {
-        "current": 7,
-        "previous": 38
+        "current": 4,
+        "previous": 13
       }
     }
   },
   "lighthouse": {
-    "generated_at": "2026-11-23T14:14:53.078168+00:00",
-    "baseline_at": "2026-11-16T17:14:28.765610+00:00",
+    "generated_at": "2026-11-30T20:25:49.976880+00:00",
+    "baseline_at": "2026-11-23T14:14:53.078168+00:00",
     "pages": [
       {
         "page": "cat-diarrhea",
@@ -188,11 +183,11 @@
           }
         },
         "vitals": {
-          "fcp_ms": 436.026,
-          "lcp_ms": 590.435,
+          "fcp_ms": 441.059,
+          "lcp_ms": 591.021,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 436.026
+          "speed_index_ms": 441.059
         }
       },
       {
@@ -201,7 +196,7 @@
         "path": "/articles/kate-viduriuoja-ka-daryti",
         "scores": {
           "performance": {
-            "current": 99,
+            "current": 96,
             "previous": 99
           },
           "accessibility": {
@@ -218,11 +213,11 @@
           }
         },
         "vitals": {
-          "fcp_ms": 1153.974,
-          "lcp_ms": 2071.78,
+          "fcp_ms": 1234.443,
+          "lcp_ms": 2680.351,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 1153.974
+          "speed_index_ms": 1435.887
         }
       },
       {
@@ -248,11 +243,11 @@
           }
         },
         "vitals": {
-          "fcp_ms": 374.868,
-          "lcp_ms": 632.007,
+          "fcp_ms": 424.157,
+          "lcp_ms": 663.47,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 374.868
+          "speed_index_ms": 424.157
         }
       },
       {
@@ -261,7 +256,7 @@
         "path": "/articles/kate-negali-pasislapinti-skubi-pagalba",
         "scores": {
           "performance": {
-            "current": 98,
+            "current": 96,
             "previous": 98
           },
           "accessibility": {
@@ -278,11 +273,11 @@
           }
         },
         "vitals": {
-          "fcp_ms": 1143.787,
-          "lcp_ms": 2366.341,
+          "fcp_ms": 1227.374,
+          "lcp_ms": 2777.092,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 1143.787
+          "speed_index_ms": 1227.374
         }
       },
       {
@@ -292,7 +287,7 @@
         "scores": {
           "performance": {
             "current": 100,
-            "previous": 86
+            "previous": 100
           },
           "accessibility": {
             "current": 100,
@@ -308,11 +303,11 @@
           }
         },
         "vitals": {
-          "fcp_ms": 364.443,
-          "lcp_ms": 543.686,
+          "fcp_ms": 582.856,
+          "lcp_ms": 612.819,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 364.443
+          "speed_index_ms": 582.856
         }
       },
       {
@@ -321,8 +316,8 @@
         "path": "/articles/suo-viduriuoja-ka-daryti",
         "scores": {
           "performance": {
-            "current": 99,
-            "previous": 55
+            "current": 97,
+            "previous": 99
           },
           "accessibility": {
             "current": 100,
@@ -338,11 +333,11 @@
           }
         },
         "vitals": {
-          "fcp_ms": 1128.329,
-          "lcp_ms": 1905.648,
+          "fcp_ms": 1251.878,
+          "lcp_ms": 2537.109,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 1128.329
+          "speed_index_ms": 1303.997
         }
       },
       {
@@ -351,7 +346,7 @@
         "path": "/",
         "scores": {
           "performance": {
-            "current": 100,
+            "current": 99,
             "previous": 100
           },
           "accessibility": {
@@ -368,11 +363,11 @@
           }
         },
         "vitals": {
-          "fcp_ms": 320.593,
-          "lcp_ms": 491.068,
+          "fcp_ms": 363.089,
+          "lcp_ms": 964.698,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 320.593
+          "speed_index_ms": 363.089
         }
       },
       {
@@ -381,7 +376,7 @@
         "path": "/",
         "scores": {
           "performance": {
-            "current": 100,
+            "current": 91,
             "previous": 100
           },
           "accessibility": {
@@ -398,11 +393,11 @@
           }
         },
         "vitals": {
-          "fcp_ms": 1105.151,
-          "lcp_ms": 1660.12,
-          "tbt_ms": 0,
+          "fcp_ms": 1291.738,
+          "lcp_ms": 1607.738,
+          "tbt_ms": 347,
           "cls": 0,
-          "speed_index_ms": 1105.151
+          "speed_index_ms": 1587.389
         }
       },
       {
@@ -412,7 +407,7 @@
         "scores": {
           "performance": {
             "current": 100,
-            "previous": 55
+            "previous": 100
           },
           "accessibility": {
             "current": 100,
@@ -428,11 +423,11 @@
           }
         },
         "vitals": {
-          "fcp_ms": 499.024,
-          "lcp_ms": 563.316,
+          "fcp_ms": 470.851,
+          "lcp_ms": 623.29,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 499.024
+          "speed_index_ms": 470.851
         }
       },
       {
@@ -441,8 +436,8 @@
         "path": "/articles/kada-kreiptis-i-veterinara",
         "scores": {
           "performance": {
-            "current": 99,
-            "previous": 60
+            "current": 98,
+            "previous": 99
           },
           "accessibility": {
             "current": 100,
@@ -458,42 +453,31 @@
           }
         },
         "vitals": {
-          "fcp_ms": 1094.225,
-          "lcp_ms": 1837.642,
+          "fcp_ms": 1255.752,
+          "lcp_ms": 2358.336,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 1094.225
+          "speed_index_ms": 1255.752
         }
       }
     ]
   },
   "system": {
-    "generated_at": "2026-11-23T14:15:22.492334+00:00",
+    "generated_at": "2026-11-30T20:26:19.637289+00:00",
     "overall_status": "needs_attention",
-    "next_action": "Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (stale). Po 13:20 Lietuvos laiku nėra šiandienos AI agentų ciklo; paskutinis įrašas: 2026-11-22.",
+    "next_action": "Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning). AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.",
     "problems": [
       {
         "name": "AI agentai + control-core atmintis",
-        "state": "stale",
-        "detail": "Po 13:20 Lietuvos laiku nėra šiandienos AI agentų ciklo; paskutinis įrašas: 2026-11-22."
+        "state": "warning",
+        "detail": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4."
       }
     ],
-    "pending_checks": [
-      {
-        "name": "GA4, temų radaras ir svetainės stebėjimas",
-        "state": "waiting",
-        "detail": "Workflow atnaujintas 2026-11-23 13:07 UTC po paskutinio suplanuoto laiko; laukiama kito ciklo."
-      },
-      {
-        "name": "Lighthouse auditas",
-        "state": "waiting",
-        "detail": "Workflow atnaujintas 2026-11-23 14:10 UTC po paskutinio suplanuoto laiko; laukiama kito ciklo."
-      }
-    ],
+    "pending_checks": [],
     "ai_agent_memory_check": {
       "name": "AI agentai + control-core atmintis",
-      "state": "stale",
-      "detail": "Po 13:20 Lietuvos laiku nėra šiandienos AI agentų ciklo; paskutinis įrašas: 2026-11-22.",
+      "state": "warning",
+      "detail": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }
@@ -503,7 +487,7 @@
       "id": "automation-health",
       "priority": "high",
       "title": "Pašalinti automatizacijų būklės problemas",
-      "evidence": "AI agentai + control-core atmintis: stale",
+      "evidence": "AI agentai + control-core atmintis: warning",
       "next_action": "Atidaryti centrinio valdymo GitHub įspėjimą ir taisyti konkretaus proceso klaidą.",
       "status": "monitor"
     },
@@ -513,6 +497,14 @@
       "title": "Patikrinti Google paieškos matomumą",
       "evidence": "Dviejuose naujausiuose prieinamuose Search Console laikotarpiuose parodymai ir paspaudimai buvo nuliniai.",
       "next_action": "Patikrinti URL indeksavimo būseną, sitemap apdorojimą ir ar svarbiausi puslapiai prieinami Googlebot.",
+      "status": "monitor"
+    },
+    {
+      "id": "topic-rss-gaps",
+      "priority": "low",
+      "title": "Stebėti tuščias temų RSS užklausas",
+      "evidence": "Tuščių RSS temų užklausų: 2 iš 7.",
+      "next_action": "Patikrinti, ar tai laikinas Google News RSS rezultatų nebuvimas; nekurti temų paklausos išvadų iš šių skaičių.",
       "status": "monitor"
     },
     {
@@ -528,13 +520,13 @@
     {
       "priority": "high",
       "title": "AI agentai + control-core atmintis",
-      "evidence": "Po 13:20 Lietuvos laiku nėra šiandienos AI agentų ciklo; paskutinis įrašas: 2026-11-22.",
-      "action": "Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (stale). Po 13:20 Lietuvos laiku nėra šiandienos AI agentų ciklo; paskutinis įrašas: 2026-11-22."
+      "evidence": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.",
+      "action": "Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning). AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4."
     },
     {
       "priority": "high",
       "title": "Pašalinti automatizacijų būklės problemas",
-      "evidence": "AI agentai + control-core atmintis: stale",
+      "evidence": "AI agentai + control-core atmintis: warning",
       "action": "Atidaryti centrinio valdymo GitHub įspėjimą ir taisyti konkretaus proceso klaidą."
     },
     {
@@ -545,12 +537,12 @@
     }
   ],
   "coverage": {
-    "analytics_latest": "2026-11-23T10:42:56.915536+00:00",
-    "search_console_latest": "2026-11-23T10:42:56.915536+00:00",
-    "topic_radar_latest": "2026-11-23T10:42:39.831421+00:00",
-    "lighthouse_latest": "2026-11-23T14:14:53.078168+00:00",
-    "control_center_latest": "2026-11-23T14:15:22.492334+00:00",
-    "project_state_latest": "2026-11-23T14:15:22.492334+00:00",
+    "analytics_latest": "2026-11-30T19:00:04.751930+00:00",
+    "search_console_latest": "2026-11-30T19:00:04.751930+00:00",
+    "topic_radar_latest": "2026-11-30T18:59:44.924935+00:00",
+    "lighthouse_latest": "2026-11-30T20:25:49.976880+00:00",
+    "control_center_latest": "2026-11-30T20:26:19.637289+00:00",
+    "project_state_latest": "2026-11-30T20:26:19.637289+00:00",
     "topic_days_covered": 7
   },
   "method": "Deterministic analysis of existing aggregated history; no additional AI/API calls.",
