@@ -19,10 +19,20 @@ class SnapshotSyncWorkflowTests(unittest.TestCase):
         self.assertIn('bridge.status === "in_progress" && bridge.conclusion == null', workflow)
         self.assertIn('bridge.status === "completed" && bridge.conclusion === "success"', workflow)
         self.assertEqual(workflow.count("const validBridge = isVerifiedOwnerBridge(bridge);"), 2)
-        self.assertIn('bridge.actor?.login === "Pershore"', workflow)
-        self.assertIn('String(comment.body || "").trim() === "/pettraffic-run-daily-suite"', workflow)
-        self.assertIn("bridgeAt >= commentAt", workflow)
-        self.assertIn("sourceAt >= bridgeAt", workflow)
+        for expected in (
+            "bridge.workflow_id === 418997808",
+            'bridge.event === "issue_comment"',
+            'bridge.head_branch === "main"',
+            'bridge.actor?.login === "Pershore"',
+            "issueNumber === 145",
+            'String(comment.body || "").trim() === "/pettraffic-run-daily-suite"',
+            'comment.user?.login === "Pershore"',
+            "bridgeAt >= commentAt",
+            "sourceAt >= bridgeAt",
+            "sameDay",
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, workflow)
 
     def test_sync_requires_at_least_one_successful_data_job(self):
         workflow = Path(".github/workflows/sync-control-api.yml").read_text(encoding="utf-8")
