@@ -1,29 +1,48 @@
-# Pet traffic – perdavimas 2026-12-01
+# Pet traffic – perdavimas 2026-12-01 (tęstinė patikra)
 
-## Pirmas neužbaigtas veiksmas
+## Pirmas neužbaigtas veiksmas – PR #323
 
-**PR #323: owner-bridge / D1 child-sync ciklinės priklausomybės pataisa.** 2026-12-01 fallback Daily-suite duomenų rinkimas pavyko, tačiau abiejų D1 sync bandymų provenance validacija atmetė child sync, kol tėvinis bridge dar nebuvo baigęs. PR #323 tebėra DRAFT, 10 commit'ų ahead / 9 behind main, mergeable=false. Pataisa keičia saugumo vartų validaciją, todėl reikia savininko patvirtinimo, branch atnaujinimo, regresijos testų ir pilnų PR check'ų. Jokio merge iki tol.
+**Owner-bridge / D1 child-sync ciklinės priklausomybės pataisa.**
 
-## Šios dienos patvirtinti rezultatai
+- PR: https://github.com/Pershore/PetTraffic-AI/pull/323
+- Galutinis testuotas head: `b400cf64ccce3b4249541f6bde8c90a5b555e72f`; tuo metu base `main` buvo `d3019eae87c13881c650c34eb027d91dc30128ca`.
+- Diff: tik 4 failai (2 workflow + 2 regresijos testai); 0 commitų behind; PR DRAFT/open, mergeable=true.
+- CI: Worker sync 27/27 + owner-bridge/snapshot-sync regresijos 13/13; site-check success; Cloudflare Pages PR preview success. Tai nėra production deploy.
+- Pataisa leidžia child sync validuoti tikslų savininko bridge, kai jis dar `in_progress` (laukiantis child sync) arba jau `completed/success`; išsaugoti workflow ID, owner, issue #145, tikslus komentaras, main ref, laiko seka ir Vilniaus dienos vartai.
+- PR nesujungtas. Ankstesnis leidimas apėmė atnaujinimą ir testus, ne merge. Reikia atskiro konkretaus leidimo.
 
-- Main HEAD: `fd7bc59e7a09794568216454ab8dc411fc06cf9e`; viešo turinio ir source kodo pakeitimų nėra.
-- Daily-suite fallback #46620184347 – success, 3/3 job; 12 URL live check PASS, 20 301 redirectų PASS. Tai tik `workflow_dispatch`, ne `event=schedule` įrodymas.
-- D1 sync #46620331582 ir #46620768508 – failure provenance validacijos etape; jokio D1 write/readback šiam Daily-suite source run. Control Center snapshot sync #46609425525 – success, 2 event write/readback.
-- GA4 2026-11-24–30: 0 aktyvių / naujų naudotojų, sesijų ir pageviews; kanalų TOTAL trūksta. GSC 2026-11-22–28: 0 parodymų/paspaudimų, sitemap apdorojimas laukia, URL Inspection dar nežinomas.
-- Worker /health 09:45Z: paskutinis run 2026-11-30 completed, 5 calls, 4 evidence gaps; 12-01 run missing, todėl iki 13:20 LT WAITING. D1 diagnostics: šiandien nėra analytics/topic snapshot'ų.
-- Lighthouse #46505542604 (11-30) vs #45191443021 (11-23): homepage mobile TBT 0→347 ms, LCP 1660→1608 ms, CLS 0; vieno matavimo svyravimas, nepatvirtinta kodo regresija.
-- Source: keturi gidai turi canonical/title/description/H1/JSON-LD; homepage OG/Twitter image nesutampa; about/privacy neturi OG/JSON-LD; GA4 consent gating patikrintas; ARO Vet pėdsakų nerasta.
+## Schedule vėlavimų auditas
+
+- Daily-suite workflow #418322987 aktyvus, failas yra default `main`; cron: `10 6,8,10,11 * * *` UTC.
+- 2026-11-15–30 užfiksuota 15 tikrų `event=schedule` run'ų; 2026-12-01 tokio run nėra.
+- Kiekvieno istorinio run `created_at` sutampa su `run_started_at`: ilgos runner eilės požymių nėra. Palyginus su paskutiniu dienos cron slotu 11:10 UTC, run sukūrimo vėlavimas buvo 2 val. 41 min. – 7 val. 49 min.; mediana apie 4 val. 24 min.
+- Kitų workflow schedule taip pat atėjo pavėluotai: Lighthouse #46505542604 apie 6 val. 56 min. po paskutinio 13:27 UTC slot; Google API connectivity #46500834307 apie 13 val. po 06:57 UTC; weekly review #46609290910 apie 14 val. 11 min. po pirmadienio 18:30 UTC.
+- GitHub oficiali dokumentacija nurodo, kad `schedule` įvykiai gali vėluoti arba būti praleisti esant Actions apkrovai: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+- Išvada: duomenys labiau rodo schedule įvykių pristatymo vėlavimą GitHub pusėje, o ne runner eilę ar šio workflow YAML klaidą. Tiksli platformos/backend priežastis nepatvirtinta. Manual/push/PR paleidimai nėra schedule įrodymas.
+
+## Worker AI / D1 tikroji blokavimo grandinė
+
+- Worker cron: `20 10,11 * * *` UTC; tikslinis AI laikas – 13:20 Europe/Vilnius. Papildomas heartbeat: kas 15 min.; po 13:20 jis kartoja readiness patikrą.
+- `worker/src/agents.mjs` `shouldRunAgentOrchestration` reikalauja visų keturių tos pačios Vilniaus dienos patikimų snapshot'ų: `analytics_snapshot`, `topic_snapshot`, `control_center_snapshot`, `recommendation_snapshot`. Taip pat tikrina šaltinių kilmę ir tarpusavio run ID sutapimą. Tai fail-closed apsauga nuo AI ciklo be įrodymų.
+- D1 diagnostika #46646402790 (7 SELECT, 0 writes): 2026-12-01 nėra analytics/topic snapshot'ų; Control Center ir recommendation snapshot'ai yra.
+- Owner-approved Daily-suite fallback #46620184347 (workflow_dispatch) surinko duomenis, 3/3 data jobs success, bet child sync #46620331582 ir pakartotinis #46620768508 sustojo provenance validacijoje. OIDC publish, D1 write ir readback neįvyko. Tai paaiškina, kodėl du reikalingi snapshot'ai D1 neatsirado.
+- Worker `/health` 2026-12-01T14:15:13Z: DB ir Control Core schema connected; heartbeat site HTTP 200; paskutinis AI run 2026-11-30, completed, 5 calls, `error_code=null`, bet Control Core `needs_evidence` su 4 spragomis. 2026-12-01 AI run nėra.
+- AI ciklas šiandien neįvyko dėl trūkstamų D1 įrodymų; tai nėra įrodymas, kad Workers AI modelio kvietimai šiandien nepavyko. Nenaudoti rankinio AI paleidimo ir neviršyti 1 ciklo / dieną.
 
 ## Tolimesnė tvarka
 
-1. Tikrinti likusius šiandienos Daily-suite schedule retry (10:10 ir 11:10 UTC); manual fallback jų nepakeičia.
-2. Po tikro schedule sėkmės patikrinti automatinį Control Center `workflow_run` ir D1 readback su konkrečiu source run ID.
-3. Po 13:20 LT tikrinti Worker `/health`: tos pačios Vilniaus dienos run, `started_at` po 13:20, `completed`, 5 AI calls, `error_code=null`, 4 specialistų atsakymai, Control Core sprendimas/evidence_gaps ir memory readback; 14:00 verifier turi patvirtinti tą patį ciklą.
-4. Jei D1 sync ir toliau atmetamas, PR #323 lieka vienintelis techninis blokatorius. Nekeisti owner-bridge saugumo vartų ir nekartoti komentarų iki savininko patvirtinimo.
+1. Gauti atskirą savininko leidimą sujungti patikrintą PR #323.
+2. Po merge patikrinti CI ir production Worker /health; jokio teiginio apie veikimą vien pagal merge.
+3. Jei šiandienos duomenų sync vis dar neatsistatė, tik su leidimu atlikti vieną owner-approved Daily-suite fallback (naujas bridge lifecycle), kad būtų sukurti tos pačios dienos analytics/topic snapshot'ai.
+4. Patikrinti konkretaus source run OIDC, D1 write ir readback; turi sutapti run ID, event kind ir provenance.
+5. Leisti Worker 15 min. heartbeat catch-up automatiškai įvykdyti vieną dienos AI ciklą, kai visi keturi snapshot'ai tinkami. Patikrinti 4 specialistus, 5 AI kvietimus, Control Core sprendimą/evidence gaps, memory_updated_at ir readback.
+6. Issue #145 uždaryti tik po to, kai tas pats ciklas įrodo visą grandinę.
 
-## Ribos
+## Saugumo ir biudžeto ribos
 
-- Jokio ARO Vet, reklamos, affiliate, vaistinės, sekimo ar viešo turinio publikavimo.
-- Nekeisti DNS, Cloudflare production Worker/D1, secrets, permissions, billing ar paskyrų.
-- automation-history `latest.md/json` palikti automatiškai generuojamus.
-- Issue #145 palikti open iki pilno recovery įrodymo.
+- Jokio ARO Vet svetainės, kodo, DNS, paskyrų ar infrastruktūros keitimo.
+- Nekeisti production Worker/D1, DNS, Cloudflare konfigūracijos, secrets, permissions, billing ar paskyrų be atskiro konkretaus leidimo.
+- Jokio mokamo plano / paslaugos; papildomas biudžetas 0 €/mėn.
+- Jokio savavališko shell / sugeneruoto kodo vykdymo, viešo turinio publikavimo ar nesaugaus viešo API.
+- Dashboard ir Control lieka vieši READ-ONLY; `noindex` nėra autentifikacija.
+- automation-history `latest.md/json` automatiškai generuojamus failus palikti nepakeistus.
