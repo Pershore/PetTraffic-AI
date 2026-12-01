@@ -46,3 +46,14 @@
 - Jokio savavališko shell / sugeneruoto kodo vykdymo, viešo turinio publikavimo ar nesaugaus viešo API.
 - Dashboard ir Control lieka vieši READ-ONLY; `noindex` nėra autentifikacija.
 - automation-history `latest.md/json` automatiškai generuojamus failus palikti nepakeistus.
+
+## 2026-12-01 16:33 LT – PR #323 sujungtas, po-merge patikra
+
+- **ATLIKTA:** savininkui aiškiai leidus, PR #323 sujungtas į `main` 2026-12-01T14:32:34Z. Merge commit: `b65b6ed0483cb82f0c32ff83f045759da8f71051`. PR uždarytas kaip merged.
+- **PATIKRINTA:** tikslus merge SHA `b65b6ed...` turi sėkmingus pagrindinės šakos workflow: site-check #46668593287, central Control Center #46668593323 ir automatic work-log #46668593339.
+- **PATIKRINTA:** Cloudflare Pages check ant merge SHA #142717399628 success, tačiau check pateikė hash preview URL `https://2f9b75bc.pettraffic-ai.pages.dev`. Production homepage ir `/control/` atsako; vien ši patikra neįrodo, kad konkretus merge SHA jau aptarnaujamas production URL. PR nepakeitė statinio svetainės turinio failų.
+- **PATIKRINTA:** post-merge Control Center report #46668593323 success; automation-history latest.md sugeneruotas 2026-12-01T14:32:46Z. Jo rankiniu būdu nekeisti.
+- **PATIKRINTA:** Worker `/health` HTTP 200, D1 ir Control Core schema connected; heartbeat 14:30:12Z / site HTTP 200.
+- **NEPATVIRTINTA:** AI ciklas po merge neatsistatė: paskutinis `run_date=2026-11-30`, 5 AI calls, `error_code=null`, Control Core `needs_evidence`, 4 evidence gaps, memory_updated_at 2026-11-30. 2026-12-01 AI ciklo nėra. Issue #145 paliktas open.
+- **NEATLIKTA tyčia:** po merge nepaleistas owner-bridge fallback, nes jis sukelia D1 produkcinius įrašymus. Leidimas sujungti PR nėra atskiras leidimas D1 write / workflow_dispatch / issue_comment veiksmui. D1 readback iš naujo nepatikrintas, nes nebuvo naujo write.
+- **Kitas veiksmas:** gauti konkretų savininko leidimą vienam owner-only Daily-suite fallback per Issue #145, kuris vykdys fiksuotą Daily-suite → child sync → Control Center → Control Center sync grandinę. Po to tikrinti to paties source run provenance, OIDC, D1 write ir readback. Worker 15 min. heartbeat turi automatiškai catch-up atlikti vienintelį tos dienos AI ciklą, kai visi keturi tos pačios Vilniaus dienos snapshot'ai patikimi. Tikrinti 4 specialistus, 5 AI calls, Control Core, evidence gaps ir memory readback. Jei dienos run_date jau yra – nekartoti. Issue #145 neuždaryti, kol visa grandinė neįrodyta.
