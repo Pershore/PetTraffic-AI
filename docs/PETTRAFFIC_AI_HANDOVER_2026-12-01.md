@@ -57,3 +57,18 @@
 - **NEPATVIRTINTA:** AI ciklas po merge neatsistatė: paskutinis `run_date=2026-11-30`, 5 AI calls, `error_code=null`, Control Core `needs_evidence`, 4 evidence gaps, memory_updated_at 2026-11-30. 2026-12-01 AI ciklo nėra. Issue #145 paliktas open.
 - **NEATLIKTA tyčia:** po merge nepaleistas owner-bridge fallback, nes jis sukelia D1 produkcinius įrašymus. Leidimas sujungti PR nėra atskiras leidimas D1 write / workflow_dispatch / issue_comment veiksmui. D1 readback iš naujo nepatikrintas, nes nebuvo naujo write.
 - **Kitas veiksmas:** gauti konkretų savininko leidimą vienam owner-only Daily-suite fallback per Issue #145, kuris vykdys fiksuotą Daily-suite → child sync → Control Center → Control Center sync grandinę. Po to tikrinti to paties source run provenance, OIDC, D1 write ir readback. Worker 15 min. heartbeat turi automatiškai catch-up atlikti vienintelį tos dienos AI ciklą, kai visi keturi tos pačios Vilniaus dienos snapshot'ai patikimi. Tikrinti 4 specialistus, 5 AI calls, Control Core, evidence gaps ir memory readback. Jei dienos run_date jau yra – nekartoti. Issue #145 neuždaryti, kol visa grandinė neįrodyta.
+
+## 2026-12-01 16:35 LT – automatinis post-merge D1 readback patikslinimas
+
+- Po PR merge Control Center push run #46668593323 (event=push, workflow ID 416336983, source run ID 46668593323) automatiškai sukėlė sync run #46668714655 (event=workflow_run, sync workflow ID 416372705).
+- **PATIKRINTA:** sync parsisiuntė pettraffic-control-center artifact #15499815514, paruošė 2 privacy-filtered events, GitHub OIDC autentifikacija pavyko, abi D1 snapshot rašymo operacijos patvirtintos „OK: D1 snapshot write/read verified.“. Tai patvirtina tik Control Center ir recommendation snapshot'us iš to paties Control Center push run, ne analytics/topic snapshot'us.
+- Po sync automatiškai paleista read-only diagnostika #46668771174 (event=workflow_run); 7 SELECT, rows_written=0; artifact #15499302328.
+- **PATIKRINTA pagal diagnostikos artifact #15499302328, 2026-12-01T14:33:42Z:**
+  - control_center_snapshot: 2 įrašai, latest run ID 46668593323;
+  - recommendation_snapshot: 2 įrašai, latest run ID 46668593323;
+  - analytics_snapshot: 0;
+  - topic_snapshot: 0;
+  - AI run missing, 0 AI calls, visi 4 specialistai missing, Control Core missing šiai dienai;
+  - memory present, paskutinį kartą atnaujinta 2026-11-30T19:15:37.477Z.
+- Tai yra realus, automatinis D1 write/readback įrodymas tik dviem duomenų rūšims. Owner-bridge fallback dar nepaleistas; Daily-suite analytics/topic recovery nepatvirtinta. AI ciklas saugiai liko uždarytas dėl dviejų trūkstamų privalomų snapshot'ų.
+- Kitas žingsnis: sulaukti tikro 2026-12-01 Daily-suite event=schedule, jei GitHub jį pristatys pavėluotai. Jei schedule neatsiras, reikės atskiro konkretaus leidimo vienam owner-only fallback per Issue #145, nes jis sukelia papildomus D1 produkcinius įrašymus. Po fallback tikrinti to paties source run provenance ir visų 4 snapshot'ų readback; neviršyti 1 AI ciklo / dieną.
