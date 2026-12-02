@@ -119,3 +119,14 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Saugumas:** main pakeistas tik darbo žurnalo įrašu; PR šaka atnaujinta atskirai. Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet ir viešas turinys nepakeisti.
 
 **Kitas veiksmas:** tęsti read-only cron ir Control Core evidence spragų analizę; PR #328 palikti DRAFT, nesujungti automatiškai.
+
+
+## Galutinė patikra – 2026-12-02 14:50 LT
+
+- **Dokumentai – PATIKRINTA:** `reports/work-log/README.md` main šakoje atnaujintas commit `16ba69ee0dea5096dda782a76febffecf2a9682a`; prieš šį history atnaujinimą perskaitytas history blob SHA `5f26b8f5a792d73201b1fec2ec5d2088522c1537`.
+- **Main – PATIKRINTA:** paskutinis main commit `16ba69ee0dea5096dda782a76febffecf2a9682a`; jo site-check #46884489106 success.
+- **PR #328 – PATIKRINTA:** head `6996f011d66c85184efc75d8d5a54c1a685fedd2`; draft/open, nesujungtas. Head compare prieš dabartinį main: 3 ahead / 1 behind; vienintelis PR failas `docs/PROJECT_MEMORY.md`. Naujo head #46884549984 testai success; Cloudflare Pages success. Jis tapo 1 commit behind tik dėl paskutinio darbo žurnalo įrašo, pridėto po PR šakos sulyginimo. PR paliktas DRAFT.
+- **Control Center – PATIKRINTA pagal artifact #46881126633:** `recovery_confirmed=false`, 4 evidence gaps, Worker/D1 health ir heartbeat toje ataskaitoje success. Artifact senesnis (12:26:53Z), ne realaus laiko būklė.
+- **Schedule – NEIŠSPRĘSTA:** gruodžio 2 d. daily-suite schedule #46792525916 02:06:34Z, nors YAML cron 06:10/08:10/10:10/11:10 UTC; kiti daily-suite schedule event'ai iki šio patikrinimo nerasti. Cron ir settings nekeisti.
+- **Issue #145:** open; neuždarytas.
+- **Saugumas:** tik dokumentacijos PR šaka ir darbo žurnalai; jokio produkcijos, Worker/D1, DNS, secrets, ARO Vet ar viešo turinio pakeitimo.
