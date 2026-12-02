@@ -1842,3 +1842,17 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Saugumas / ribos:** jokio Worker/D1 production, D1 duomenų/schema, DNS, secrets, repository settings, permissions, ARO Vet, viešo turinio ar mokamų paslaugų pakeitimo. Aktyvus techninis laikas NEMATUOTAS.
 
 **Kitas veiksmas:** schedule anomaliją palikti nepatvirtintą, kol atsiras papildomas GitHub įrodymas; PR #328 palikti DRAFT ir prieš review atnaujinti pagal main bei pakartoti CI; parserio pataisą rengti atskirame testuojamame PR. Issue #145 neuždaryti, kol `recovery_confirmed=true`.
+
+
+## 2026-12-02 14:47 LT – PR #328 atnaujinimas ir Control Center artefakto patikra
+
+- **Pradžios protokolas – PATIKRINTA:** šiame etape vėl perskaityti abu privalomi dokumentai iš teisingų šakų. Work-log dabartinis blob SHA prieš šį įrašą: `df96daee43d114489a0b663f76b408eff80862b6`.
+- **PR #328 – ATLIKTA / PATIKRINTA:** saugiai atnaujinta tik PR dokumentacijos šaka `docs/refresh-project-memory-20261202` pagal naujausią main. Sukurtas merge commit `e5d550f81fbb2ee1945c30721b8e67c05d3e9ea6`, tėvai: main `556c023ac72c6724a2afb59163c88e35da260f5c` ir ankstesnis PR head `ace97804d647f1d7885347e4760d3569797bb641`. Compare: 2 commits ahead / 0 behind, vienintelis PR pakeitimas lieka `docs/PROJECT_MEMORY.md` (+16/-6). PR #328 lieka DRAFT/open, nesujungtas.
+- **PR CI – PATIKRINTA:** naujo PR head check'ai: `Validate static website and automation code` #46884373403 – success; Cloudflare Pages – success. Nėra produkcijos pakeitimo; tik PR šaka.
+- **Control Center artefaktas – PATIKRINTA:** run #46881126633 artifact `pettraffic-control-center` perskaitytas. `recovery_confirmed=false`; GA4/temų radaras/site monitoring warning dėl trūkstamo suplanuoto ciklo; AI agentai + control-core memory warning, 4 evidence gaps. Worker + D1 health ir heartbeat toje ataskaitoje buvo success. Ataskaita sukurta 12:26:53Z, todėl jos duomenys yra tos ataskaitos momento, ne dabartinis realaus laiko matavimas.
+- **Rekomendacijų skaičiai – PATIKRINTA, interpretacija atskirta:** `project-state.json` nurodo agentų ciklo recommendation_count=1; atskiras `recommendations.json` turi 4 valdymo rekomendacijas (search visibility, sitemap processing, RSS gaps, automation health). Tai skirtingi laukai / skirtingos apimtys; jų nesuplakiau į vieną skaičių.
+- **Daily-suite schedule – PATIKRINTA, priežastis NEPATVIRTINTA:** dabartinis main YAML turi tik `10 6,8,10,11 * * *` (UTC); gruodžio 2 d. matomas `event=schedule` daily-suite #46792525916 sukurtas/pradėtas 02:06:34Z. Iki 14:45 LT nėra kitų šios daily-suite schedule event'ų. Papildomas #46806578092 yra atskiras Google API connectivity check, ne daily-suite. YAML istorijoje paskutinis daily-suite pakeitimas 2026-11-25; šiandienos 02:06Z event kilmė vis dar neįrodyta. Cron/settings nekeisti, papildomas dispatch neatliktas.
+- **Issue #145 – PATIKRINTA:** tebėra open; jo įspėjimas atitinka trūkstamą suplanuotą ciklą ir AI evidence spragas. Nėra pagrindo uždaryti, nes `recovery_confirmed=false`.
+- **Saugumas / ribos:** main pakeistas tik šiuo darbo žurnalo įrašu; PR šaka atnaujinta neįtraukiant jos į main. Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet ir viešas turinys nepakeisti. Mokamų paslaugų nenaudota.
+
+**Kitas veiksmas:** laukti ir tikrinti kitą tikrą `event=schedule` daily-suite vykdymą, nevertinti rankinių / push / PR run kaip cron įrodymo; tęsti Control Core 4 evidence gaps priežasčių analizę tik iš read-only artefaktų. PR #328 palikti DRAFT.
