@@ -91,3 +91,17 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **PATIKRINTA:** main HEAD dabar `e21f28efc9e7ccfab6742a07bd7dfc2dc0e94571`; po work-log commit automatinis site-check #46883455107 (`push`) baigėsi success per 21 s.
 - **PATIKRINTA:** PR #328 check-runs: `Validate static website and automation code` #46883275493 success; Cloudflare Pages check success. PR #328 lieka DRAFT/open, nesujungtas. Jo base SHA yra ankstesnis main `ebb74d8`, todėl jis dabar atsilieka vienu tik dokumentacijos commit `e21f28e`; prieš bet kokį review/merge reikėtų atnaujinti šaką ir pakartoti CI.
 - **Istorijos atnaujinimas:** šis latest.md priešrašymo blob SHA `127342a99e16a5c04012bade9c476361e8936144`; work-log atskirai atnaujintas tik main šakoje. Šakų paskirtys išlaikytos.
+
+
+## Tęstinis auditas – 2026-12-02 14:44 LT
+
+- **Privalomi dokumentai – PATIKRINTA:** pradžioje perskaityti `reports/history/project-state/latest.md` iš `automation-history` ir `reports/work-log/README.md` iš `main`. Work-log papildytas atskiru main commit `556c023ac72c6724a2afb59163c88e35da260f5c`; šiame atnaujinime šakų paskirtys išlaikytos.
+- **Main – PATIKRINTA:** po įrašo main HEAD yra `556c023ac72c6724a2afb59163c88e35da260f5c`; prieš įrašą buvo `e21f28efc9e7ccfab6742a07bd7dfc2dc0e94571`.
+- **Daily-suite schedule – PATIKRINTA, priežastis NEPATVIRTINTA:** #46792525916 `event=schedule`, success, `created_at=run_started_at=2026-12-02T02:06:34Z`; to paties run SHA ir dabartinio main YAML cron identiškas: `10 6,8,10,11 * * *`. Visi job'ai success (gate 4 s, analytics 33 s, topic-radar 11 s, live-check 17 s). Runner eilė neatitikimo nepaaiškina; Actions/repo schedule nustatymai neskaitomi per dabartinę integraciją. Cron/settings nekeisti, fallback nedispatchintas.
+- **PR #328 – PATIKRINTA:** DRAFT/open, nesujungtas; šaka prieš dabartinį main diverged 1 ahead / 1 behind; vienintelis pakeistas failas `docs/PROJECT_MEMORY.md`. PR CI #46883275493 ir Cloudflare Pages check success, bet po main work-log commit CI nepakartotas. PR paliktas DRAFT.
+- **Content-review parseris – PATIKRINTA:** `worker/src/agents.mjs` `parseResult()` neturi dalinių laukų salvage / bounded deterministic repair; nepavykus JSON parse grąžina `invalid_json`. Testas patvirtina nepilno JSON atmetimą. Šiandienos post-cycle duomenyse invalid payload=0, degraded specialist=0; content-review `insufficient_evidence` yra turinio įrodymų spraga, ne JSON klaida. Worker kodas nekeistas.
+- **Worker / Control Core – PATIKRINTA pagal paskutinį post-cycle artefaktą:** 2026-12-02 AI ciklas completed po 13:20 LT, 5 calls, `error_code=null`, JSON valid, memory present. Control Core `needs_evidence`, 4 evidence gaps, 1 recommendation; `recovery_confirmed=false`. Issue #145 open.
+- **Greičio auditas – PATIKRINTA:** naujų pakeitimų nėra; Daily-suite 43 s prieš palyginamą 11-30 run 41 s, pagerėjimo nėra. Visi job'ai jau lygiagretūs.
+- **Saugumas:** Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir mokamos paslaugos nepakeisti.
+
+**Kitas veiksmas:** schedule anomaliją tirti tik read-only; PR #328 atnaujinti pagal main ir pakartoti CI prieš review; parserio pataisą rengti atskirame testuojamame PR. Issue #145 neuždaryti, kol `recovery_confirmed=true`.
