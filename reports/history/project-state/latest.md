@@ -183,3 +183,15 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **PATIKRINTA:** main work-log commit `5b439e2edaffed29307ecc380c230031e1636660` site-check #46892752728 success; naujas work-log įrašas dar kartą įrašomas po šios patikros.
 - **PATIKRINTA:** PR #329 visi CI checks success, įskaitant Worker npm test, Python testus, static validation, Cloudflare validation ir Cloudflare Pages; deploy skipped. PR nesujungtas.
 - **NEIŠSPRĘSTA:** schedule timestamp neatitikimas ir Control Core 4 evidence gaps; `recovery_confirmed=false`; issue #145 open.
+
+
+## Tęstinis darbas – 2026-12-02 po 15:37 LT
+
+- **PR #331 – ATLIKTA / PARUOŠTA review:** šaka `fix/worker-agent-evidence-coverage-current-main-20261202`, head `9ba78ab22672d88f2b307eac0ca84930fbd24042`. Apjungia content-review evidence išplėtimą, dalinės schemos fail-closed `needs_evidence` žymėjimą ir bounded trailing-comma / balanced-object JSON parserį. Truncated JSON atmetamas. PR #331 DRAFT/open.
+- **PR #331 CI – PATIKRINTA:** Worker Node, Python Worker, static site/automation, Cloudflare validation ir Cloudflare Pages visi success; deploy skipped. Production nepakeista.
+- **PR #329 – UŽDARYTA kaip superseded:** parserio-only PR uždarytas nesujungtas, jo pataisos perkeltos į PR #331, kad nebūtų persidengiančių PR.
+- **PR #328 – LAUKIA:** docs-only DRAFT/open, 3 ahead / 4 behind, tik PROJECT_MEMORY.md. Nejungtas.
+- **Recovery – NEIŠSPRĘSTA:** Daily-suite schedule timestamp neatitikimas nepaaiškintas; Control Core 4 evidence gaps; `recovery_confirmed=false`; issue #145 open. PR #331 dar ne merge/deploy, todėl production problemos nelaikomos sutvarkytomis.
+- **Saugumas:** tik atskira PR šaka ir dokumentacija. Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir billing nepakeisti.
+
+**Kitas veiksmas:** PR #331 žmogaus review; merge/deploy tik po atskiro patvirtinimo. Toliau read-only schedule ir likusių evidence spragų analizė; issue #145 neuždaryti iki `recovery_confirmed=true`.
