@@ -1984,3 +1984,14 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **PATIKRINTA:** dabartiniai pagrindiniai pataisų PR – #333 Worker evidence/parseris ir #334 GA4/GSC missing-data semantika; abu DRAFT/open, visi jų CI check'ai success, nė vienas nesujungtas ar diegtas.
 - **LAUKIA peržiūros:** seni atviri PR #321, #312, #301, #298, #280, #266, #264. Šiame cikle jų neperrašiau, nejungiau ir neuždariau, nes reikalingas atskiras diff/CI/perdengimo įvertinimas.
 - **Main site-check – PATIKRINTA:** po paskutinio main work-log commit #46894373004 success; main HEAD šio įrašo pradžioje `477d1ecd399c6136142a9094f03b8a2f4f1defa4`.
+
+
+## 2026-12-02 15:45 LT – galutinis PR atnaujinimas
+
+- PR #333 ir #334 buvo pakeisti galutinėmis šakomis #335 ir #336, nes main automatiškai gavo papildomą work-log commit. Nauji PR paremti main HEAD, palyginimas: 2 / 4 commits ahead, 0 behind tuo metu.
+- **PR #335 – CI PATIKRINTA:** Node 92/92, Worker Python 27/27, site-check 165 testai, Cloudflare validation success, deploy skipped, snapshot-sync testai success. DRAFT/open.
+- **PR #336 – CI PATIKRINTA:** analytics/history 172 testai, site-check success, Control Center read-only workflow success. DRAFT/open.
+- #333 ir #334 uždaryti kaip pakeisti #335/#336. Jokių merge ar production deploy neatlikta. PR #335 Worker pakeitimai ir PR #336 analytics pataisa lieka laukiančios žmogaus peržiūros.
+- Worker /health paskutinė patikra: ok=true, D1 ir Control Core schema connected; AI ciklas 2026-12-02 completed, 5 calls, error_code=null, Control Core needs_evidence su 4 spragomis. Issue #145 open.
+- Daily-suite schedule anomalija ir privatus dashboard lieka neišspręsti; cron / Cloudflare konfigūracija nekeista. Jokių D1 write, DNS, secrets, ARO Vet, viešo turinio ar billing pakeitimų.
+
