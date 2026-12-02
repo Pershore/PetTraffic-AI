@@ -1865,3 +1865,16 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Naujo head CI – DALINAI PATIKRINTA:** Cloudflare Pages check success. GitHub Actions #46884549984 vyksta; JavaScript, dashboard, HTML/SEO/sitemap, automation compile ir topic-radar testų žingsniai success; `Test analytics history and API behavior` dar in_progress. Kol kas galutinio CI success nepatvirtinu.
 - **Main push CI – PATIKRINTA:** po paskutinio work-log commit #46884489106 baigėsi success.
 - **Saugumas:** pakeista tik PR dokumentacijos šaka ir main darbo žurnalas; PR nejungtas. Produkcija ir Worker/D1 neliečiami.
+
+
+## 2026-12-02 po 14:47 LT – tęstinis GitHub, schedule ir PR auditas
+
+- **Pradžios protokolas – PATIKRINTA:** dar kartą perskaityti `reports/history/project-state/latest.md` iš `automation-history` ir `reports/work-log/README.md` iš `main`; prieš šį įrašą work-log blob SHA `aa64fbea1eebe050acfcd30738100cc824cb4f15`, history blob SHA `939fd46a4ba22a65ba15f1f330ce4542f54bd520`.
+- **Main / site-check – PATIKRINTA:** main HEAD `16ba69ee0dea5096dda782a76febffecf2a9682a`; naujausias site-check #46884617344 (`push`) success, 2026-12-02T12:47:14Z.
+- **PR #328 – PATIKRINTA, paliktas DRAFT:** open, draft=true, merged=false; head `6996f011d66c85184efc75d8d5a54c1a685fedd2`; PR CI #46884549984 success, Cloudflare Pages check ankstesnėje patikroje success. Compare dabartinis main `16ba69e` → PR head: 3 ahead / 1 behind, vienintelis compare failas `docs/PROJECT_MEMORY.md`. PR metadata vis dar pateikia seną base SHA `ebb74d8`, o PR files endpoint papildomai rodo `reports/work-log/README.md` (+40) – šis API vaizdas nesutampa su compare prieš dabartinį main. Dėl šio neatitikimo PR nejungtas ir paliktas DRAFT; prieš review reikalingas GitHub diff/base atsinaujinimo patvirtinimas.
+- **Daily-suite schedule – PATIKRINTA, anomalija neišspręsta:** tikras run #46792525916 turi `event=schedule`, success, `created_at=run_started_at=2026-12-02T02:06:34Z`; YAML cron tebėra `10 6,8,10,11 * * *` UTC. Tai 4 val. ankstesnis įvykis už pirmą deklaruotą 06:10 UTC slotą; runner eilė nepaaiškina, nes sukūrimo ir starto laikai sutampa. Visi suite darbai ankstesnėje logų patikroje success. Kiti schedule įvykiai #46777348785 (site-check, 00:15:56Z) ir #46806578092 (Google API connectivity, 03:59:25Z) nėra Daily-suite įrodymai. Priežastis nepatvirtinta; cron / Actions nustatymai nekeisti, fallback nedispatchintas.
+- **Control Center / Worker / D1 – PATIKRINTA pagal paskutinį post-cycle artefaktą:** #46881126633 success, sugeneruotas 12:26:53Z (14:26:53 LT). Worker AI ciklas po 13:20 LT completed, 5 AI calls, `error_code=null`, JSON valid, memory present. Tačiau Control Core `needs_evidence`, 4 evidence gaps, `recovery_confirmed=false`; artefaktas nėra realaus laiko matavimas. Issue #145 tebėra open.
+- **Veiksmų ribos:** jokio kodo, Worker/D1 production, D1 duomenų/schema, DNS, secrets, repository settings, permissions, ARO Vet, viešo turinio ar mokamų paslaugų pakeitimo. PR #328 nesujungtas.
+- **Aktyvus techninis laikas:** NEMATUOTA.
+
+**Kitas veiksmas:** stebėti kitą tikrą Daily-suite `event=schedule` ir išspręsti cron timestamp kilmę tik pagal papildomus įrodymus; sulyginti PR #328 base/diff rodinius prieš review; Control Core issue #145 palikti open, kol `recovery_confirmed=true`.
