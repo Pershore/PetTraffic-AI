@@ -195,3 +195,15 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Saugumas:** tik atskira PR šaka ir dokumentacija. Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir billing nepakeisti.
 
 **Kitas veiksmas:** PR #331 žmogaus review; merge/deploy tik po atskiro patvirtinimo. Toliau read-only schedule ir likusių evidence spragų analizė; issue #145 neuždaryti iki `recovery_confirmed=true`.
+
+
+## Galutinė projekto būsena – 2026-12-02 po 15:42 LT
+
+- **Main:** `025d3fa4c2c9233252657f138f56a9f710e00721`; paskutinis main site-check #46893832216 success.
+- **PR #333 – PARUOŠTA review:** current-main Worker evidence/content-review ir parserio pataisos; bounded trailing-comma repair, balanced JSON extraction, partial schema → `needs_evidence`, išplėsti puslapių įrodymai. CI visi success, deploy skipped; DRAFT/open.
+- **PR #334 – PARUOŠTA review:** GA4/GSC missing metrics atskiriami nuo aiškaus nulio; „Duomenų nėra“ ir no_data istorija; CI success, read-only control center success; DRAFT/open.
+- **Seni PR:** #329/#330/#331/#332 uždaryti nesujungti kaip superseded. #328 docs-only DRAFT/open ir pasenęs.
+- **Recovery – NEIŠSPRĘSTA:** Daily-suite schedule 02:06:34Z neatitikimas su deklaruotu cron nepaaiškintas; topics paieškos apimtys neprieinamos; `recovery_confirmed=false`; issue #145 open.
+- **Saugumas:** PR #333/#334 nesujungti; production deploy nevyko. Worker/D1, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet ir viešas turinys nepakeisti.
+
+**Kitas veiksmas:** review PR #333/#334; tik po atskiro patvirtinimo merge/deploy. Schedule ir topics evidence tyrimas read-only; issue #145 neuždaryti iki `recovery_confirmed=true`.
