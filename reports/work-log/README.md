@@ -1962,3 +1962,17 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Saugumas:** jokio production deploy, Worker/D1 production pakeitimų, D1 write/schema, DNS, secrets, permissions, billing, ARO Vet ar viešo turinio pakeitimo. Mokamų paslaugų nenaudota.
 
 **Kitas žingsnis:** žmogaus peržiūra PR #333 ir #334. Tik po atskiro leidimo merge / production deploy; po deploy tikrinti kitą leistiną AI ciklą ir naują analytics snapshot. Issue #145 neuždaryti iki recovery_confirmed=true.
+
+
+## 2026-12-02 po 15:42 LT – galutinė PR būklės konsolidacija
+
+- **Dokumentai – PATIKRINTA:** prieš atnaujinimą perskaityti work-log iš `main` (SHA `1eac1ccad74ea0e82ecb69da296a92596ce2d670`) ir latest state iš `automation-history` (SHA `8a9ccef170ddbe49014c54d86f40d2c34fd0469d`).
+- **Main / svetainė – PATIKRINTA:** main HEAD `025d3fa4c2c9233252657f138f56a9f710e00721` (automatinis veiklos žurnalo commit); naujausias pagrindinės šakos site-check #46893832216 success. Tarpinis site-check #46893787437 buvo atšauktas dėl vėlesnių push; galutinis #46893832216 sėkmingas.
+- **PR #333 – PARUOŠTA review:** current-main šaka `fix/worker-agent-evidence-coverage-main-20261202`, head `d082bdeb96715cd6a20faece13c08209cc99548d`, base naujausias main. Apima content-review įrodymų išplėtimą, dalinės JSON schemos saugų `needs_evidence` statusą, bounded trailing-comma repair ir balanced JSON extraction; truncated JSON lieka fail-closed. Visi check'ai success: Worker Node, Python Worker, static validation, Cloudflare validation, Cloudflare Pages; deploy skipped. PR DRAFT/open, nesujungtas.
+- **PR #334 – PARUOŠTA review:** current-main šaka `fix/analytics-missing-data-20261202`, head `1111b63402aa44ca227d931e2af05aa2762e1414`, base naujausias main. GA4/GSC trūkstamas reikšmes saugo kaip unknown/None, aiškiai rodo „Duomenų nėra“, nebesupainioja jų su nuliu ir nepatvirtina nepilnų kanalų sumų. Site-check, analytics/history testai ir read-only automation health – success. PR DRAFT/open, nesujungtas.
+- **Seni bandymai – UŽDARYTA kaip superseded:** PR #329 ir #330 uždaryti nesujungti; PR #331 ir #332 taip pat uždaryti nesujungti. Dabartiniai #333/#334 yra jų current-main versijos; parserio pataisa yra PR #333.
+- **PR #328 – LAUKIA:** senas docs-only DRAFT/open, atsilieka nuo main; tik `docs/PROJECT_MEMORY.md`. Nejungtas.
+- **Likę blokatoriai – NEIŠSPRĘSTA:** Daily-suite schedule ankstyvo `event=schedule` laiko priežastis nepatvirtinta; cron/settings nekeisti. Temų radare nėra patvirtintų paieškos apimčių, todėl negalima išvesti paklausos iš RSS skaičių. Control Core recovery dar nepatvirtintas; issue #145 paliktas open iki `recovery_confirmed=true`.
+- **Saugumas:** nė vienas PR nesujungtas ir production deploy neatliktas. Worker/D1 production, D1 schema/duomenys, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir mokamos paslaugos nepakeistos.
+
+**Kitas veiksmas:** žmogaus review PR #333 ir #334; merge/deploy tik atskirai patvirtinus. Tęsti read-only Daily-suite schedule ir topics evidence tyrimą; issue #145 neuždaryti iki recovery įrodymų.
