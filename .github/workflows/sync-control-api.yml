@@ -161,6 +161,12 @@ jobs:
               const comment = commentResponse.data;
               const daily = dailyResponse.data;
               const dailySync = dailySyncResponse.data;
+              const { data: dailySyncJobsResponse } = await github.rest.actions.listJobsForWorkflowRun({
+                owner, repo, run_id: dailySyncRunId, per_page: 100
+              });
+              const validDailySyncJob = dailySyncJobsResponse.jobs.some(job =>
+                job.name === "sync" && job.conclusion === "success"
+              );
               const issueNumber = Number(String(comment.issue_url || "").match(/\\/issues\\/(\\d+)$/)?.[1] || 0);
               const validBridge = isVerifiedOwnerBridge(bridge);
               const validCommentBase = issueNumber === 145 && comment.user?.login === "Pershore";
@@ -202,7 +208,8 @@ jobs:
               const sameDay = [comment.created_at, bridge.created_at, daily.created_at,
                 dailySync.created_at, run.created_at].every(value => day(value) === day(run.created_at));
               if (!validBridge || !(validDailyFallback || validControlCenterCatchup) ||
-                  !(validDailyFallbackSync || validControlCenterCatchup) || !validSequence || !sameDay) {
+                  !(validDailyFallbackSync || validControlCenterCatchup) || !validDailySyncJob ||
+                  !validSequence || !sameDay) {
                 core.setFailed("Control Center fallback failed owner command, bridge, daily-suite schedule/fallback, D1 sync, or same-day sequence verification.");
                 return;
               }
