@@ -1,12 +1,22 @@
-# Pet traffic – vienintelė kanoninė projekto atmintis
+## Naujausia patikrinta būsena – 2026-12-02 14:36 LT
 
-## 2026-11-25 17:44 LT – PR #317 SUJUNGTAS; D1 readback PATIKRINTA
+- **Main – PATIKRINTA:** HEAD `ebb74d807b4add670796226bd4c1a57c62b05cc5`; paskutinis commit tik papildo darbo žurnalą. Šios sesijos pradžioje perskaityti `automation-history/reports/history/project-state/latest.md` ir `main/reports/work-log/README.md` teisingose šakose.
+- **Daily-suite schedule – PATIKRINTA su neišspręstu laiko neatitikimu:** run #46792525916 turi `event=schedule`, success, sukurtas ir pradėtas 2026-12-02T02:06:34Z. Jo `head_sha=355b3e020d2d7dd002236fb2917c21886f11c0cf`; to SHA `.github/workflows/daily-suite.yml` deklaruoja `10 6,8,10,11 * * *`. Gate, analytics, topic-radar ir live-check job'ai success. Run sukurtas ir pradėtas tuo pačiu laiku, todėl runner eilės laukimas nepaaiškina neatitikimo. Priežastis nepatvirtinta; Actions/repository schedule nustatymai per dabartinę integraciją neskaitomi. Vėlesni retry po pirmo sėkmingo tos pačios Vilniaus dienos schedule pagal gate sąmoningai praleidžiami. Nekeičiau cron ir nedispatchinau fallback.
+- **Control Center / D1 – PATIKRINTA:** automatinis Control Center #46792626087 suveikė per `workflow_run`; post-cycle Control Center #46881126633 success. Daily-suite sync #46792625982 ir Control Center sync #46792693127 sėkmingi; abu patvirtino D1 write/readback. Read-only diagnostika #46881569391 success, 7 SELECT, `rows_written=0`.
+- **Worker / AI – PATIKRINTA pagal privalomus vartus:** 2026-12-02 ciklas prasidėjo 2026-12-02T11:20:24.360Z (13:20:24 LT), baigėsi 11:20:40.826Z; `status=completed`, `ai_calls=5`, `error_code=null`, JSON `valid_object`, 4 specialistai, degraded=0, invalid event payload=0. D1 memory present ir atnaujinta 11:20:40.545Z. Control Core `needs_evidence`, 4 evidence gaps, 1 rekomendacija; `recovery_confirmed=false`. AI ciklas PATIKRINTA, pilnas recovery – NEPATVIRTINTA.
+- **Specialistų įrodymų spragos:** analytics – `other`; topics – `search_volume_not_available`; content-review – `insufficient_evidence`; technical-seo – 0 spragų. Content-review `model_output_invalid_json` šiame cikle nepasikartojo. Parserio dalinių rezultatų išsaugojimo / riboto deterministic repair trūkumas lieka galimas patobulinimas, bet šiame cikle kodo nekeičiau.
+- **Našumas – PATIKRINTA:** Daily-suite 43 s, palyginamas 2026-11-30 run 41 s – pagerėjimo nėra. Analytics job ~30,8 s; testai ~10,4 s; Google priklausomybių diegimas ~6,0 s; GA4/GSC report ~9,1 s; topic-radar ~8,1 s; live-check ~15,4 s; Control Center #46792626087 ~29 s; sync 19 s / 12 s. Daily-suite darbai jau lygiagretūs. Vieno vykdymo matavimai neįrodo ilgalaikio greičio pokyčio.
+- **PR / issue – PATIKRINTA:** 9 atviri PR (#321, #312, #306, #301, #298, #280, #267, #266, #264); nė vieno neatnaujinau ar nejungiau. Issue #145 lieka open; `recovery_confirmed=false`.
+- **Saugumo ribos:** nekeista Worker/D1 production, D1 schema/duomenys, DNS, secrets, permissions, repository settings, ARO Vet, viešas turinys ar mokamos paslaugos. Jokio naujo PR ar kodo pakeitimo.
 
-- PR #317 merge commit: `965211559188d9431aa23a36ec4bc261c7923f5d`. CI #45647812284 success (31 agent tests, 162 total); post-merge site-check #45648122394, Control Center #45648122205, sync #45648218345 ir read-only diagnostics #45648273924 success.
-- D1 artefaktas #15038422317 (15:43:03Z, SELECT-only): 2026-11-25 agent run missing / 0 AI calls; 4 specialist reports missing; Control Core missing; memory present, updated 2026-11-24T17:45:24Z; analytics/topic snapshots tik iš manual #45589661930; rows_written=0.
-- Worker health HTTP 200; D1 ir Control Core schema connected; heartbeat 15:30Z, site 200. AI recovery NEPATVIRTINTA; paskutinis orchestration run 2026-11-24 completed, 5 calls, Control Core needs_evidence / 5 gaps.
-- Naujas owner-bridge fallback po pataisos nebuvo paleistas. Jam reikia atskiro aiškaus leidimo; prieš paleidimą dar kartą tikrinti D1 run_date. Issue #145 open; produkcinė Worker/D1, DNS, secrets, ARO Vet ir turinys nepakeisti.
+### Kiti veiksmai
 
+1. Toliau tik read-only tirti, kodėl Daily-suite `event=schedule` run sukurtas 02:06:34Z, nors to paties run SHA YAML turi 06:10/08:10/10:10/11:10 UTC. Nepakeisti cron spėliojant; jei reikia Actions aktyvumo nustatymų, vienintelis blokatorius – dabartinė GitHub integracija jų neatskleidžia.
+2. Sumažinti Control Core evidence gaps tik remiantis patikimais šaltiniais; nekurti keyword volume iš RSS.
+3. Parserio patobulinimą svarstyti atskirame mažame PR su testais: quote-aware balanced-object nuskaitymas, vienas deterministic trailing-comma/formatavimo taisymo bandymas, lauko validacija ir patikimų dalinių rezultatų išsaugojimas; be papildomo AI kvietimo.
+4. Issue #145 neuždaryti, kol tikras schedule, automatinis Control Center, Worker AI, D1 memory ir `recovery_confirmed=true` bus patvirtinti.
+
+**Aktyvus techninis darbas:** NEMATUOTA.
 
 ## 2026-11-25 – owner-bridge dubliavimo filtro pataisa (PR #317 DRAFT; CI PATIKRINTA)
 
