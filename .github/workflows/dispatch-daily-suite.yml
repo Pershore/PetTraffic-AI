@@ -387,6 +387,14 @@ jobs:
                 core.setFailed("No successful D1 readback sync is linked to today's scheduled Daily-suite run. Control Center sync was not started.");
                 return;
               }
+              const dailySyncJobs = (await github.rest.actions.listJobsForWorkflowRun({
+                owner, repo, run_id: dailySync.id, per_page: 100
+              })).data.jobs;
+              if (!dailySyncJobs.some(job => job.name === "sync" && job.conclusion === "success")) {
+                core.setFailed("Daily-suite D1 sync #" + dailySync.id +
+                  " has no successful OIDC write/readback job; Control Center sync was not started.");
+                return;
+              }
 
               const { data: data } = await github.rest.actions.listWorkflowRuns({
                 owner, repo, workflow_id, branch: "main", per_page: 100
