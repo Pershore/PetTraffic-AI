@@ -1932,3 +1932,19 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Saugumas:** pakeitimai tik PR šakoje; production Worker, D1 schema/duomenys, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir mokamos paslaugos nepakeistos.
 
 **Kitas veiksmas:** žmogaus review PR #331; tik atskirai patvirtinus merge/deploy. Toliau read-only tirti Daily-suite schedule, analytics/topics/coordinator evidence spragas; issue #145 palikti open iki `recovery_confirmed=true`.
+
+
+## 2026-12-02 15:30 LT – pilna techninė patikra ir dvi testuotos pataisos
+
+- **Sesijos startas – PATIKRINTA:** perskaityti AGENTS.md, docs/SESSION_START.md, docs/PROJECT_MEMORY.md, naujausias docs/PETTRAFFIC_AI_HANDOVER_2026-12-02.md, main/reports/work-log/README.md ir automation-history/reports/history/project-state/latest.md/json teisingose šakose. Pradinis main HEAD ef5844de1364d7cbf812ade6fc4bb492a923957f.
+- **Live infrastruktūra – PATIKRINTA:** Worker /health 13:30:13Z: ok=true, database connected, Control Core schema connected, heartbeat site HTTP 200. Svetainė, dashboard, control, sitemap ir robots.txt HTTP 200.
+- **AI / atmintis – PATIKRINTA:** 2026-12-02 ciklas 11:20:24Z–11:20:40Z (13:20 LT), completed, 5 AI calls, error_code=null, JSON valid, D1 memory present / updated 11:20:40.545Z. Control Core needs_evidence, 4 evidence gaps, 1 recommendation; specialistai analytics/content-review needs_evidence, topics/technical-seo reviewed; recovery_confirmed=false. D1 read-only diagnostika #46881569391: 7 SELECT, rows_written=0. Issue #145 paliktas open.
+- **PR #331 – ATLIKTA šakoje / CI PATIKRINTA:** current-main draft PR dėl Worker turinio eksperto įrodymų (iki 1 150 simbolių, headings, išorinių šaltinių domenai, pabaigos perspėjimas) ir nepilno JSON laukų saugaus išsaugojimo su needs_evidence. CI run #46892989574: Node 89/89, Worker Python 27/27, Cloudflare validation success, deploy skipped; site-check #46892989527 success. PR #330 ir #306 uždaryti kaip pakeisti #331. #331 nesujungtas, produkcija nepakeista.
+- **PR #332 – ATLIKTA šakoje / CI PATIKRINTA:** GA4/GSC tušti / trūkstami metric laukai nebepaverčiami nuliais; tik aiškus API nulis lieka nuliu; history įrašo no_data. Site-check #46893300121 success, analytics/history testai 172/172, Control Center run #46893299983 success. PR #267 uždarytas kaip pakeistas #332. PR #332 nesujungtas, naujas analytics snapshot dar neatliktas.
+- **Schedule – NEPATVIRTINTA priežastis:** daily-suite #46792525916 event=schedule, success, created_at=run_started_at=02:06:34Z; to paties run SHA YAML cron 10 6,8,10,11 * * *. Gate logas patvirtina, kad tą dieną dar nebuvo ankstesnio sėkmingo schedule, bet cron išraiškos nepateikia. GitHub Actions / repository schedule nustatymai per integraciją neskaitomi. Cron nekeistas, fallback nedispatchintas. Lighthouse paskutinis žinomas schedule #46505542604 (2026-11-30), laiko anomalija neišspręsta.
+- **Dashboard / Issue #248 – PATIKRINTA:** vieši /dashboard/ ir /control/ HTTP 200, READ-ONLY. Privatus autentifikuotas valdymas neįgyvendintas; Issue #248 open. Jokio viešo write API ar Cloudflare Access pakeitimo.
+- **Analitika / SEO – NEPATVIRTINTA:** ankstesnėse GA4 ataskaitose rodyti nuliai gali būti neteisingai suformuoti iš tuščių API eilučių; iki PR #332 merge ir naujo snapshot nelaikyti jų patvirtintais. GSC sitemap apdorojimas / URL indeksavimas vis dar nepatvirtinti. RSS temų kiekiai nėra search volume.
+- **Saugumas:** jokio production deploy, Worker/D1 production, D1 write/schema, DNS, secrets, repository settings, permissions, billing, ARO Vet ar viešo turinio pakeitimo. automation-history/latest.md/json neperrašyti, nes jie automatiškai generuojami. Mokamų paslaugų nenaudota.
+
+**Kitas žingsnis:** peržiūrėti PR #331/#332; tik po atskiro patvirtinimo sujungti / diegti; po diegimo patikrinti kitą leistiną AI ciklą ir naują analytics snapshot. Issue #145 neuždaryti iki recovery_confirmed=true; cron nekeisti be įrodymų.
+
