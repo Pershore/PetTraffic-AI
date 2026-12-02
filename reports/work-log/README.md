@@ -1897,3 +1897,17 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Saugumas:** tik read-only analizė ir darbo žurnalas. Worker kodas, D1, production, DNS, secrets, ARO Vet, viešas turinys ir mokamos paslaugos nepakeistos.
 
 **Kitas veiksmas:** spręsti spragas tik su konkrečiais duomenų įrodymais; tikrinti kitą tikrą `event=schedule`; PR #328 laikyti DRAFT; issue #145 neuždaryti, kol `recovery_confirmed=true`.
+
+
+## 2026-12-02 po 15:32 LT – Worker JSON parserio pataisa ir CI
+
+- **Pradžios protokolas – PATIKRINTA:** prieš darbą perskaitytas `reports/history/project-state/latest.md` iš `automation-history`, po to `reports/work-log/README.md` iš `main`. Prieš šį įrašą work-log blob SHA `0aa4d145980c4c5bfafad51f0ef9d3716a8788f3`; history blob SHA `53b0117854e69e403c85780b5e7a3bb03f30a688`.
+- **Main / svetainė – PATIKRINTA:** main HEAD `b24003a1bbca3a2d64ab20a54c26fc41561d21f4`; paskutinis main site-check #46885688834 (`push`) success, 16 s. Static JS, HTML/links/SEO/sitemap, automation compile, topic-radar ir analytics/history/API patikros sėkmingos.
+- **Worker parserio pataisa – ATLIKTA PR šakoje:** sukurta `fix/worker-json-trailing-comma-repair-20261202`; PR #329 https://github.com/Pershore/PetTraffic-AI/pull/329, head `cfdccb097a8d4dca61fde7835fce3e2bf98eb2a0`. `worker/src/agents.mjs` dabar ribotai šalina tik JSON trailing commas už stringų ribų ir ištraukia pirmą subalansuotą JSON objektą, gerbdamas kabutes/escape. Nepilnas/truncated JSON ir toliau atmetamas; daliniai nevalidūs laukai neišsaugomi. Pakeisti 2 failai, PR 3 commits ahead / 0 behind main.
+- **Regresijos testai – PATIKRINTA:** pridėti testai trailing comma objektuose/masyvuose, kablelių ir skliaustų tekstuose, JSON su papildomu tekstu ir kabutėse esančiais riestiniais skliaustais. PR #329 CI visi success: Worker `npm test`, Python Worker testai, static website/automation validacija, Cloudflare token/resource validation ir Cloudflare Pages check. Deploy job praleistas; produkcija nepakeista.
+- **PR #329 būsena – LAUKIA:** DRAFT/open, nesujungtas ir neįdiegtas. Reikalinga žmogaus peržiūra prieš merge/deploy.
+- **PR #328 – PATIKRINTA:** senas docs-only PR lieka DRAFT/open; jo base SHA pasenęs, compare prieš main rodo 3 ahead / 4 behind, vienintelis failas `docs/PROJECT_MEMORY.md`. Šiame cikle jo neperrašiau ir nejungiau.
+- **Issue #145 / likusios problemos – NEIŠSPRĘSTA:** Daily-suite schedule timestamp neatitikimo priežastis vis dar nepatvirtinta; Control Core turi 4 evidence gaps ir `recovery_confirmed=false`. Issue #145 paliktas open. GA4/temų paieškos apimčių/turinio įrodymų spragų negalima laikyti išspręstomis parserio pataisa.
+- **Saugumas:** pakeitimai tik atskiroje PR šakoje ir darbo žurnale. Worker production, D1 duomenys/schema, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir mokamos paslaugos nepakeistos.
+
+**Kitas veiksmas:** atlikti PR #329 žmogaus peržiūrą; tik po atskiro patvirtinimo svarstyti merge ir atskirą Worker deploy. Toliau read-only tirti Daily-suite schedule ir 4 evidence gaps; issue #145 neuždaryti iki `recovery_confirmed=true`.
