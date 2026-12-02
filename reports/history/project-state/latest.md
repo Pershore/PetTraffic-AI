@@ -84,3 +84,10 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Saugumas:** Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir mokamos paslaugos nepakeisti.
 
 **Kitas veiksmas:** toliau tirti schedule laiko kilmę tik read-only; PR #328 palikti DRAFT; issue #145 neuždaryti, kol `recovery_confirmed=true`.
+
+
+### Galutinė patikra po darbo žurnalo commit – 2026-12-02 14:41 LT
+
+- **PATIKRINTA:** main HEAD dabar `e21f28efc9e7ccfab6742a07bd7dfc2dc0e94571`; po work-log commit automatinis site-check #46883455107 (`push`) baigėsi success per 21 s.
+- **PATIKRINTA:** PR #328 check-runs: `Validate static website and automation code` #46883275493 success; Cloudflare Pages check success. PR #328 lieka DRAFT/open, nesujungtas. Jo base SHA yra ankstesnis main `ebb74d8`, todėl jis dabar atsilieka vienu tik dokumentacijos commit `e21f28e`; prieš bet kokį review/merge reikėtų atnaujinti šaką ir pakartoti CI.
+- **Istorijos atnaujinimas:** šis latest.md priešrašymo blob SHA `127342a99e16a5c04012bade9c476361e8936144`; work-log atskirai atnaujintas tik main šakoje. Šakų paskirtys išlaikytos.
