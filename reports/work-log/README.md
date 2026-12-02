@@ -16,6 +16,18 @@ Paskirtis: fiksuoti atliktus darbus, jų trukmę, patikrinimus ir sprendimus, ka
 
 ## Darbo įrašai
 
+### 2026-12-02 18:43 LT – PR #339 D1 provenance patikros sustiprinimas
+
+- **PATIKRINTA prieš pakeitimą:** privalomi sesijos dokumentai ir istorija perskaityti; main HEAD `cf034757d7cb07307c9a80c8d73de6de3e526320`; automation-history latest snapshot sugeneruotas 15:56:50Z; Issue #145 ir #248 atviri. PR #339 atidarytas DRAFT, šaka buvo 5 commits ahead / 0 behind.
+- **Kodo peržiūra:** rasta spraga – Control Center catch-up grandinė tikrino Daily-suite D1 sync workflow bendrą `success`, bet nepatikrino, kad jo `sync` job tikrai įvykdytas. Vien workflow `success` gali neįrodyti D1 write/readback, jei job buvo praleistas.
+- **ATLIKTA PR #339 šakoje** `fix/control-center-d1-sync-provenance-20261202`: dispatcher dabar reikalauja sėkmingo Daily-suite D1 `sync` job; OIDC child validator tą patį tikrina pagal tikslų daily-suite sync run; pridėtos regresijos patikros `tests/test_dispatch_bridge_workflow.py` ir `worker/test/sync_workflow_test.py`. Pakeitimų commit'ai: `3f833cbe4e888e682f506b451c30a462f8a14c4d`, `657cdf714571014eba1cc2c4c7b7fb70c9eb97f5`, `5dde2167ce6f94797879a4048b05906400e114d4`, `4203b3895687b0b8fbabad524b691470b2cfa8b1`.
+- **PR #339 būsena:** DRAFT/open, head `4203b3895687b0b8fbabad524b691470b2cfa8b1`, palyginimas su main 9 ahead / 0 behind. GitHub Actions run ir combined status naujausiam head negrąžino patikrų; CI lieka NEPATVIRTINTA. Cloudflare Pages bot komentaras patvirtino preview ankstesniam commit `6b2e7ab`, bet ne naujausiam head. PR paliktas nesujungtas.
+- **Gyva sistema:** paskutinis anksčiau patvirtintas Worker /health 15:45:12Z buvo HTTP 200, D1 ir Control Core connected, heartbeat/site 200. Šioje sesijoje naujo gyvo health patvirtinimo gauti nepavyko: tiesioginė web prieiga neprieinama, Firecrawl užklausa atmesta dėl išnaudotų kreditų. Todėl naujo live health rezultato nežymėti PATIKRINTA.
+- **AI / atmintis:** 2026-12-02 vienintelis ciklas completed / 5 calls / error_code=null, bet Control Core needs_evidence su 4 spragomis; recovery_confirmed=false. Dienos ciklo nekartoti. Kitas tikrinimas – 2026-12-03 13:20 LT ir po jo 14:00 verifier; Issue #145 paliktas open.
+- **Saugumas:** nebuvo production workflow dispatch, Worker/D1 pakeitimų ar D1 write, DNS, secrets, permissions, billing, ARO Vet ar viešo turinio pakeitimų. automation-history latest.md/json rankiniu būdu nekeisti.
+
+Aktyvaus darbo trukmė: NEMATUOTA.
+
 ### 2026-12-02 16:27 LT – PR #335 sujungimas ir Worker production deploy
 
 - **PATIKRINTA prieš pakeitimą:** privalomi sesijos dokumentai ir istorija perskaityti. Main prieš merge: `bf1832297d00aa00b6e78aa466c0d79b2183dc0c`. PR #335 buvo atnaujintas kaip merge commit be force-push; palyginimas su main: 4 commits ahead, 0 behind, tik `worker/src/agents.mjs` ir `worker/test/agents.test.mjs`.
