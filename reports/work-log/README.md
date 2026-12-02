@@ -1950,3 +1950,15 @@ Aktyvus techninis darbas: NEMATUOTA.
 
 **Kitas žingsnis:** peržiūrėti PR #331/#332; tik po atskiro patvirtinimo sujungti / diegti; po diegimo patikrinti kitą leistiną AI ciklą ir naują analytics snapshot. Issue #145 neuždaryti iki recovery_confirmed=true; cron nekeisti be įrodymų.
 
+
+## 2026-12-02 15:40 LT – current-main PR šakų atnaujinimas ir galutinė CI patikra
+
+- **PR #333 – PARUOŠTA / CI PATIKRINTA:** current-main šaka su Worker content-review evidence coverage, balanced JSON objekto ištraukimu, trailing-comma taisymu tik už string ribų, nepilno JSON fail-closed apdorojimu. CI: Node 92/92, Worker Python 27/27, Cloudflare validation success, deploy skipped, site-check #46893961174 success. PR #333 DRAFT/open, mergeable, nesujungtas.
+- **PR #334 – PARUOŠTA / CI PATIKRINTA:** current-main šaka su GA4/GSC missing metrics as unknown, tik explicit API zero lieka zero, history no_data. Site-check #46894062640 success, analytics/history 172/172, Control Center #46894063036 success. PR #334 DRAFT/open, mergeable, nesujungtas.
+- **Ankstesni PR – sutvarkyta:** #331 uždarytas kaip pakeistas #333; #332 uždarytas kaip pakeistas #334; #330 ir #306 uždaryti kaip pakeisti #333; #267 uždarytas kaip pakeistas #334; #328 uždarytas, nes PROJECT_MEMORY, handover ir work-log atnaujinti main šakoje. Originalios šakos ir istorija paliktos.
+- **Main dokumentacija – PATIKRINTA:** 2026-12-02 15:30 LT įrašai įtraukti į docs/PROJECT_MEMORY.md, docs/PETTRAFFIC_AI_HANDOVER_2026-12-02.md ir reports/work-log/README.md. Main dokumentacijos pakeitimai; viešas turinys ir production nekeičiami.
+- **Automation history – neperrašyta:** latest.json generated_at 2026-12-02T12:26:53Z, run #46881126633; latest.md turi papildomus 14:32 post-cycle įrodymus. Šie automatiškai generuojami failai rankiniu būdu neperrašyti.
+- **Atviri blokatoriai:** Issue #145 lieka open dėl 4 Control Core evidence gaps ir Daily-suite schedule laiko anomalijos; Issue #248 lieka open, nes privatus autentifikuotas dashboard dar neįgyvendintas. Schedule priežastis nepatvirtinta; cron nekeistas.
+- **Saugumas:** jokio production deploy, Worker/D1 production pakeitimų, D1 write/schema, DNS, secrets, permissions, billing, ARO Vet ar viešo turinio pakeitimo. Mokamų paslaugų nenaudota.
+
+**Kitas žingsnis:** žmogaus peržiūra PR #333 ir #334. Tik po atskiro leidimo merge / production deploy; po deploy tikrinti kitą leistiną AI ciklą ir naują analytics snapshot. Issue #145 neuždaryti iki recovery_confirmed=true.
