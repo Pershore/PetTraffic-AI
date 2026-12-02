@@ -178,25 +178,107 @@ export function extractResponseText(result) {
  if(typeof result?.message?.content==="string") return result.message.content;
  return "";
 }
+function removeTrailingCommasOutsideStrings(input) {
+ let output = "";
+ let inString = false;
+ let escaped = false;
+ for (let index = 0; index < input.length; index++) {
+  const character = input[index];
+  if (inString) {
+   output += character;
+   if (escaped) escaped = false;
+   else if (character === "\\") escaped = true;
+   else if (character === '"') inString = false;
+   continue;
+  }
+  if (character === '"') {
+   inString = true;
+   output += character;
+   continue;
+  }
+  if (character === ",") {
+   let next = index + 1;
+   while (next < input.length && /\s/.test(input[next])) next++;
+   if (input[next] === "}" || input[next] === "]") continue;
+  }
+  output += character;
+ }
+ return output;
+}
+
+function extractFirstJsonObject(input) {
+ let start = -1;
+ let depth = 0;
+ let inString = false;
+ let escaped = false;
+ for (let index = 0; index < input.length; index++) {
+  const character = input[index];
+  if (inString) {
+   if (escaped) escaped = false;
+   else if (character === "\\") escaped = true;
+   else if (character === '"') inString = false;
+   continue;
+  }
+  if (character === '"') {
+   inString = true;
+   continue;
+  }
+  if (character === "{") {
+   if (depth === 0) start = index;
+   depth++;
+  } else if (character === "}" && depth > 0) {
+   depth--;
+   if (depth === 0) return input.slice(start, index + 1);
+  }
+ }
+ return "";
+}
+
 export function parseResult(raw) {
  if(typeof raw!=="string"||!raw.trim()) return invalidResult("invalid_response","Model returned no text output; this specialist result was not used.");
  const cleaned=raw.trim().replace(/^\x60{3}(?:json)?\s*/i,"").replace(/\s*\x60{3}$/i,"");
+ const extracted=extractFirstJsonObject(cleaned);
+ const candidates=[cleaned];
+ if(extracted && extracted!==cleaned) candidates.push(extracted);
  let value;
- try {
-  value=JSON.parse(cleaned);
- } catch {
-  const first=cleaned.indexOf("{"); const last=cleaned.lastIndexOf("}");
-  if(first>=0&&last>first) {
-   try { value=JSON.parse(cleaned.slice(first,last+1)); }
-   catch { return invalidResult("invalid_json","Model response was not valid JSON; this specialist result was not used."); }
-  } else {
-   return invalidResult("invalid_json","Model response was incomplete JSON; this specialist result was not used.");
+ let parsed=false;
+ for(const candidate of candidates) {
+  try {
+   value=JSON.parse(candidate);
+   parsed=true;
+   break;
+  } catch {
+   try {
+    const repaired=removeTrailingCommasOutsideStrings(candidate);
+    if(repaired!==candidate) {
+     value=JSON.parse(repaired);
+     parsed=true;
+     break;
+    }
+   } catch {}
   }
+ }
+ if(!parsed) {
+  const message=extracted
+   ? "Model response was not valid JSON; this specialist result was not used."
+   : "Model response was incomplete JSON; this specialist result was not used.";
+  return invalidResult("invalid_json",message);
  }
  if(!value||typeof value!=="object"||Array.isArray(value)) return invalidResult("invalid_json","Model response did not match the expected JSON object.");
  const required=["status","findings","recommendations","evidence_gaps"];
- if(typeof value.status!=="string"||!required.slice(1).every(key=>Array.isArray(value[key]))) {
-  return invalidResult("invalid_json","Model JSON did not contain the required status, findings, recommendations and evidence_gaps fields.");
+ const missingFields=required.filter(key=>key==="status"
+  ? typeof value[key]!=="string"
+  : !Array.isArray(value[key]));
+ const invalidArrayItems=["findings","recommendations","evidence_gaps"].filter(key=>
+  Array.isArray(value[key])&&value[key].some(item=>typeof item!=="string"));
+ const schemaIssues=[...new Set([...missingFields,...invalidArrayItems])];
+ if(schemaIssues.length) {
+  const safeStrings=key=>Array.isArray(value[key])
+   ? value[key].filter(item=>typeof item==="string").slice(0,1).map(item=>item.slice(0,120))
+   : [];
+  const gap="Model JSON schema incomplete; missing or invalid required fields: "+schemaIssues.join(", ")+". Result marked needs_evidence.";
+  return {status:"needs_evidence",findings:safeStrings("findings"),recommendations:safeStrings("recommendations"),
+   evidence_gaps:[gap,...safeStrings("evidence_gaps")].slice(0,2),partial_schema:true,requires_human_approval:true};
  }
  const rawStatus=value.status.trim().toLowerCase().replace(/[\s-]+/g,"_");
  const statusAliases={reviewed:"reviewed",ok:"reviewed",complete:"reviewed",completed:"reviewed",needs_evidence:"needs_evidence",no_data:"needs_evidence",error:"needs_evidence",monitor:"needs_evidence"};
@@ -323,13 +405,45 @@ export function extractPublicPageEvidence(html, path, status = 200) {
  return {path,status,text:text.slice(0,700),source_count:sourceLinks.length,source_links:sourceLinks.slice(0,3)};
 }
 
+
+const CONTENT_REVIEW_TEXT_LIMIT = 1150;
+
+function cleanContentReviewText(html) {
+ return String(html||"").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ")
+  .replace(/<br\b[^>]*>/gi," ").replace(/<\/(?:p|li|h[1-6]|div|section)>/gi," ")
+  .replace(/<[^>]+>/g," ").replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&")
+  .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&quot;/gi,'"')
+  .replace(/&#39;/gi,"'").replace(/\s+/g," ").trim();
+}
+
+export function extractContentReviewEvidence(html) {
+ const raw=String(html||"");
+ const main=(raw.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)||[])[1]||raw;
+ const body=main.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ");
+ const text=cleanContentReviewText(body);
+ const headings=[...body.matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/gi)]
+  .map(match=>cleanContentReviewText(match[1])).filter(Boolean);
+ const sourceLinks=[...body.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)]
+  .map(match=>{
+   const label=cleanContentReviewText(match[2]);
+   let host="";
+   try { host=new URL(match[1]).hostname; } catch {}
+   return label&&host&&host!==new URL(SITE).hostname ? label+" ("+host+")" : "";
+  }).filter(Boolean).slice(0,4);
+ const sections=headings.join(" · ").slice(0,260);
+ const references=sourceLinks.length ? sourceLinks.join("; ").slice(0,330) : "Nerasta išorinių šaltinių nuorodų.";
+ return ["Įžanga: "+text.slice(0,300),"Skyriai: "+sections,
+  "Išoriniai šaltiniai: "+references,"Pabaiga: "+text.slice(-140)].join("\n").slice(0,CONTENT_REVIEW_TEXT_LIMIT);
+}
 async function getPublicContent(env) {
  const pages=[]; const fetcher=env.FETCH||fetch;
  for(const path of CONTENT_PATHS) {
   try {
    const response=await fetcher(SITE+path,{headers:{"user-agent":"PetTraffic-AgentContentReview/1.0"},redirect:"follow"});
    if(!response.ok){pages.push({path,status:response.status,text:"",source_count:0,source_links:[]});continue;}
-   pages.push(extractPublicPageEvidence(await response.text(),path,response.status));
+   pages.push({path,status:response.status,text:extractContentReviewEvidence(await response.text())});
   } catch { pages.push({path,status:0,text:"",source_count:0,source_links:[]}); }
  }
  return pages;
@@ -407,7 +521,7 @@ export async function runAgentOrchestration(env, scheduledTime = new Date()) {
    // prevent the coordinator from persisting a bounded, evidence-aware result.
   }
   const degradedSpecialistIds=Object.entries(specialists)
-   .filter(([,result])=>!isUsableModelResult(result))
+   .filter(([,result])=>!isUsableModelResult(result)||result.partial_schema===true)
    .map(([id])=>id);
   const degradedSpecialists=degradedSpecialistIds.flatMap(id=>(specialists[id].evidence_gaps||[]).map(gap=>`${id}: ${gap}`));
   let coordinator;
@@ -428,7 +542,7 @@ export async function runAgentOrchestration(env, scheduledTime = new Date()) {
   if(eventData.invalidPayloadCount>0) {
    coordinator.evidence_gaps=[...(coordinator.evidence_gaps||[]),`Skipped ${eventData.invalidPayloadCount} invalid stored event payload(s); source data requires review.`].slice(0,5);
   }
-  const report={date_utc:date,generated_at:new Date().toISOString(),model:MODEL,ai_calls:reservedCalls,specialists,coordinator,data_quality:{invalid_event_payload_count:eventData.invalidPayloadCount,degraded_specialist_count:degradedSpecialistIds.length,missing_source_kinds:eventData.missingKinds,stale_source_kinds:eventData.staleKinds},read_only:true,publication_enabled:false};
+  const report={date_utc:date,generated_at:new Date().toISOString(),model:MODEL,ai_calls:reservedCalls,specialists,coordinator,data_quality:{invalid_event_payload_count:eventData.invalidPayloadCount,degraded_specialist_count:degradedSpecialistIds.length,partial_schema_specialist_count:Object.values(specialists).filter(result=>result.partial_schema===true).length,missing_source_kinds:eventData.missingKinds,stale_source_kinds:eventData.staleKinds},read_only:true,publication_enabled:false};
   stage="build_control_decision";
   const decision=buildControlDecision(report);
   stage="persist_control_decision";
