@@ -207,3 +207,11 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Saugumas:** PR #333/#334 nesujungti; production deploy nevyko. Worker/D1, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet ir viešas turinys nepakeisti.
 
 **Kitas veiksmas:** review PR #333/#334; tik po atskiro patvirtinimo merge/deploy. Schedule ir topics evidence tyrimas read-only; issue #145 neuždaryti iki `recovery_confirmed=true`.
+
+
+### Būsenos pataisymas – 2026-12-02
+
+- PR #328 uždarytas nesujungtas; ankstesnis įrašas, kad jis DRAFT/open, nebegalioja.
+- Dabartiniai aktyvūs pagrindiniai PR: #333 Worker evidence/parseris ir #334 GA4/GSC missing-data semantika; abu DRAFT/open, CI success, production deploy nevyko.
+- Seni atviri PR peržiūrai: #321, #312, #301, #298, #280, #266, #264. Šiame cikle jie nepakeisti.
+- Main site-check #46894373004 success; jokio produkcijos pakeitimo.
