@@ -1,3 +1,25 @@
+## Naujausia patikrinta būsena – 2026-12-02 15:30 LT
+
+- **Main – PATIKRINTA:** audito pradžioje HEAD ef5844de1364d7cbf812ade6fc4bb492a923957f.
+- **Worker / D1 / heartbeat – PATIKRINTA:** tiesioginis /health 2026-12-02T13:30:13Z: HTTP 200, database ir Control Core schema connected, site heartbeat HTTP 200.
+- **AI ciklas – PATIKRINTA, pilnas recovery NEPATVIRTINTAS:** 2026-12-02 run 11:20:24Z–11:20:40Z (13:20 LT), status=completed, 5 AI calls, error_code=null, JSON valid, memory present ir atnaujinta 11:20:40.545Z. Control Core needs_evidence, 4 evidence gaps, 1 recommendation; recovery_confirmed=false. Specialistai: analytics ir content-review needs_evidence; topics ir technical-seo reviewed. Issue #145 lieka open.
+- **AI pataisa – PARUOŠTA / CI PATIKRINTA:** draft PR #331 perduoda turinio ekspertui iki 1 150 struktūruotų simbolių iš pagrindinės puslapio dalies, antraštes, išorinių šaltinių etiketes / domenus ir pabaigos perspėjimą; nepilną JSON saugiai žymi needs_evidence. Node testai 89/89, Worker Python testai 27/27, Cloudflare validacija ir site-check success; production deploy job skipped. PR nesujungtas.
+- **Analitikos pataisa – PARUOŠTA / CI PATIKRINTA:** draft PR #332 pašalina trūkstamų GA4/GSC reikšmių pavertimą nuliais; tik aiškus API 0 lieka nuliu, tušti rezultatai saugomi kaip no_data / Duomenų nėra. Site-check success, analytics/history testai 172/172. PR nesujungtas, todėl dabartinės main ataskaitos ankstesnius nulius reikia laikyti nepatvirtintais, kol pataisa neįdiegta ir nepaimtas naujas snapshot.
+- **Schedule – NEPATVIRTINTA priežastis:** Daily-suite #46792525916 turi event=schedule, success, bet created_at=run_started_at=02:06:34Z, nors to paties SHA YAML deklaruoja 10 6,8,10,11 * * *. Gate loguose nėra cron išraiškos; Actions / repository schedule nustatymai per esamą integraciją neskaitomi. Cron nekeistas, fallback nedispatchintas. Lighthouse paskutinis patvirtintas schedule #46505542604 (2026-11-30); numatytų laikų neatitikimas dar neišspręstas.
+- **Svetainė / dashboard – PATIKRINTA:** svetainė, /dashboard/, /control/, sitemap ir robots.txt atsako HTTP 200. Vieši dashboard'ai lieka READ-ONLY; Issue #248 open, privataus autentifikuoto valdymo nėra. HTTP 200 ir noindex nėra autentifikacijos įrodymas.
+- **SEO / GSC:** sitemap apdorojimas ir svarbiausių URL indeksavimas vis dar nepatvirtinti. RSS temų kiekiai nėra paieškų apimtys. Naujo sitemap pateikimo ar viešo turinio pakeitimo neatlikau.
+- **PR tvarka:** #331 ir #332 – DRAFT/open; #330, #306 ir #267 uždaryti kaip pasenę / pakeisti naujais current-main PR. Kiti seni PR nebuvo sujungti.
+- **Saugumas:** nebuvo production deploy, Worker/D1 production pakeitimų, D1 write, DNS, secrets, permissions, billing, ARO Vet ar viešo turinio pakeitimų. Mokamų paslaugų nenaudota. automation-history/latest.md/json neperrašyti – jie automatiškai generuojami.
+
+### Kiti veiksmai
+1. Peržiūrėti PR #331, po atskiro merge/deploy patikrinti kitą leistiną AI ciklą; šiandienos ciklo nekartoti.
+2. Peržiūrėti PR #332, sujungus patikrinti naują GA4/GSC snapshot; iki tol nulių nelaikyti įrodytais.
+3. Ištirti Daily-suite / Lighthouse schedule laiko kilmę tik read-only; nekeisti cron spėliojant.
+4. Issue #145 palikti open, kol visi specialistų įrodymai, Control Core ir D1 readback patvirtins recovery_confirmed=true.
+5. Issue #248 palikti open, kol nebus atskiro autentifikuoto privataus valdymo sprendimo ir leidimo Cloudflare konfigūracijai.
+
+---
+
 # Pet traffic – vienintelė kanoninė projekto atmintis
 
 ## 2026-11-25 17:44 LT – PR #317 SUJUNGTAS; D1 readback PATIKRINTA
