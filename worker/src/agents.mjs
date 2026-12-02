@@ -178,27 +178,98 @@ export function extractResponseText(result) {
  if(typeof result?.message?.content==="string") return result.message.content;
  return "";
 }
+function removeTrailingCommasOutsideStrings(input) {
+ let output = "";
+ let inString = false;
+ let escaped = false;
+ for (let index = 0; index < input.length; index++) {
+  const character = input[index];
+  if (inString) {
+   output += character;
+   if (escaped) escaped = false;
+   else if (character === "\\\\") escaped = true;
+   else if (character === '"') inString = false;
+   continue;
+  }
+  if (character === '"') {
+   inString = true;
+   output += character;
+   continue;
+  }
+  if (character === ",") {
+   let next = index + 1;
+   while (next < input.length && /\\s/.test(input[next])) next++;
+   if (input[next] === "}" || input[next] === "]") continue;
+  }
+  output += character;
+ }
+ return output;
+}
+
+function extractFirstJsonObject(input) {
+ let start = -1;
+ let depth = 0;
+ let inString = false;
+ let escaped = false;
+ for (let index = 0; index < input.length; index++) {
+  const character = input[index];
+  if (inString) {
+   if (escaped) escaped = false;
+   else if (character === "\\\\") escaped = true;
+   else if (character === '"') inString = false;
+   continue;
+  }
+  if (character === '"') {
+   inString = true;
+   continue;
+  }
+  if (character === "{") {
+   if (depth === 0) start = index;
+   depth++;
+  } else if (character === "}" && depth > 0) {
+   depth--;
+   if (depth === 0) return input.slice(start, index + 1);
+  }
+ }
+ return "";
+}
+
 export function parseResult(raw) {
  if(typeof raw!=="string"||!raw.trim()) return invalidResult("invalid_response","Model returned no text output; this specialist result was not used.");
- const cleaned=raw.trim().replace(/^\x60{3}(?:json)?\s*/i,"").replace(/\s*\x60{3}$/i,"");
+ const cleaned=raw.trim().replace(/^\\x60{3}(?:json)?\\s*/i,"").replace(/\\s*\\x60{3}$/i,"");
+ const extracted=extractFirstJsonObject(cleaned);
+ const candidates=[cleaned];
+ if(extracted && extracted!==cleaned) candidates.push(extracted);
  let value;
- try {
-  value=JSON.parse(cleaned);
- } catch {
-  const first=cleaned.indexOf("{"); const last=cleaned.lastIndexOf("}");
-  if(first>=0&&last>first) {
-   try { value=JSON.parse(cleaned.slice(first,last+1)); }
-   catch { return invalidResult("invalid_json","Model response was not valid JSON; this specialist result was not used."); }
-  } else {
-   return invalidResult("invalid_json","Model response was incomplete JSON; this specialist result was not used.");
+ let parsed=false;
+ for(const candidate of candidates) {
+  try {
+   value=JSON.parse(candidate);
+   parsed=true;
+   break;
+  } catch {
+   try {
+    const repaired=removeTrailingCommasOutsideStrings(candidate);
+    if(repaired!==candidate) {
+     value=JSON.parse(repaired);
+     parsed=true;
+     break;
+    }
+   } catch {}
   }
+ }
+ if(!parsed) {
+  const message=extracted || cleaned.includes("{")
+   ? "Model response was not valid or complete JSON; this specialist result was not used."
+   : "Model response was incomplete JSON; this specialist result was not used.";
+  return invalidResult("invalid_json",message);
  }
  if(!value||typeof value!=="object"||Array.isArray(value)) return invalidResult("invalid_json","Model response did not match the expected JSON object.");
  const required=["status","findings","recommendations","evidence_gaps"];
  if(typeof value.status!=="string"||!required.slice(1).every(key=>Array.isArray(value[key]))) {
   return invalidResult("invalid_json","Model JSON did not contain the required status, findings, recommendations and evidence_gaps fields.");
  }
- const rawStatus=value.status.trim().toLowerCase().replace(/[\s-]+/g,"_");
+ const rawStatus=value.status.trim().toLowerCase().replace(/[\\s-]+/g,"_");
  const statusAliases={reviewed:"reviewed",ok:"reviewed",complete:"reviewed",completed:"reviewed",needs_evidence:"needs_evidence",no_data:"needs_evidence",error:"needs_evidence",monitor:"needs_evidence"};
  const status=statusAliases[rawStatus]||"needs_evidence";
  const strings=k=>value[k].filter(x=>typeof x==="string").slice(0,1).map(x=>x.slice(0,120));
