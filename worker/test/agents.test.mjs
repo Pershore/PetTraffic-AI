@@ -123,6 +123,22 @@ test("owner-bridge fallback without owner identity or bridge IDs is rejected", (
 });
 
 
+test("parser repairs only trailing commas outside JSON strings",()=>{
+ const repaired=parseResult('{"status":"reviewed","findings":["fact",],"recommendations":[],"evidence_gaps":[],}');
+ assert.equal(repaired.status,"reviewed");
+ assert.deepEqual(repaired.findings,["fact"]);
+ const literal=parseResult(JSON.stringify({status:"reviewed",findings:["literal ,} and ,] text"],recommendations:[],evidence_gaps:[]}));
+ assert.equal(literal.status,"reviewed");
+ assert.deepEqual(literal.findings,["literal ,} and ,] text"]);
+});
+
+test("parser extracts a balanced JSON object from surrounding text and ignores braces in strings",()=>{
+ const wrapped='Result: {"status":"reviewed","findings":["brace } inside text"],"recommendations":[],"evidence_gaps":[]} End.';
+ const result=parseResult(wrapped);
+ assert.equal(result.status,"reviewed");
+ assert.deepEqual(result.findings,["brace } inside text"]);
+});
+
 test("incomplete model JSON is converted to a bounded evidence gap",()=>{
  const result=parseResult('{"status":"reviewed"');
  assert.equal(result.status,"invalid_json");
