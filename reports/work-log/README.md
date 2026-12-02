@@ -1976,3 +1976,11 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Saugumas:** nė vienas PR nesujungtas ir production deploy neatliktas. Worker/D1 production, D1 schema/duomenys, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir mokamos paslaugos nepakeistos.
 
 **Kitas veiksmas:** žmogaus review PR #333 ir #334; merge/deploy tik atskirai patvirtinus. Tęsti read-only Daily-suite schedule ir topics evidence tyrimą; issue #145 neuždaryti iki recovery įrodymų.
+
+
+### Būsenos pataisymas – atvirų PR inventorius, 2026-12-02
+
+- **PATIKRINTA:** PR #328 uždarytas nesujungtas; ankstesniame įraše nurodyta DRAFT/open būsena jau pasenusi.
+- **PATIKRINTA:** dabartiniai pagrindiniai pataisų PR – #333 Worker evidence/parseris ir #334 GA4/GSC missing-data semantika; abu DRAFT/open, visi jų CI check'ai success, nė vienas nesujungtas ar diegtas.
+- **LAUKIA peržiūros:** seni atviri PR #321, #312, #301, #298, #280, #266, #264. Šiame cikle jų neperrašiau, nejungiau ir neuždariau, nes reikalingas atskiras diff/CI/perdengimo įvertinimas.
+- **Main site-check – PATIKRINTA:** po paskutinio main work-log commit #46894373004 success; main HEAD šio įrašo pradžioje `477d1ecd399c6136142a9094f03b8a2f4f1defa4`.
