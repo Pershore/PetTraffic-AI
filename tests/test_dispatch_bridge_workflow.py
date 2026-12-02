@@ -113,6 +113,8 @@ class DispatchBridgeWorkflowTests(unittest.TestCase):
             'vilniusDay(run.created_at) === today',
             '"analytics", "topic-radar"',
             '"Sync Pet traffic daily automation suite snapshot #" + dailySuiteRun.id',
+            'dailySyncJobs.some(job => job.name === "sync" && job.conclusion === "success")',
+            'Daily-suite D1 sync #',
             'run.event === "workflow_run"',
             'source_kind: "control_center"',
             'owner_bridge_run_id: String(context.runId)',
