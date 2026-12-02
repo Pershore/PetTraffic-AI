@@ -163,3 +163,16 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Saugumas:** read-only analizė ir dokumentacija. Production, Worker/D1, DNS, secrets, ARO Vet, viešas turinys ir mokamos paslaugos nepakeistos.
 
 **Kitas veiksmas:** laukti kito tikro Daily-suite schedule; spragas šalinti tik su patvirtintais papildomais įrodymais; PR #328 nejungti automatiškai; issue #145 palikti atvirą.
+
+
+## Tęstinis darbas – 2026-12-02 po 15:32 LT
+
+- **Privalomi dokumentai – PATIKRINTA:** prieš pakeitimus perskaityti history latest iš `automation-history` ir work-log iš `main`; history priešrašymo SHA `53b0117854e69e403c85780b5e7a3bb03f30a688`.
+- **Main / site-check – PATIKRINTA:** main prieš šį work-log commit `b24003a1bbca3a2d64ab20a54c26fc41561d21f4`; site-check #46885688834 success.
+- **Worker parserio pataisa – ATLIKTA / PARUOŠTA peržiūrai:** PR #329 https://github.com/Pershore/PetTraffic-AI/pull/329, šaka `fix/worker-json-trailing-comma-repair-20261202`, head `cfdccb097a8d4dca61fde7835fce3e2bf98eb2a0`. Saugus trailing-comma repair už stringų ribų ir subalansuoto JSON objekto ištraukimas; incomplete/truncated JSON atmetamas. Pridėti regresijos testai.
+- **CI – PATIKRINTA:** PR #329 visi checks success: Worker npm test, Python Worker testai, static site/automation testai, Cloudflare validation, Cloudflare Pages. Deploy job skipped. PR DRAFT/open, nesujungtas, production nepakitusi.
+- **PR #328 – LAUKIA:** docs-only PR DRAFT/open; compare prieš main 3 ahead / 4 behind, tik PROJECT_MEMORY.md. Nejungtas.
+- **Recovery – NEIŠSPRĘSTA:** Daily-suite schedule laiko anomalija nepaaiškinta; Control Core 4 evidence gaps; `recovery_confirmed=false`; issue #145 open.
+- **Saugumas:** tik atskira PR šaka ir dokumentacija. Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir billing nepakeisti.
+
+**Kitas veiksmas:** PR #329 žmogaus review; merge/deploy tik po atskiro patvirtinimo. Toliau read-only schedule ir evidence-gap analizė. Issue #145 neuždaryti iki `recovery_confirmed=true`.
