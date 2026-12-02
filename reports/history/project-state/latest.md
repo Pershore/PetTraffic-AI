@@ -176,3 +176,10 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Saugumas:** tik atskira PR šaka ir dokumentacija. Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir billing nepakeisti.
 
 **Kitas veiksmas:** PR #329 žmogaus review; merge/deploy tik po atskiro patvirtinimo. Toliau read-only schedule ir evidence-gap analizė. Issue #145 neuždaryti iki `recovery_confirmed=true`.
+
+
+### Galutinė patikra po 15:32 LT darbo – 2026-12-02
+
+- **PATIKRINTA:** main work-log commit `5b439e2edaffed29307ecc380c230031e1636660` site-check #46892752728 success; naujas work-log įrašas dar kartą įrašomas po šios patikros.
+- **PATIKRINTA:** PR #329 visi CI checks success, įskaitant Worker npm test, Python testus, static validation, Cloudflare validation ir Cloudflare Pages; deploy skipped. PR nesujungtas.
+- **NEIŠSPRĘSTA:** schedule timestamp neatitikimas ir Control Core 4 evidence gaps; `recovery_confirmed=false`; issue #145 open.
