@@ -1,3 +1,10 @@
+## Atnaujinimas – 2026-12-02 po vartotojo patvirtinimo
+
+- PR #336 sujungtas į main (squash), merge commit da20fc3cec10ca4c613c94c6294d9b7e8a240ff8. GA4/GSC trūkstami duomenys nebeprilyginami nuliui; tuščias GA4 rezultatas žymimas no_data. Prieš merge patvirtinta 172 analytics/history ir site-check testai bei Control Center success.
+- PR #335 paliktas DRAFT/open. Po #336 merge jis diverged: 3 commits ahead, 2 behind, mergeable=false. Reikia atnaujinti nuo main ir pakartoti CI.
+- #335 merge galėtų paleisti Worker production deploy. Vartotojo pritarimas PR sujungimui nebuvo laikomas atskiru production deploy leidimu, nes anksčiau aiškiai paprašyta atskiro leidimo. Worker produkcija nekeičiama.
+- Issue #145 ir #248 lieka open; AI recovery ir privatus dashboard nepatvirtinti.
+
 ## Naujausia patikrinta būsena – 2026-12-02 15:30 LT
 
 - **Main – PATIKRINTA:** audito pradžioje HEAD ef5844de1364d7cbf812ade6fc4bb492a923957f.
