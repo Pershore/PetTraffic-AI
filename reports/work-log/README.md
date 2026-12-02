@@ -1856,3 +1856,12 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Saugumas / ribos:** main pakeistas tik šiuo darbo žurnalo įrašu; PR šaka atnaujinta neįtraukiant jos į main. Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet ir viešas turinys nepakeisti. Mokamų paslaugų nenaudota.
 
 **Kitas veiksmas:** laukti ir tikrinti kitą tikrą `event=schedule` daily-suite vykdymą, nevertinti rankinių / push / PR run kaip cron įrodymo; tęsti Control Core 4 evidence gaps priežasčių analizę tik iš read-only artefaktų. PR #328 palikti DRAFT.
+
+
+## 2026-12-02 14:49 LT – PR šaka sulyginta su paskutiniu main commit
+
+- **Privalomi dokumentai:** prieš tęsiant dar kartą perskaityti abu failai iš teisingų šakų; šio work-log blob SHA prieš įrašą `854967ca875aa8b11637288a3f1033200821e7c7`.
+- **PR #328 – ATLIKTA:** po naujo main work-log commit `f947a97e49e21d0ce1944eeb58f9527b0254f447` PR šaka dar kartą sulyginta. Naujas merge commit/head `6996f011d66c85184efc75d8d5a54c1a685fedd2`; compare: 3 ahead / 0 behind, pakeistas tik `docs/PROJECT_MEMORY.md`. PR lieka DRAFT/open, nesujungtas.
+- **Naujo head CI – DALINAI PATIKRINTA:** Cloudflare Pages check success. GitHub Actions #46884549984 vyksta; JavaScript, dashboard, HTML/SEO/sitemap, automation compile ir topic-radar testų žingsniai success; `Test analytics history and API behavior` dar in_progress. Kol kas galutinio CI success nepatvirtinu.
+- **Main push CI – PATIKRINTA:** po paskutinio work-log commit #46884489106 baigėsi success.
+- **Saugumas:** pakeista tik PR dokumentacijos šaka ir main darbo žurnalas; PR nejungtas. Produkcija ir Worker/D1 neliečiami.
