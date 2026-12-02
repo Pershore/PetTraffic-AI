@@ -1918,3 +1918,17 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **PATIKRINTA:** work-log commit `5b439e2edaffed29307ecc380c230031e1636660` automatinis site-check #46892752728 (`push`) baigėsi success 2026-12-02T13:33:44Z. Work-log ir history įrašai perskaityti atgal; abu nauji įrašai yra tinkamose šakose.
 - **PATIKRINTA:** PR #329 check-runs visi success: Worker npm test, Python Worker testai, static website/automation validacija, Cloudflare validation, Cloudflare Pages. Deploy job skipped; PR lieka DRAFT/open.
 - **NEIŠSPRĘSTA:** Daily-suite schedule anomalija, Control Core 4 evidence gaps, `recovery_confirmed=false`; issue #145 open. Tai nėra užbaigta vien dėl parserio PR.
+
+
+## 2026-12-02 po 15:37 LT – PR konsolidavimas ir Worker evidence pataisos
+
+- **Pradžios dokumentai – PATIKRINTA:** prieš šį etapą perskaityti history latest iš `automation-history` ir work-log iš `main`; dabartiniai SHA prieš įrašą: work-log `d88e45bfed27c981876d3421fc00322db7bff708`, history `a26cca78a5c50a4a85005ef6d33b003663fc07ff`.
+- **PR #331 – ATLIKTA / PARUOŠTA peržiūrai:** šaka `fix/worker-agent-evidence-coverage-current-main-20261202`, head `9ba78ab22672d88f2b307eac0ca84930fbd24042`. Apjungia content-review įrodymų pagerinimą (H1–H3, šaltinių pavadinimai/domenai, straipsnio pabaigos disclaimer, main turinys, 4 puslapių 6 000 simbolių ribos išlaikymas), saugų dalinių JSON schemų žymėjimą `needs_evidence`, ir bounded trailing-comma / balanced-object parserio pataisą. Truncated JSON vis dar fail-closed. PR #331 DRAFT/open, nesujungtas.
+- **PR #331 CI – PATIKRINTA:** Worker Node testai, Python Worker testai, static website/automation validacija, Cloudflare validation ir Cloudflare Pages – visi success; deploy job skipped. Jokio Worker production deploy.
+- **PR #329 – UŽDARYTA kaip dubliuojantis:** atskiras parserio PR #329 uždarytas nesujungtas; komentaras nukreipia į platesnį PR #331, kad nebūtų dviejų persidengiančių Worker parserio pakeitimų. Pataisa perkelta į PR #331 ir testai ten sėkmingi.
+- **PR #328 – LAUKIA:** senas docs-only PR lieka DRAFT/open, jo compare prieš main rodo 3 ahead / 4 behind, tik `docs/PROJECT_MEMORY.md`; nejungtas.
+- **Main / svetainė – PATIKRINTA:** main prieš šį work-log įrašą `ef5844de1364d7cbf812ade6fc4bb492a923957f`; post-worklog site-check #46892853289 dar buvo in_progress paskutinio nuskaitymo metu, todėl jo galutinio rezultato šiame įraše neteigiu.
+- **Issue #145 / likusios spragos – NEIŠSPRĘSTA:** Daily-suite schedule timestamp neatitikimas nepaaiškintas; Control Core 4 evidence gaps, `recovery_confirmed=false`; issue #145 open. PR #331 pagerina content-review ir parserio elgesį, bet neįrodo, kad analytics, topics paieškos apimčių ar coordinator spragos jau išspręstos. PR turi būti peržiūrėtas, sujungtas ir atskirai diegtas prieš produkcinį poveikį.
+- **Saugumas:** pakeitimai tik PR šakoje; production Worker, D1 schema/duomenys, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir mokamos paslaugos nepakeistos.
+
+**Kitas veiksmas:** žmogaus review PR #331; tik atskirai patvirtinus merge/deploy. Toliau read-only tirti Daily-suite schedule, analytics/topics/coordinator evidence spragas; issue #145 palikti open iki `recovery_confirmed=true`.
