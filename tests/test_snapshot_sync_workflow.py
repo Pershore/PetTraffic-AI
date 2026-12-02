@@ -13,6 +13,16 @@ class SnapshotSyncWorkflowTests(unittest.TestCase):
         self.assertIn('run.head_branch !== "main"', workflow)
         self.assertIn('run.status !== "completed"', workflow)
 
+    def test_workflow_run_sync_name_identifies_its_exact_source_run(self):
+        workflow = Path(".github/workflows/sync-control-api.yml").read_text(encoding="utf-8")
+        self.assertIn("github.event.workflow_run.name", workflow)
+        self.assertIn("github.event.workflow_run.id", workflow)
+        self.assertIn("Sync {0} snapshot #{1}", workflow)
+        self.assertIn('dailySync.event === "workflow_run"', workflow)
+        self.assertIn('"Sync Pet traffic daily automation suite snapshot #" + dailyRunId', workflow)
+        self.assertIn('String(comment.body || "").trim() === "/pettraffic-run-control-center"', workflow)
+        self.assertIn('daily.event === "schedule"', workflow)
+
     def test_owner_bridge_child_sync_accepts_only_active_or_successful_parent(self):
         workflow = Path(".github/workflows/sync-control-api.yml").read_text(encoding="utf-8")
         self.assertIn("const isVerifiedOwnerBridge = bridge =>", workflow)
