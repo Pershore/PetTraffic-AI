@@ -1,0 +1,51 @@
+# Pet traffic – perdavimas 2026-12-02
+
+## Pirmas neužbaigtas veiksmas – šiandienos Worker AI ciklo įrodymas
+
+**Būsena 2026-12-02 12:10 LT: LAUKIA iki 13:20 LT.**
+
+- Tiesioginis Worker `/health` patikrinimas 2026-12-02T10:00:12Z: `ok=true`, database ir Control Core schema connected, site heartbeat HTTP 200.
+- Paskutinis agentų ciklas: `run_date=2026-12-01`, `started_at=2026-12-01T14:45:14.040Z`, `status=completed`, `ai_calls=5`, `error_code=null`.
+- 2026-12-01 Control Core `needs_evidence`, 3 spragos: 1 `insufficient_evidence`, 2 `other`. Specialistai: analytics ir content-review `needs_evidence`; topics ir technical-seo `reviewed`. Memory updated `2026-12-01T14:45:21.173Z`.
+- 2026-12-02 AI run dar missing 12:10 LT, todėl iki 13:20 tai WAITING, ne STALE. Nenaudoti rankinio AI triggerio ir nekartoti dienos ciklo.
+
+## Šios dienos duomenų paruošimas – PATIKRINTA
+
+- Daily-suite #46792525916: tikras `event=schedule`, success; gate, analytics, topic-radar, live-check visi success.
+- Control Center #46792626087: automatinis `event=workflow_run`, success, paleistas per minutę po Daily-suite.
+- Daily-suite D1 sync #46792625982 ir Control Center D1 sync #46792693127: success, GitHub OIDC, po 2 D1 write/readback patvirtinimus kiekviename.
+- Read-only diagnostika #46792729583: 7 SELECT, rows_written=0; 2026-12-02 D1 turi analytics_snapshot ir topic_snapshot iš #46792525916, control_center_snapshot ir recommendation_snapshot iš #46792626087.
+- Svarbi laiko anomalija: Daily-suite run created_at 02:06:34Z, nors `.github/workflows/daily-suite.yml` deklaruoja 06:10, 08:10, 10:10 ir 11:10 UTC. Tai yra realus schedule event, todėl fallback nedispatchinti; kitame audite read-only sutikrinti schedule trigger kilmę ir failo istoriją.
+
+## Svetainė, Cloudflare ir PR
+
+- Site-check #46777348785 (`event=schedule`) success, 165 testai. Daily-suite live-check #46792525916 patikrino 12 URL; core puslapiai, vidinės nuorodos, sitemap, robots, 404 ir 20 permanent 301 redirectų PASS.
+- Cloudflare Pages check main SHA #355b3e020d2d7dd002236fb2917c21886f11c0cf: “Deployed successfully” 2026-12-01T14:46:58Z. Po to production live-check success.
+- 9 atviri PR visi pasenę/diverged 53–269 commit'ais; jų senos check run būsenos nėra pending, bet nė vieno nejungti.
+- Issue #145 palikti open.
+
+## Analitika ir SEO – tik stebėti, nepublikuoti
+
+- GA4 2026-11-25–12-01: aktyvūs/nauji naudotojai, sesijos ir pageviews = 0; kanalų TOTAL trūksta, todėl organic sessions nepatvirtintos.
+- GSC 2026-11-23–29: impressions/clicks 0, CTR 0%, avg position 0; sitemap submitted 2026-11-10, processing pending, URL inspection dar nežinoma / neatlikta. Connectivity check #46806578092 patvirtino abiejų API veikimą; nuliai nėra API klaida.
+- RSS #15562336666: 30 unikalių viešų naujienų nuorodų, 2/7 temų be rezultatų; tai nėra keyword volume.
+- Keturi gidai turi title, description, canonical, 1 H1 ir 2 JSON-LD. Homepage OG/Twitter image nesutampa; about/privacy neturi OG ir JSON-LD. Tai paruoštini, neblokuojantys pataisų pasiūlymai; viešų metaduomenų ir turinio nekeisti be atskiro patvirtinimo.
+- Cookie consent: GA įkeliamas tik po sutikimo; atmetimas išjungia GA ir šalina jo slapukus. Favicon yra, robots leidžia crawl, sitemap turi 7 URL, 404 turi `noindex,follow`. ARO Vet / affiliate / reklamos pėdsakų tikrintuose 7 HTML puslapiuose nėra.
+
+## Lighthouse – stebėti, nekeisti pagal vieną mėginį
+
+- Naujausias sėkmingas schedule #46505542604 (2026-11-30), artifact #15420836587 (10 HTML + 10 JSON); palyginimas #45191443021 (2026-11-23).
+- 4 straipsnių mobile LCP pablogėjo 0,41–0,63 s; padidėjo LCP image load time, o perduodamų baitų kiekis beveik nekito. Galima išorinio Unsplash vaizdų tiekimo variacija, bet nepatvirtinta.
+- Homepage mobile LCP pagerėjo 1,66→1,61 s, bet TBT 0→347 ms, main-thread 0,56→1,67 s, 8 long tasks (iki 235 ms); CLS liko 0. INP laboratoriniame artefakte nėra.
+- Sėkmingas Lighthouse audit per paskutines 7 dienas yra; fallback nenaudoti. Kitame suplanuotame audite pakartoti palyginimą.
+
+## Tolimesnė tvarka
+
+1. Po 13:20 LT perskaityti tiesioginį `/health` ir patikrinti vieną 2026-12-02 AI ciklą: run_date, started_at po 13:20, completed, 5 AI calls, error_code=null, 4 specialistų atsakymai, Control Core sprendimas ir evidence gaps, memory_updated_at bei to paties ciklo D1 readback.
+2. Po to palikti esamam 14:00 verifier patikrinti tos pačios dienos ciklą; jei po 13:20 nėra naujo run, pažymėti STALE ir tirti tik read-only.
+3. Kitame koordinatoriaus audite ištirti Daily-suite `event=schedule` 02:06:34Z ir deklaruoto cron slotų neatitikimą. Sėkmingas schedule event jau yra; nenaudoti owner bridge ar /pettraffic-run-daily-suite.
+4. Lighthouse palikti iki kito savaitinio audito; GA4/GSC ir sitemap stebėti per esamus workflow.
+
+## Nekeičiamos ribos
+
+Jokio ARO Vet, viešo turinio publikavimo, mokamų paslaugų, DNS, Worker/D1 production konfigūracijos, secrets, permissions, billing ar paskyrų keitimo. automation-history `latest.md/json` automatiškai generuojami; jų rankiniu būdu nekeisti. Vieši `/control/` ir `/dashboard/` lieka READ-ONLY.
