@@ -1,3 +1,14 @@
+## Naujausia patikrinta būsena – 2026-12-02 16:27 LT
+
+- **PR #335 – ATLIKTA / sujungta:** squash merge commit `21aae57ff3397f31dd7fa17193f82562d0118516`. Prieš merge šaka atnaujinta pagal main be force-push; compare 4 ahead / 0 behind, tik Worker agentų kodas ir testai pakeisti.
+- **Worker CI – PATIKRINTA:** Node 92/92, Worker Python 27/27, Cloudflare validation success, site validation ir compileall success, topic testai 31, analytics/history 172, snapshot-sync regresijos 13/13.
+- **Worker production – PATIKRINTA:** deploy run #46902592013 (`event=push`) success; D1 „No migrations to apply“; Wrangler deploy success, version `e9fa907a-9c44-4385-89a6-a359abe8bca9`; post-deploy health D1/Control Core connected, unauthenticated `/v1/events`=401, cron `*/15 * * * *` ir `20 10,11 * * *` patvirtinti.
+- **Post-merge – PATIKRINTA:** site-check #46902592465, Control Center #46902592664 ir work-log #46902592208 success. Main HEAD po automatinio commit `fba497cb5451fb350fe6771d4aa4a663dc92b2f2`.
+- **AI recovery – NEPATVIRTINTA:** 2026-12-02 ciklas įvyko prieš deploy: completed, 5 calls, `error_code=null`, bet Control Core `needs_evidence`, 4 gaps; analytics ir content-review specialistai `needs_evidence`. Nekartoti šios dienos ciklo. Naujo Worker kodo poveikį tikrinti 2026-12-03 13:20 LT numatytame cikle, tikrinant specialistų įrodymus, Control Core ir to paties ciklo D1 readback. Issue #145 lieka open.
+- **Issue #248** lieka open; vieši dashboard/control yra READ-ONLY. ARO Vet, DNS, secrets, billing, viešas turinys ir mokamos paslaugos nepakeisti.
+
+Ankstesnis PR #335 laukimo įrašas žemiau yra istorinis ir šiuo atnaujinimu pakeistas.
+
 ## Atnaujinimas – 2026-12-02 po vartotojo patvirtinimo
 
 - PR #336 sujungtas į main (squash), merge commit da20fc3cec10ca4c613c94c6294d9b7e8a240ff8. GA4/GSC trūkstami duomenys nebeprilyginami nuliui; tuščias GA4 rezultatas žymimas no_data. Prieš merge patvirtinta 172 analytics/history ir site-check testai bei Control Center success.
