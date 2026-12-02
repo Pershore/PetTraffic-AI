@@ -1884,3 +1884,16 @@ Aktyvus techninis darbas: NEMATUOTA.
 
 - **PATIKRINTA:** main darbo žurnalo commit `1ffdc4803cbe7f74812b158be2047a2262c988ec` automatinis site-check #46885100879 (`push`) baigėsi success 2026-12-02T12:50:26Z. Dashboard JavaScript, HTML/nuorodų/SEO/sitemap, automation compile, topic-radar ir analytics/history/API testai – visi success.
 - **Ribos:** tik dokumentacijos įrašai; jokio produkcijos ar Worker/D1 pakeitimo.
+
+
+## 2026-12-02 po 14:50 LT – papildoma Worker spragų ir schedule logų analizė
+
+- **Naujausias site-check – PATIKRINTA:** #46885202909, commit `74d7fc73ba04bc0c173bd358e687505e4f744a02`, baigtas `success` 12:51:12Z. Patikrinti dashboard JS, HTML/nuorodos/SEO/sitemap, automation compile, topic-radar ir analytics/history/API testai.
+- **Worker diagnostika – PATIKRINTA pagal artefaktą #46881569391:** sugeneruota 12:29:30Z; 2026-12-02 ciklas `completed`, 5 AI kvietimai, 16.5 s, `error_code=null`, JSON `valid_object`, invalid event payloads 0, degraded specialist count 0; D1 memory present (atnaujinta 11:20:40Z). Tai patvirtina sėkmingą AI vykdymą, bet ne spragų išsprendimą.
+- **4 evidence gaps – išskaidyta:** analytics – 1 (`other`); topics – 1 (`search_volume_not_available`); content-review – 1 (`insufficient_evidence`); coordinator – 1 (`other`). Technical-SEO specialist reviewed, 0 spragų. Control Core sumuoja koordinatoriaus ir specialistų spragas; unikalūs kodai yra 3, bendras skaičius 4. Artefaktas nerodo modelio paaiškinimų / žalių išvesčių, todėl analytics ir content-review tikslios priežastys lieka nepatvirtintos.
+- **Šaltinių apribojimai – KODO PATIKRA:** `worker/src/agents.mjs` analytics agentui pateikia tik agreguotą GA4/GSC snapshot; topics agentui – tik temų snapshot; content-review nuskaito 4 apibrėžtus viešus puslapius, kiekvieno tekstą apriboja iki 700 simbolių ir daugiausia 3 išorinių nuorodų. Topics gap tiesiogiai nurodo, kad paieškos apimtys neprieinamos. Tai paaiškina, kokio tipo įrodymų trūksta, bet nepateikia konkretaus analytics/content-review modelio spragos pagrindimo.
+- **Daily-suite schedule – papildomai PATIKRINTA, priežastis NEIŠSPRĘSTA:** run #46792525916 metaduomenys: `event=schedule`, workflow ID 418322987, kelias `.github/workflows/daily-suite.yml`, actor `Pershore`, created/start `02:06:34Z`, run #53. To paties commit `355b3e0` workflow YAML cron taip pat `10 6,8,10,11 * * *`; darbo žurnalo gate logas rodo tik sėkmingą schedule-gate ir teisingą dienos filtrą. Laikas vis dar nesutampa su deklaruotu cron; nėra įrodymo, ar tai GitHub schedule registracijos / laiko interpretacijos anomalija. Cron, repo nustatymai ir Actions aktyvumas nekeisti.
+- **PR #328 – LAUKIA:** DRAFT/open, nesujungtas; naujausias palyginimas prieš main `74d7fc7` – 3 ahead / 3 behind, vienintelis compare failas `docs/PROJECT_MEMORY.md`. Naujų PR šakos pakeitimų nedariau.
+- **Saugumas:** tik read-only analizė ir darbo žurnalas. Worker kodas, D1, production, DNS, secrets, ARO Vet, viešas turinys ir mokamos paslaugos nepakeistos.
+
+**Kitas veiksmas:** spręsti spragas tik su konkrečiais duomenų įrodymais; tikrinti kitą tikrą `event=schedule`; PR #328 laikyti DRAFT; issue #145 neuždaryti, kol `recovery_confirmed=true`.
