@@ -142,3 +142,11 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Saugumas:** jokių produkcijos, Worker/D1, DNS, secrets, permissions, ARO Vet ar viešo turinio pakeitimų.
 
 **Kitas veiksmas:** patikrinti po work-log commit automatiškai paleistą site-check; tęsti tik read-only schedule tyrimą; PR #328 palikti DRAFT, issue #145 neuždaryti iki `recovery_confirmed=true`.
+
+
+### Galutinė dokumentų ir PR patikra – 2026-12-02 po 14:50 LT
+
+- **Work-log – PATIKRINTA:** paskutinis main commit `74d7fc73ba04bc0c173bd358e687505e4f744a02`; įrašytas ankstesnio site-check #46885100879 success rezultatas. Naujam commit automatiškai paleistas site-check #46885202909; paskutinio nuskaitymo metu jis dar `in_progress`, todėl jo sėkmė nepatvirtinta.
+- **PR #328 – PATIKRINTA:** tebėra DRAFT/open, nesujungtas; head `6996f011d66c85184efc75d8d5a54c1a685fedd2`. Palyginus su naujausiu main `74d7fc7`: 3 ahead / 3 behind; compare rodo failus: docs/PROJECT_MEMORY.md. PR CI #46884549984 success, bet PR dar neatnaujintas pagal naujausią main. Nejungti automatiškai.
+- **Schedule / recovery – NEIŠSPRĘSTA:** Daily-suite #46792525916 vis dar vienintelis patvirtintas 2026-12-02 `event=schedule` run su 02:06:34Z timestamp neatitikimu; Control Core turi 4 evidence gaps, `recovery_confirmed=false`; issue #145 open.
+- **Saugumas:** tik dokumentacijos įrašai; produkcija, Worker/D1, DNS, secrets, ARO Vet ir viešas turinys nepakeisti.
