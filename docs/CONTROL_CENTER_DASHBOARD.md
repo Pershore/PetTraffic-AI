@@ -41,7 +41,7 @@ Puslapis suteikia vizualinę navigaciją, filtravimą, atnaujinimą ir nuorodas 
 - Vykdymo kanalas: GitHub issue #145. dispatch-daily-suite.yml priima tik naują komentarą iš Pershore paskyros, tik issue #145, tik tikslią allowlist komandą. Įtraukti cooldown / dedup langai.
 - Komandų sąrašas: daily-suite, sync-latest, control-center, lighthouse, site-check, Google API connectivity, Worker cron diagnostics.
 - Po merge patvirtintas site-check #43722796885 ir production /control/ HTTP 200. Realus /pettraffic-run-connectivity smoke testas patvirtino bridge run #43722875783 ir connectivity run #43722887365; GA4 ir Search Console API atsakė OK.
-- Worker /v1/tasks* lieka 503 iki atskiros agentų tapatybės ir autentifikuoto privataus valdymo pulto. Viešas dashboard yra noindex, bet tai nėra autentifikacija. Tiesioginiam one-click valdymui reikės Cloudflare Access arba lygiaverčio autentifikavimo sprendimo.
+- Worker `/v1/tasks*` maršrutai įjungti tik fiksuotoms užduotims ir atskiroms OIDC tapatybėms. Viešas dashboard yra `noindex`, bet tai nėra autentifikacija; pats puslapis nesiunčia task API užklausų. Tiesioginiam privačiam one-click valdymui vis dar reikėtų Cloudflare Access arba lygiaverčio autentifikavimo sprendimo.
 - Produkcijos Worker/D1, DNS, secrets, ARO Vet, viešo turinio publikavimas ir mokamos paslaugos nekeičiami.
 
 
