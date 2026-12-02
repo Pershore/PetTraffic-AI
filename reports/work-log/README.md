@@ -1878,3 +1878,9 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Aktyvus techninis laikas:** NEMATUOTA.
 
 **Kitas veiksmas:** stebėti kitą tikrą Daily-suite `event=schedule` ir išspręsti cron timestamp kilmę tik pagal papildomus įrodymus; sulyginti PR #328 base/diff rodinius prieš review; Control Core issue #145 palikti open, kol `recovery_confirmed=true`.
+
+
+### Galutinė CI patikra po 14:50 LT darbo žurnalo commit
+
+- **PATIKRINTA:** main darbo žurnalo commit `1ffdc4803cbe7f74812b158be2047a2262c988ec` automatinis site-check #46885100879 (`push`) baigėsi success 2026-12-02T12:50:26Z. Dashboard JavaScript, HTML/nuorodų/SEO/sitemap, automation compile, topic-radar ir analytics/history/API testai – visi success.
+- **Ribos:** tik dokumentacijos įrašai; jokio produkcijos ar Worker/D1 pakeitimo.
