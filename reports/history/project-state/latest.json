@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "project": "PetTraffic AI",
-  "generated_at": "2026-12-02T14:08:59.409670+00:00",
-  "run_id": "46899244456",
-  "source_commit": "da20fc3cec10ca4c613c94c6294d9b7e8a240ff8",
+  "generated_at": "2026-12-02T14:26:33.909008+00:00",
+  "run_id": "46902592664",
+  "source_commit": "21aae57ff3397f31dd7fa17193f82562d0118516",
   "overall_status": "needs_attention",
   "last_verified_stage": "Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataskaitoje.",
   "next_action": "Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas (warning). Suplanuotas ciklas nuo 2026-12-02 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-02T02:06:34Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
@@ -12,8 +12,8 @@
       "name": "Centrinės API sinchronizavimas",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/46792693127",
-      "created_at": "2026-12-02T02:07:51Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/46899689288",
+      "created_at": "2026-12-02T14:11:12Z"
     },
     {
       "name": "Lighthouse auditas",
@@ -26,8 +26,8 @@
       "name": "Centrinis valdymo centras",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/46881126633",
-      "created_at": "2026-12-02T12:26:34Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/46899244456",
+      "created_at": "2026-12-02T14:08:51Z"
     },
     {
       "name": "Debesijos read-only užduočių vykdytojas",
@@ -39,7 +39,7 @@
     {
       "name": "Cloudflare Worker + D1",
       "state": "success",
-      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 8 min.",
+      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 11 min.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }
@@ -70,16 +70,16 @@
   },
   "recommendations": [
     {
+      "id": "ga4-connection",
+      "priority": "high",
+      "title": "Patikrinti GA4 duomenų prieigą",
+      "next_action": "Patikrinti GA4 paslaugos paskyros skaitymo prieigą ir API atsakymą."
+    },
+    {
       "id": "search-visibility",
       "priority": "medium",
       "title": "Patikrinti Google paieškos matomumą",
       "next_action": "Patikrinti URL indeksavimo būseną, sitemap apdorojimą ir ar svarbiausi puslapiai prieinami Googlebot."
-    },
-    {
-      "id": "sitemap-processing",
-      "priority": "info",
-      "title": "Stebėti Google sitemap apdorojimą",
-      "next_action": "Pakartotinai patikrinti kitame cikle; sitemap pakartotinai neteikti, jei jis jau pateiktas."
     },
     {
       "id": "topic-rss-gaps",
