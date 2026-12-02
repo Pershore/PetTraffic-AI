@@ -21,7 +21,8 @@ Atskiras, read-only projekto stebėjimo puslapis: https://pettraffic-ai.pages.de
 - Cloudflare Pages deploy ID / Cloudflare paskyros nustatymai tiesiogiai nepasiekiami, todėl dashboard rodo tik viešos svetainės HTTP ir GitHub workflow įrodymus.
 - ChatGPT automatikų vykdymo būsena šiame dashboard nėra tiesiogiai skaitoma; rodomas architektūrinis komponentas, ne išgalvotas live statusas.
 - Termux/Codex shell nėra prijungtas prie ChatGPT; rodomas kaip išorinis kūrimo įrankis.
-- /v1/tasks* sąsaja tyčia išjungta; dashboard nesiunčia POST/dispatch komandų ir nekeičia sistemų.
+- Worker `/v1/tasks*` maršrutai įjungti su `TASK_API_ENABLED=true`, bet reikalauja atskiros trumpalaikės GitHub OIDC tapatybės ir tikslaus vaidmens. Gyvas neautentifikuotas `GET /v1/tasks` patikrinimas grąžina HTTP 401; dashboard nesiunčia task API POST užklausų, neturi bearer tokeno ir pats nevykdo komandų.
+- Privatus autentifikuotas dashboard / vieno paspaudimo valdymas dar neįgyvendintas; viešas `/control/` lieka read-only, Issue #248 lieka atviras.
 
 ## Privatumas ir indeksavimas
 - Dashboard yra viešai pasiekiamas tame pačiame Pages domene. noindex,nofollow yra paieškos robotų instrukcija, ne prisijungimo ar prieigos kontrolė.
