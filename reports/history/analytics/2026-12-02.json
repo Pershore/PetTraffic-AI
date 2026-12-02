@@ -75,6 +75,34 @@
       "ga4_top_pages": [],
       "search_intent_themes": {},
       "search_console_top_pages": []
+    },
+    {
+      "run_id": "46899243860",
+      "generated_at": "2026-12-02T14:11:04.654359+00:00",
+      "ga4_status": "no_data",
+      "ga4_period": "2026-11-25 – 2026-12-01",
+      "search_console_status": "available",
+      "search_console_period": "2026-11-23 – 2026-11-29 (duomenys gali vėluoti kelias dienas).",
+      "search_console_details": {
+        "sitemap": {
+          "status": "unknown"
+        },
+        "priority_url_inspections": []
+      },
+      "metrics": {
+        "active_users": null,
+        "new_users": null,
+        "sessions": null,
+        "page_views": null,
+        "organic_sessions_verified": null,
+        "search_impressions": 0.0,
+        "search_clicks": 0.0,
+        "search_ctr": 0.0,
+        "average_position": 0.0
+      },
+      "ga4_top_pages": [],
+      "search_intent_themes": {},
+      "search_console_top_pages": []
     }
   ]
 }
