@@ -150,3 +150,16 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **PR #328 – PATIKRINTA:** tebėra DRAFT/open, nesujungtas; head `6996f011d66c85184efc75d8d5a54c1a685fedd2`. Palyginus su naujausiu main `74d7fc7`: 3 ahead / 3 behind; compare rodo failus: docs/PROJECT_MEMORY.md. PR CI #46884549984 success, bet PR dar neatnaujintas pagal naujausią main. Nejungti automatiškai.
 - **Schedule / recovery – NEIŠSPRĘSTA:** Daily-suite #46792525916 vis dar vienintelis patvirtintas 2026-12-02 `event=schedule` run su 02:06:34Z timestamp neatitikimu; Control Core turi 4 evidence gaps, `recovery_confirmed=false`; issue #145 open.
 - **Saugumas:** tik dokumentacijos įrašai; produkcija, Worker/D1, DNS, secrets, ARO Vet ir viešas turinys nepakeisti.
+
+
+## Papildoma Worker spragų ir cron įrodymų patikra – 2026-12-02
+
+- **Dokumentai – PATIKRINTA:** main work-log papildytas commit `b24003a1bbca3a2d64ab20a54c26fc41561d21f4`; prieš history atnaujinimą abu dokumentai perskaityti iš teisingų šakų.
+- **Site-check – PATIKRINTA:** #46885202909 success, 2026-12-02T12:51:12Z; visi svetainės ir automatikos validacijos žingsniai success.
+- **Worker diagnostika – PATIKRINTA:** #46881569391 artefaktas patvirtina 5 AI calls, completed, error null, JSON valid, memory present, invalid payloads 0, degraded specialist count 0. Evidence gaps: analytics 1 (`other`), topics 1 (`search_volume_not_available`), content-review 1 (`insufficient_evidence`), coordinator 1 (`other`); technical-SEO 0. Žalių modelio išvesčių nėra, tikslios analytics/content-review priežastys nepatvirtintos.
+- **Duomenų apribojimai – KODO PATIKRA:** Worker analytics gauna agreguotą GA4/GSC snapshot; topics – topic snapshot be patvirtintų paieškos apimčių; content-review gauna keturis puslapius, ištraukiant iki 700 teksto simbolių ir iki 3 išorinių nuorodų. Jokio Worker kodo keitimo.
+- **Daily-suite – NEIŠSPRĘSTA:** #46792525916 yra tikras `schedule` įvykis workflow ID 418322987; run created/start 02:06:34Z, nors to commit YAML cron `10 6,8,10,11 * * *` UTC. Gate logas patvirtina tik dienos deduplikaciją, ne cron kilmę. Nustatymų ar cron nekeičiau.
+- **PR #328 / issue #145:** PR #328 lieka DRAFT/open; compare prieš main 3 ahead / 3 behind, tik `docs/PROJECT_MEMORY.md` kaip skirtumas. Issue #145 open; `recovery_confirmed=false`.
+- **Saugumas:** read-only analizė ir dokumentacija. Production, Worker/D1, DNS, secrets, ARO Vet, viešas turinys ir mokamos paslaugos nepakeistos.
+
+**Kitas veiksmas:** laukti kito tikro Daily-suite schedule; spragas šalinti tik su patvirtintais papildomais įrodymais; PR #328 nejungti automatiškai; issue #145 palikti atvirą.
