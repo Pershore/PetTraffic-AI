@@ -1,5 +1,22 @@
 # Pet traffic – perdavimas 2026-12-02
 
+## Naujausias tęsinys – 2026-12-02 15:30 LT
+
+Šis skyrius atnaujina žemiau esantį 12:10 LT perdavimo momentinį vaizdą.
+
+- Worker /health 13:30:13Z (15:30 LT): ok=true, D1 ir Control Core schema connected, heartbeat site HTTP 200.
+- 2026-12-02 AI ciklas 11:20:24Z–11:20:40Z: completed, 5 AI calls, error_code=null, memory updated; Control Core needs_evidence, 4 evidence gaps, recovery_confirmed=false. Issue #145 paliktas open.
+- Draft PR #331: struktūruotas turinio įrodymų perdavimas ir nepilno JSON fail-closed apdorojimas. CI: Node 89/89, Worker Python 27/27, Cloudflare validation success, site-check success; deploy skipped.
+- Draft PR #332: GA4/GSC trūkstamos metrikos nebelaikomos nuliais. CI: site-check success, analytics/history 172/172.
+- Abiejų PR pakeitimai dar neįtraukti į main ir produkciją. Nekartoti šios dienos AI ciklo.
+- Daily-suite #46792525916 yra tikras event=schedule, tačiau sukurtas/pradėtas 02:06:34Z, nors to paties SHA YAML nurodo 06:10/08:10/10:10/11:10 UTC. Priežastis nepatvirtinta; cron nekeisti, fallback nedispatchinti.
+- Vieša svetainė, dashboard, control, sitemap ir robots atsako HTTP 200. Dashboard'ai READ-ONLY; Issue #248 lieka open.
+- GA4/GSC tuščios metrikos iki PR #332 merge ir naujo snapshot laikomos nepatvirtintomis. Sitemap apdorojimas ir URL indeksavimas nepatvirtinti.
+- #330, #306 ir #267 uždaryti kaip pakeisti current-main PR #331/#332. Issue #145 ir #248 neuždaryti.
+
+Saugumo ribos nepasikeitė: jokio production deploy, Worker/D1 production, D1 write/schema, DNS, secrets, billing, ARO Vet ar viešo turinio pakeitimo.
+
+
 ## Pirmas neužbaigtas veiksmas – šiandienos Worker AI ciklo įrodymas
 
 **Būsena 2026-12-02 12:10 LT: LAUKIA iki 13:20 LT.**
