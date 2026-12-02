@@ -1911,3 +1911,10 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Saugumas:** pakeitimai tik atskiroje PR šakoje ir darbo žurnale. Worker production, D1 duomenys/schema, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir mokamos paslaugos nepakeistos.
 
 **Kitas veiksmas:** atlikti PR #329 žmogaus peržiūrą; tik po atskiro patvirtinimo svarstyti merge ir atskirą Worker deploy. Toliau read-only tirti Daily-suite schedule ir 4 evidence gaps; issue #145 neuždaryti iki `recovery_confirmed=true`.
+
+
+### Galutinė patikra po dokumentų commit – 2026-12-02
+
+- **PATIKRINTA:** work-log commit `5b439e2edaffed29307ecc380c230031e1636660` automatinis site-check #46892752728 (`push`) baigėsi success 2026-12-02T13:33:44Z. Work-log ir history įrašai perskaityti atgal; abu nauji įrašai yra tinkamose šakose.
+- **PATIKRINTA:** PR #329 check-runs visi success: Worker npm test, Python Worker testai, static website/automation validacija, Cloudflare validation, Cloudflare Pages. Deploy job skipped; PR lieka DRAFT/open.
+- **NEIŠSPRĘSTA:** Daily-suite schedule anomalija, Control Core 4 evidence gaps, `recovery_confirmed=false`; issue #145 open. Tai nėra užbaigta vien dėl parserio PR.
