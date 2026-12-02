@@ -105,3 +105,17 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Saugumas:** Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir mokamos paslaugos nepakeisti.
 
 **Kitas veiksmas:** schedule anomaliją tirti tik read-only; PR #328 atnaujinti pagal main ir pakartoti CI prieš review; parserio pataisą rengti atskirame testuojamame PR. Issue #145 neuždaryti, kol `recovery_confirmed=true`.
+
+
+## Tęstinis darbas – 2026-12-02 14:48 LT
+
+- **Privalomi dokumentai – PATIKRINTA:** pradžioje perskaityti `latest.md` iš `automation-history` ir `work-log/README.md` iš `main`. Work-log papildytas main commit `f947a97e49e21d0ce1944eeb58f9527b0254f447`; ši istorijos kopija prieš atnaujinimą turi blob SHA `c054d0878049a47f3d9bfc88a5b9b46bf281eb82`.
+- **Main – PATIKRINTA:** main po work-log commit `f947a97e49e21d0ce1944eeb58f9527b0254f447`; ankstesnis main `556c023ac72c6724a2afb59163c88e35da260f5c`.
+- **PR #328 – ATLIKTA / PATIKRINTA:** dokumentacijos PR šaka atnaujinta pagal main merge commit `e5d550f81fbb2ee1945c30721b8e67c05d3e9ea6`, tėvai main `556c023...` ir senas PR head `ace9780...`. Compare prieš main: 2 ahead / 0 behind, pakeistas tik `docs/PROJECT_MEMORY.md` (+16/-6). Naujo head CI #46884373403 success, Cloudflare Pages success. PR lieka DRAFT/open ir nesujungtas.
+- **Control Center artefaktas – PATIKRINTA:** #46881126633 artifact `pettraffic-control-center` perskaitytas. `recovery_confirmed=false`; schedule warning; AI/control-core warning su 4 evidence gaps. Worker + D1 health / heartbeat toje ataskaitoje success. Artefaktas sugeneruotas 12:26:53Z, todėl tai ne dabartinis realaus laiko matavimas.
+- **Rekomendacijų skaičiai – PATIKRINTA:** agentų ciklo `recommendation_count=1`; atskirame valdymo rekomendacijų faile 4 rekomendacijos. Tai atskiri skaičiai / apimtys, jų nesuplakiau.
+- **Daily-suite schedule – PATIKRINTA, priežastis NEPATVIRTINTA:** dabartinis YAML cron `10 6,8,10,11 * * *` UTC; gruodžio 2 d. daily-suite `event=schedule` #46792525916 sukurtas/pradėtas 02:06:34Z. Iki 14:45 LT kitų daily-suite schedule event'ų nerasta. #46806578092 yra atskiras Google API connectivity check. Cron/settings nekeisti; fallback nenaudotas.
+- **Issue #145 – PATIKRINTA:** open; neuždarytas, nes `recovery_confirmed=false`.
+- **Saugumas:** main pakeistas tik darbo žurnalo įrašu; PR šaka atnaujinta atskirai. Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet ir viešas turinys nepakeisti.
+
+**Kitas veiksmas:** tęsti read-only cron ir Control Core evidence spragų analizę; PR #328 palikti DRAFT, nesujungti automatiškai.
