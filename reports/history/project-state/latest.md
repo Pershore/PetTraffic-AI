@@ -72,3 +72,15 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **PATIKRINTA:** po `main` darbo žurnalo commit `ebb74d807b4add670796226bd4c1a57c62b05cc5` paleistas site-check #46882283670; `push`, success, 20 s. Dashboard JavaScript sintaksė, HTML/nuorodos/SEO/sitemap validacija, `compileall`, topic-radar testai ir analytics/history testai – visi success.
 - **PATIKRINTA:** `reports/work-log/README.md` main šakoje turi šio audito įrašą (blob SHA `216f0d05fac57f3cf2a0844809a79a0721739687`). Šis latest.md papildymas atliktas tik `automation-history` šakoje; failai neperkelti tarp šakų.
 
+
+
+## Tęstinis auditas – 2026-12-02 14:36 LT
+
+- **Privalomi dokumentai – PATIKRINTA:** pradžioje perskaityti latest.md iš automation-history ir work-log README iš main. Šio atnaujinimo latest.md priešrašymo blob SHA: `26cf74298e21a2aab84a38cbcdcf2cb8314cb419`; work-log main atnaujintas atskiru commit `e21f28efc9e7ccfab6742a07bd7dfc2dc0e94571`.
+- **Daily-suite schedule – PATIKRINTA, priežastis NEPATVIRTINTA:** #46792525916 `event=schedule`, success, `created_at=run_started_at=2026-12-02T02:06:34Z`; to paties run `head_sha=355b3e020d2d7dd002236fb2917c21886f11c0cf` YAML turi `10 6,8,10,11 * * *`. Visi trys data job'ai sėkmingi. Run nebuvo runner eilėje, nes created ir started sutampa. Tiksli ankstyvo schedule priežastis neįrodyta; Actions/repo settings per dabartinę jungtį neskaitomi. Cron ir settings nekeisti, fallback nedispatchintas. Vėlesni retry po pirmo sėkmingo tos pačios Vilniaus dienos schedule pagal gate skipinami.
+- **Greičio matavimas – PATIKRINTA:** Daily-suite 43 s; palyginamas 11-30 run 41 s, taigi pagerėjimo nėra. Analytics job 33 s, topic-radar 11 s, live-check 17 s; lygiagretumas jau įdiegtas. Vienas vykdymas neleidžia teigti ilgalaikio pagerėjimo.
+- **Worker AI / D1 – PATIKRINTA pagal 14:32 post-cycle įrodymus:** run_date 2026-12-02, started 13:20:24 LT, completed, 5 AI calls, error_code null, JSON valid, memory present. Control Core `needs_evidence`, 4 evidence gaps, 1 recommendation; `recovery_confirmed=false`. Issue #145 lieka open.
+- **Kanoninė projekto atmintis – ATLIKTA / PARUOŠTA:** `docs/PROJECT_MEMORY.md` pradžios santrauka atnaujinta atskiroje šakoje `docs/refresh-project-memory-20261202`, commit `ace97804d647f1d7885347e4760d3569797bb641`. DRAFT PR #328: https://github.com/Pershore/PetTraffic-AI/pull/328. Tik dokumentas pakeistas; PR CI #46883275493 success, Cloudflare Pages check success. PR nesujungtas.
+- **Saugumas:** Worker/D1 production, D1 schema/data, DNS, secrets, repository settings, permissions, ARO Vet, viešas turinys ir mokamos paslaugos nepakeisti.
+
+**Kitas veiksmas:** toliau tirti schedule laiko kilmę tik read-only; PR #328 palikti DRAFT; issue #145 neuždaryti, kol `recovery_confirmed=true`.
