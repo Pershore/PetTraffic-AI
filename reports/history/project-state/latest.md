@@ -130,3 +130,15 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Schedule – NEIŠSPRĘSTA:** gruodžio 2 d. daily-suite schedule #46792525916 02:06:34Z, nors YAML cron 06:10/08:10/10:10/11:10 UTC; kiti daily-suite schedule event'ai iki šio patikrinimo nerasti. Cron ir settings nekeisti.
 - **Issue #145:** open; neuždarytas.
 - **Saugumas:** tik dokumentacijos PR šaka ir darbo žurnalai; jokio produkcijos, Worker/D1, DNS, secrets, ARO Vet ar viešo turinio pakeitimo.
+
+
+## Tęstinė galutinė patikra – 2026-12-02 po 14:47 LT
+
+- **Privalomi dokumentai – PATIKRINTA:** prieš atnaujinimą dar kartą perskaitytas `latest.md` iš `automation-history` (blob SHA `939fd46a4ba22a65ba15f1f330ce4542f54bd520`) ir `work-log/README.md` iš `main` (blob SHA `aa64fbea1eebe050acfcd30738100cc824cb4f15`). Work-log atnaujintas atskiru main commit `1ffdc4803cbe7f74812b158be2047a2262c988ec`.
+- **Main / CI – PATIKRINTA:** main HEAD prieš work-log įrašą `16ba69ee0dea5096dda782a76febffecf2a9682a`; site-check #46884617344 success. Po šio darbo žurnalo commit turi būti patikrintas naujas automatinis site-check.
+- **PR #328 – PATIKRINTA:** DRAFT/open, nesujungtas; head `6996f011d66c85184efc75d8d5a54c1a685fedd2`; CI #46884549984 success. Compare prieš dabartinį main rodo 3 ahead / 1 behind ir vieną failą `docs/PROJECT_MEMORY.md`, bet PR metadata/files API pateikia pasenusį base SHA `ebb74d8` ir papildomą work-log failą. Neatitikimas neužbaigtas; PR paliktas DRAFT, merge neatliktas.
+- **Daily-suite – NEIŠSPRĘSTA:** #46792525916 `event=schedule` success 02:06:34Z, nors YAML cron 06:10/08:10/10:10/11:10 UTC. Kitų schedule tipų run'ai neįrodo Daily-suite grafiko. Cron/settings nekeisti.
+- **Worker / Control Core – PATIKRINTA pagal 14:26 LT post-cycle artefaktą:** Worker AI ciklas completed, 5 calls, `error_code=null`, JSON valid, memory present; Control Core `needs_evidence`, 4 spragos, `recovery_confirmed=false`. Issue #145 open.
+- **Saugumas:** jokių produkcijos, Worker/D1, DNS, secrets, permissions, ARO Vet ar viešo turinio pakeitimų.
+
+**Kitas veiksmas:** patikrinti po work-log commit automatiškai paleistą site-check; tęsti tik read-only schedule tyrimą; PR #328 palikti DRAFT, issue #145 neuždaryti iki `recovery_confirmed=true`.
