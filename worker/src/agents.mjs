@@ -187,7 +187,7 @@ function removeTrailingCommasOutsideStrings(input) {
   if (inString) {
    output += character;
    if (escaped) escaped = false;
-   else if (character === "\\\\") escaped = true;
+   else if (character === "\\") escaped = true;
    else if (character === '"') inString = false;
    continue;
   }
@@ -198,7 +198,7 @@ function removeTrailingCommasOutsideStrings(input) {
   }
   if (character === ",") {
    let next = index + 1;
-   while (next < input.length && /\\s/.test(input[next])) next++;
+   while (next < input.length && /\s/.test(input[next])) next++;
    if (input[next] === "}" || input[next] === "]") continue;
   }
   output += character;
@@ -215,7 +215,7 @@ function extractFirstJsonObject(input) {
   const character = input[index];
   if (inString) {
    if (escaped) escaped = false;
-   else if (character === "\\\\") escaped = true;
+   else if (character === "\\") escaped = true;
    else if (character === '"') inString = false;
    continue;
   }
@@ -236,7 +236,7 @@ function extractFirstJsonObject(input) {
 
 export function parseResult(raw) {
  if(typeof raw!=="string"||!raw.trim()) return invalidResult("invalid_response","Model returned no text output; this specialist result was not used.");
- const cleaned=raw.trim().replace(/^\\x60{3}(?:json)?\\s*/i,"").replace(/\\s*\\x60{3}$/i,"");
+ const cleaned=raw.trim().replace(/^\x60{3}(?:json)?\s*/i,"").replace(/\s*\x60{3}$/i,"");
  const extracted=extractFirstJsonObject(cleaned);
  const candidates=[cleaned];
  if(extracted && extracted!==cleaned) candidates.push(extracted);
@@ -259,8 +259,8 @@ export function parseResult(raw) {
   }
  }
  if(!parsed) {
-  const message=extracted || cleaned.includes("{")
-   ? "Model response was not valid or complete JSON; this specialist result was not used."
+  const message=extracted
+   ? "Model response was not valid JSON; this specialist result was not used."
    : "Model response was incomplete JSON; this specialist result was not used.";
   return invalidResult("invalid_json",message);
  }
@@ -269,7 +269,7 @@ export function parseResult(raw) {
  if(typeof value.status!=="string"||!required.slice(1).every(key=>Array.isArray(value[key]))) {
   return invalidResult("invalid_json","Model JSON did not contain the required status, findings, recommendations and evidence_gaps fields.");
  }
- const rawStatus=value.status.trim().toLowerCase().replace(/[\\s-]+/g,"_");
+ const rawStatus=value.status.trim().toLowerCase().replace(/[\s-]+/g,"_");
  const statusAliases={reviewed:"reviewed",ok:"reviewed",complete:"reviewed",completed:"reviewed",needs_evidence:"needs_evidence",no_data:"needs_evidence",error:"needs_evidence",monitor:"needs_evidence"};
  const status=statusAliases[rawStatus]||"needs_evidence";
  const strings=k=>value[k].filter(x=>typeof x==="string").slice(0,1).map(x=>x.slice(0,120));
