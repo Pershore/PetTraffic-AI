@@ -1,5 +1,15 @@
 # Pet traffic – perdavimas 2026-12-02
 
+## Naujausia patikrinta sesija – 2026-12-02 16:27 LT
+
+- Vartotojas aiškiai leido sujungti PR #335 ir inicijuoti Worker production deploy.
+- **PR #335 – ATLIKTA:** atnaujinta šaka `fix/worker-agent-evidence-coverage-final-20261202` pagal naujausią main be force-push; compare 4 ahead / 0 behind. Squash merge commit: `21aae57ff3397f31dd7fa17193f82562d0118516`.
+- **CI – PATIKRINTA:** Worker Node 92/92; Worker Python 27/27; site validation ir compileall success; topic 31 testas; analytics/history 172 testai; Cloudflare validation success; snapshot-sync regresijos 13/13. PR deploy job skipped.
+- **Worker production – PATIKRINTA:** deploy workflow #46902592013 `event=push`, success. D1: „No migrations to apply“. Wrangler deploy success, Worker version `e9fa907a-9c44-4385-89a6-a359abe8bca9`. Post-deploy: Worker /health ok, D1 ir Control Core schema connected; neautentifikuotas `/v1/events`=401; Cloudflare Cron `*/15 * * * *` ir `20 10,11 * * *` patvirtinti.
+- **Po merge – PATIKRINTA:** site-check #46902592465 success; Control Center #46902592664 success; work-log #46902592208 success. Main HEAD po automatinio work-log commit `fba497cb5451fb350fe6771d4aa4a663dc92b2f2`.
+- **AI recovery – NEPATVIRTINTA:** 2026-12-02 13:20 LT ciklas įvyko prieš deploy: completed, 5 AI calls, `error_code=null`, tačiau Control Core `needs_evidence`, 4 evidence gaps; analytics ir content-review `needs_evidence`. Šios dienos ciklo nekartoti. Naujos Worker pataisos veikimą tikrinti 2026-12-03 13:20 LT cikle, įrodymus sieti su tuo pačiu run_date ir D1 readback. Issue #145 palikti open.
+- Issue #248 lieka open; dashboard/control READ-ONLY. ARO Vet, DNS, secrets, billing, viešas turinys ir mokamos paslaugos nepakeisti.
+
 ## 2026-12-02 – vartotojo patvirtinimas ir PR #336 sujungimas
 
 - Vartotojas aiškiai sutiko su PR #335 ir #336 sujungimu, tačiau prieš tai buvo aiškiai nurodyta, kad #335 sujungimas gali automatiškai inicijuoti Worker production deploy ir tam reikalingas atskiras aiškus leidimas. Todėl #335 paliktas DRAFT/open; production deploy neinicijuotas.
