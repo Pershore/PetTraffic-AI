@@ -2047,3 +2047,8 @@ Aktyvus techninis darbas: NEMATUOTA.
 4. Po PR #336 merge gauti naują tikrą GA4/GSC snapshot ir patikrinti missing-data semantiką; iki tol trūkstamų duomenų nepaversti nuliais.
 5. Issue #248 palikti open, kol bus atskiras autentifikuoto privataus dashboard projektas ir konkretus saugumo leidimas.
 
+
+
+## 2026-12-02 – savaitinės augimo ataskaitos ir Lighthouse įrodymų patikra
+
+- **Savaitinė augimo ataskaita – PATIKRINTA, metrikos istorinės:** workflow `weekly-growth-review.yml` deklaruoja pirmadienį 18:30 UTC, bet tikras `event=schedule` run #46609290910 prasidėjo 2026-12-01 08:41:45Z; artifact #15467308129 ir `automation-history/reports/history/weekly-review/2026-12-01.json` sėkmingai sukurti. Tai dar vienas scheduler laiko neatitikimo pavyzdys. Ataskaitos GA4 (2026-11-23–29) ir GSC (2026-11-21–27) duomenys surinkti 2026-11-30, iki PR #336 merge; ataskaitoje GA4=0 sesijų, GSC=0 parodymų/paspaudimų, organic_sessions_verified=null, kanalai nepatvirtinti, sitemap pending ir 5 URL nežinomi Google. Dėl senos missing-data semantikos šių nulių nelaikyti galutiniu įrodymu – laukti naujo po-merge snapshot. RSS 210 nuorodų / 7 temos nėra paieškų apimtys. Lighthouse ataskaitoje homepage mobile performance 91 (ankstesnis 100), LCP 1 608 ms, TBT 347 ms, CLS 0; tai vienas matavimas, pakartoti prieš optimizuojant.
