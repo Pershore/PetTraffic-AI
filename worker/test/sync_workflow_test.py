@@ -40,6 +40,8 @@ class SyncWorkflowRoutingTests(unittest.TestCase):
         self.assertIn('String(comment.body || "").trim() === "/pettraffic-run-control-center"', self.workflow)
         self.assertIn('daily.event === "schedule"', self.workflow)
         self.assertIn('dailySync.event === "workflow_run"', self.workflow)
+        self.assertIn("validDailySyncJob", self.workflow)
+        self.assertIn('job.name === "sync" && job.conclusion === "success"', self.workflow)
         self.assertIn('"Sync Pet traffic daily automation suite snapshot #" + dailyRunId', self.workflow)
 
     def test_manual_daily_suite_requires_exact_owner_bridge_verification(self):
