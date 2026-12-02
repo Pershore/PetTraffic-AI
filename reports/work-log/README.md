@@ -1996,3 +1996,13 @@ Aktyvus techninis darbas: NEMATUOTA.
 - Worker /health paskutinė patikra: ok=true, D1 ir Control Core schema connected; AI ciklas 2026-12-02 completed, 5 calls, error_code=null, Control Core needs_evidence su 4 spragomis. Issue #145 open.
 - Daily-suite schedule anomalija ir privatus dashboard lieka neišspręsti; cron / Cloudflare konfigūracija nekeista. Jokių D1 write, DNS, secrets, ARO Vet, viešo turinio ar billing pakeitimų.
 
+## 2026-12-02 – vartotojo patvirtinimas ir PR #336 sujungimas
+
+- Vartotojas aiškiai sutiko su PR #335 ir #336 sujungimu, tačiau prieš tai buvo aiškiai nurodyta, kad #335 sujungimas gali automatiškai inicijuoti Worker production deploy ir tam reikalingas atskiras aiškus leidimas. Todėl #335 paliktas DRAFT/open; production deploy neinicijuotas.
+- **PR #336 – ATLIKTA / sujungta:** vartotojo patvirtinimu, po pakartotinės būsenos ir CI patikros PR #336 sujungtas į main squash metodu. Merge commit: da20fc3cec10ca4c613c94c6294d9b7e8a240ff8. Pakeitimas skirtas tik GA4/GSC ataskaitų ir istorijos trūkstamų duomenų semantikai; trūkstamos reikšmės lieka nežinomos, tik aiškus API nulis rodomas kaip 0, tuščias GA4 rezultatas žymimas no_data.
+- Prieš merge: PR #336 CI – analytics/history ir site-check 172 testai, Control Center workflow success; PR mergeable=true, head SHA ab9acb4491bd8939d231392d31882fd301006214.
+- **PR #335 – LAUKIA:** Worker agentų įrodymų / JSON pataisa lieka draft. Po #336 merge main pasistūmėjo, #335 dabar diverged (3 commits ahead, 2 behind), mergeable=false. Prieš tolimesnį merge reikėtų atnaujinti šaką nuo naujo main, pakartoti CI ir gauti atskirą aiškų leidimą Worker production deploy.
+- Nėra įrodymo, kad #336 merge sukėlė naują deploy; deploy veiksmų specialiai neatlikta. Worker produkcija nekeičiama.
+- Issue #145 lieka open; AI ciklo recovery nepatvirtintas. Issue #248 lieka open; dashboard privatus autentifikuotas valdymas neįgyvendintas.
+- Saugumas: nebuvo D1 write, DNS, secrets, billing, ARO Vet ar viešo turinio pakeitimų.
+
