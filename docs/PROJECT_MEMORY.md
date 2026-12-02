@@ -1,3 +1,19 @@
+## Naujausia patikrinta būsena – 2026-12-02 18:43 LT
+
+- **Main / dokumentai:** main HEAD `cf034757d7cb07307c9a80c8d73de6de3e526320`; privalomi sesijos dokumentai ir automation-history latest.md/json perskaityti. Istorijos latest snapshot automatiškai generuojamas, rankiniu būdu nekeistas.
+- **PR #339 – PARUOŠTA, CI NEPATVIRTINTA:** DRAFT/open, head `4203b3895687b0b8fbabad524b691470b2cfa8b1`, 9 ahead / 0 behind. Peržiūroje aptikta ir pataisyta D1 provenance spraga: dabar reikalaujama, kad tikslus Daily-suite D1 sync run turėtų `sync` job su conclusion=success; tai tikrinama dispatcher ir OIDC child validator pusėje. Pridėti regresijos testai. GitHub Actions run/combined status šiam head dar nėra; Pages preview patvirtintas tik ankstesniam commit `6b2e7ab`. PR nejungti.
+- **Worker / D1:** paskutinis anksčiau patvirtintas health 15:45:12Z HTTP 200, DB ir Control Core connected, heartbeat/site 200. Šioje sesijoje naujo live health patvirtinimo gauti nepavyko (tiesioginė web prieiga neprieinama, Firecrawl kreditai išnaudoti). Worker/D1 produkcija nepakeista.
+- **AI / atmintis – NEPATVIRTINTA:** 2026-12-02 ciklas completed, 5 AI calls, error_code=null, tačiau Control Core needs_evidence, 4 evidence gaps, analytics ir content-review needs_evidence, recovery_confirmed=false. Nekartoti; tikrinti 2026-12-03 13:20 LT ciklą ir to paties run_date D1 readback. Issue #145 lieka open.
+- **Issue #248 / dashboard:** privatus autentifikuotas valdymas nepatvirtintas; vieši dashboard/control lieka READ-ONLY. ARO Vet, DNS, Worker/D1 production, secrets, billing, viešas turinys ir mokamos paslaugos nepakeisti.
+
+### Kiti veiksmai
+1. Sulaukti PR #339 naujausio head GitHub Actions CI ir atitinkamo Pages preview; jei patikros atsiranda, peržiūrėti job logus ir tik tada svarstyti tolesnį veiksmą.
+2. 2026-12-03 13:20 LT patikrinti vienintelį AI ciklą: run_date, 5 AI kvietimus, specialistų įrodymus, Control Core, evidence_gaps, memory_updated_at ir to paties ciklo D1 readback. Issue #145 neuždaryti be recovery_confirmed=true.
+3. Toliau tirti GitHub schedule laikų anomaliją tik read-only; cron nekeisti spėliojant.
+4. Po PR #336 merge paimti naują GA4/GSC snapshot; trūkstamų duomenų nepaversti nuliais.
+
+---
+
 ## Naujausia patikrinta būsena – 2026-12-02 17:50 LT
 
 - **Sesijos startas – PATIKRINTA:** perskaityti `AGENTS.md`, `docs/SESSION_START.md`, `docs/PROJECT_MEMORY.md`, `docs/PETTRAFFIC_AI_HANDOVER_2026-12-02.md`, `reports/work-log/README.md` iš `main` ir `reports/history/project-state/latest.md/json` iš `automation-history`. Main HEAD: `cf034757d7cb07307c9a80c8d73de6de3e526320`.
