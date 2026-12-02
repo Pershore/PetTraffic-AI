@@ -65,3 +65,10 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Greičio auditas – PATIKRINTA:** Daily-suite 43 s (palyginamas 11-30 run 41 s), Control Center 29 s, sync 19 s / 12 s, diagnostics 14 s, site-check 17 s. Nėra pagrindo teigti ilgalaikį pagerėjimą; didžiausi pasikartojantys žingsniai analytics testai ~10,4 s, pip install ~6 s, GA4/GSC report ~9,1 s, live-check ~12,5 s ir control-center report ~13,2 s. Kodo pakeitimų ir naujo PR nėra.
 
 **Kitas veiksmas:** ištirti Daily-suite schedule timestamp neatitikimą; stebėti Control Core įrodymų spragas ir issue #145 palikti open, kol `recovery_confirmed=true`.
+
+
+### Po darbo žurnalo commit atlikta galutinė CI patikra
+
+- **PATIKRINTA:** po `main` darbo žurnalo commit `ebb74d807b4add670796226bd4c1a57c62b05cc5` paleistas site-check #46882283670; `push`, success, 20 s. Dashboard JavaScript sintaksė, HTML/nuorodos/SEO/sitemap validacija, `compileall`, topic-radar testai ir analytics/history testai – visi success.
+- **PATIKRINTA:** `reports/work-log/README.md` main šakoje turi šio audito įrašą (blob SHA `216f0d05fac57f3cf2a0844809a79a0721739687`). Šis latest.md papildymas atliktas tik `automation-history` šakoje; failai neperkelti tarp šakų.
+
