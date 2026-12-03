@@ -65,3 +65,9 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - **Laukia / NEIŠSPRĘSTA:** Issue #145 open, 4 Control Core evidence gaps, `recovery_confirmed=false`; Daily-suite cron timestamp priežastis neaiški; Lighthouse paskutinis success #46505542604 (2026-11-30); PR #339 laukia žmogaus review. Production, Worker/D1 schema/duomenys, DNS, secrets, permissions, ARO Vet ir viešas turinys nepakeisti.
 
 **Kitas veiksmas:** stebėti kitą suplanuotą ciklą, toliau tirti 4 evidence gaps ir Daily-suite schedule laiko anomaliją; PR #339 sujungti tik po atskiro review / leidimo.
+
+
+### Galutinė dokumentų commit patikra – 2026-12-03
+
+- **PATIKRINTA:** work-log main commit `c9f534a86d2a9cc1f495a9c1dcaaf7c84daf857c` post-commit site-check #47110279829 (`push`) success, 2026-12-03T12:54:41Z–12:54:59Z (**18 s**). Dashboard JavaScript, HTML/links/SEO/sitemap, automation compile, topic-radar ir analytics/history/API testų žingsniai success.
+- **PATIKRINTA:** `reports/work-log/README.md` įrašas yra `main` šakoje; šis project-state papildymas yra tik `automation-history` šakoje. Jokių failų nesukurta kitoje šakoje kaip pakaitalo.
