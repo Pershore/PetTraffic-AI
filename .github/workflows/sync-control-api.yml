@@ -167,7 +167,7 @@ jobs:
               const validDailySyncJob = dailySyncJobsResponse.jobs.some(job =>
                 job.name === "sync" && job.conclusion === "success"
               );
-              const issueNumber = Number(String(comment.issue_url || "").match(/\\/issues\\/(\\d+)$/)?.[1] || 0);
+              const issueNumber = Number(String(comment.issue_url || "").match(/\/issues\/(\d+)$/)?.[1] || 0);
               const validBridge = isVerifiedOwnerBridge(bridge);
               const validCommentBase = issueNumber === 145 && comment.user?.login === "Pershore";
               const marker = "Owner-approved fallback | bridge=" + ownerBridgeRunId + " | comment=" + ownerBridgeCommentId;
