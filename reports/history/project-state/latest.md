@@ -64,3 +64,12 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - **PR #339:** DRAFT/open, head `93f4ecee1ed549434fdba1709097384a7860375b`, mergeable=true; naujausio head patikros šiame cikle neatkartotos. PR nesujungtas.
 - **Saugumas:** kodo, PR, Worker/D1 production, D1 write/schema, DNS, secrets, repository settings/permissions, Cloudflare, ARO Vet, viešo turinio ar billing pakeitimų nėra. Aktyvus darbas NEMATUOTAS.
 - **Kitas veiksmas:** laukti bridge komentarui #7411818826; po Control Center paleidimo tikrinti post-13:20 reporto artefaktą, Worker /health, D1/schema/heartbeat, AI run, memory ir Control Core. Issue #145 palikti open iki `recovery_confirmed=true`.
+
+
+### 2026-12-04 14:44 LT – post-cycle bridge ataskaita gauta
+
+- **ATLIKTA:** Issue #145 komentaras #7411818826 suveikė bridge #47336784710 (20 s); Control Center #47336825238 `workflow_dispatch` success (32 s), post-13:20 LT; site-check #47336978983 success (20 s).
+- **PATIKRINTA:** Control Center artefaktas #15840104052, generated 12:43:13Z; `needs_attention=true`, `recovery_confirmed=false`; Worker/D1 success, heartbeat prieš 13 min.; AI/Control Core warning, 1 recommendation, 4 evidence gaps. GA4 `no_data`; Search Console 0 parodymų/paspaudimų dviejuose naujausiuose laikotarpiuose; sitemap pending; RSS gaps 2/7. Lighthouse paskutinis #46505542604 (2026-11-30).
+- **AI – NEPATVIRTINTA:** reportas nepateikia tikslių run_date/status/ai_calls/error_code, memory readback ir control_core status. 08:51 LT diagnostics artefaktas #15816517215 rodo missing ir negali patvirtinti 13:20 ciklo. Naujo diagnostics run po 13:20 nerasta; todėl ciklo statusas nėra PATIKRINTA.
+- **D1 snapshot sync – LAUKIA:** paskutinis patvirtintas sync #47284548950 buvo 08:51 LT; po post-cycle Control Center #47336825238 naujo D1 sync nėra.
+- **Kitas veiksmas:** laukti Worker diagnostics ir D1 snapshot sync; Issue #145 palikti open, kol visi AI/D1 vartai įrodyti ir `recovery_confirmed=true`.
