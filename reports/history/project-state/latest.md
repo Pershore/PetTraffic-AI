@@ -52,3 +52,15 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-04 14:42 LT – post-cycle tęsinys
+
+- **PATIKRINTA:** Daily-suite #47284391705 `event=schedule`, success, 38 s; site-check #47280212240 `event=schedule`, success, 22 s. Control Center #47284486143 `workflow_run`, success, 26 s; D1 sync #47284486141 success, 18 s; vėlesnis sync #47284548950 success, 10 s; Worker diagnostics #47284531706/#47284578804 success, 18/17 s. Main HEAD `c9f534a86d2a9cc1f495a9c1dcaaf7c84daf857c`.
+- **GREITIS:** Daily-suite 2026-12-03 49 s → 2026-12-04 38 s (vieno palyginamo vykdymo skirtumas -11 s / ~22%); ilgalaikis pagerėjimas nepatvirtintas. Lighthouse naujo run šiandien nėra; paskutinis rastas #46505542604 (2026-11-30).
+- **LAUKIA – Worker AI:** ankstesnis Control Center reportas sukurtas 08:50 LT, ne po 13:20. Worker diagnostics šiandienos `run_date` rodo `agent_run.present=false`, `status=missing`, `ai_calls=0`; keturi specialistai ir Control Core missing. D1 memory present, paskutinis įrašas 2026-12-03T11:20:35.957Z, `needs_evidence`. Šiandienos post-13:20 AI ciklas nepatvirtintas.
+- **ATLIKTA – bridge užklausa:** prie Issue #145 pridėtas tikslus `/pettraffic-run-control-center` komentaras ID `7411818826`, nes po 13:20 reporto nebuvo ir ankstesnis Control Center run senesnis nei 60 min. Iki paskutinio patikrinimo naujas bridge / Control Center run dar nepasirodė; komentaro nekartoti.
+- **JSON klaida:** šiandienos diagnostikoje `invalid_event_payload_count=0`, bet content-review specialisto reportas missing; todėl klaidos pasikartojimo nebuvimas nepatvirtintas.
+- **PR #339:** DRAFT/open, head `93f4ecee1ed549434fdba1709097384a7860375b`, mergeable=true; naujausio head patikros šiame cikle neatkartotos. PR nesujungtas.
+- **Saugumas:** kodo, PR, Worker/D1 production, D1 write/schema, DNS, secrets, repository settings/permissions, Cloudflare, ARO Vet, viešo turinio ar billing pakeitimų nėra. Aktyvus darbas NEMATUOTAS.
+- **Kitas veiksmas:** laukti bridge komentarui #7411818826; po Control Center paleidimo tikrinti post-13:20 reporto artefaktą, Worker /health, D1/schema/heartbeat, AI run, memory ir Control Core. Issue #145 palikti open iki `recovery_confirmed=true`.
