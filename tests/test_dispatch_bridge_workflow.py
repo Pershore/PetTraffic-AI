@@ -104,6 +104,38 @@ class DispatchBridgeWorkflowTests(unittest.TestCase):
         self.assertIn('"Deploy PetTraffic control API"', workflow_run_triggers)
         self.assertIn("workflow_dispatch:", control_center)
 
+    def test_standalone_control_center_sync_requires_same_day_scheduled_data_and_readback(self):
+        bridge = Path(".github/workflows/dispatch-daily-suite.yml").read_text(encoding="utf-8")
+        control_block = bridge.split('if (action === "control-center") {', 1)[1].split('if (action === "lighthouse") {', 1)[0]
+        for expected in (
+            'run.event === "schedule"',
+            'run.conclusion === "success"',
+            'vilniusDay(run.created_at) === today',
+            '"analytics", "topic-radar"',
+            '"Sync Pet traffic daily automation suite snapshot #" + dailySuiteRun.id',
+            'dailySyncJobs.some(job => job.name === "sync" && job.conclusion === "success")',
+            'Daily-suite D1 sync #',
+            'run.event === "workflow_run"',
+            'source_kind: "control_center"',
+            'owner_bridge_run_id: String(context.runId)',
+            'owner_bridge_comment_id: String(context.payload.comment.id)',
+            'daily_suite_run_id: String(dailySuiteRun.id)',
+            'daily_suite_sync_run_id: String(dailySync.id)',
+            '"Control Center D1 snapshot sync"',
+            'job.name === "sync" && job.conclusion === "success"',
+        ):
+            with self.subTest(expected=expected):
+                self.assertIn(expected, control_block)
+
+        sync = Path(".github/workflows/sync-control-api.yml").read_text(encoding="utf-8")
+        self.assertIn("github.event.workflow_run.name", sync)
+        self.assertIn("github.event.workflow_run.id", sync)
+        self.assertIn('String(comment.body || "").trim() === "/pettraffic-run-control-center"', sync)
+        self.assertIn('daily.event === "schedule"', sync)
+        self.assertIn('dailySync.event === "workflow_run"', sync)
+        self.assertIn('"Sync Pet traffic daily automation suite snapshot #" + dailyRunId', sync)
+        self.assertIn("D1 sync, or same-day sequence verification", sync)
+
     def test_owner_bridge_fallback_runs_complete_evidence_recovery_chain(self):
         bridge = Path(".github/workflows/dispatch-daily-suite.yml").read_text(encoding="utf-8")
         daily_block = bridge.split('if (action === "daily-suite") {', 1)[1].split('if (action === "sync-latest") {', 1)[0]

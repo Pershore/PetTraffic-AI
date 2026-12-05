@@ -35,6 +35,15 @@ class SyncWorkflowRoutingTests(unittest.TestCase):
         )
         self.assertIn(expected, self.workflow)
 
+    def test_control_center_owner_bridge_sync_is_tied_to_scheduled_d1_source(self):
+        self.assertIn("github.event.workflow_run.id", self.workflow)
+        self.assertIn('String(comment.body || "").trim() === "/pettraffic-run-control-center"', self.workflow)
+        self.assertIn('daily.event === "schedule"', self.workflow)
+        self.assertIn('dailySync.event === "workflow_run"', self.workflow)
+        self.assertIn("validDailySyncJob", self.workflow)
+        self.assertIn('job.name === "sync" && job.conclusion === "success"', self.workflow)
+        self.assertIn('"Sync Pet traffic daily automation suite snapshot #" + dailyRunId', self.workflow)
+
     def test_manual_daily_suite_requires_exact_owner_bridge_verification(self):
         self.assertIn("Owner-approved fallback", self.workflow)
         self.assertIn("github.rest.issues.getComment", self.workflow)
