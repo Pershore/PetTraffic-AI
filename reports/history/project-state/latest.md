@@ -31,7 +31,7 @@
 
 ## PR ir įspėjimas
 
-- PR #342 open, DRAFT, merged=false, compare 7 ahead / 1 behind (diverged), GitHub mergeable=false po šio ciklo work-log commit; laukia žmogaus review, nesujungtas.
+- PR #342 open, DRAFT, merged=false, compare 7 ahead / 2 behind (diverged), GitHub mergeable=true; laukia žmogaus review, nesujungtas.
 - Issue #145 open; neuždaryti, kol Control Core evidence spragos išspręstos ir recovery_confirmed=true.
 
 ## Kitas veiksmas
