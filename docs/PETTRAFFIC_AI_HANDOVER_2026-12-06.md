@@ -66,3 +66,12 @@
 - Produkcija, Worker/D1, DNS, secrets, ARO Vet ir viešas turinys nepakeisti. Issue #145 open; recovery nepatvirtintas.
 - Kitas: PR #343 review, PR #342 saugus atnaujinimas ir testai; 2026-12-07 13:20 LT ciklo content-review įrodymų readback.
 
+
+## 2026-12-06 18:20 LT – tęstinis darbas
+
+- PR #344 (`fix/content-review-evidence-depth-main-sync-20261206`) based on current main, compare 2 ahead / 0 behind, DRAFT/open. CI: site-check #47672260552 success; Worker #146153872972 92 Node + 27 Python tests success; Cloudflare validation success; production Worker deploy skipped; snapshot-sync regression success, production sync skipped. Preview only.
+- PR #343 closed as superseded by #344, not merged. PR #342 remains DRAFT/open; compare 10 ahead / 8 behind, diverged; no merge.
+- Live Worker health 2026-12-06T16:15:13Z: HTTP 200, ok=true, D1/Control Core schema connected, heartbeat site 200. AI run_date 2026-12-06 completed / 5 calls / error_code null; Control Core needs_evidence / 4 gaps / 1 recommendation; analytics and content-review needs_evidence; memory present. PR #344 not deployed, so no recovery claim.
+- GA4/GSC connectivity #47671272263 schedule success; GA4 report rows empty (no_data), GSC impressions/clicks 0 and sitemap pending. Daily-suite #47667652647 schedule success but late; runner queue delay not demonstrated. Lighthouse last successful 2026-11-30.
+- Issue #145 stays open. No production Worker/D1, DNS, secrets, Cloudflare configuration, ARO Vet or public content change.
+- Next: wait for the next daily AI cycle 2026-12-07 13:20 LT; do not rerun today's cycle. Check same-run specialist evidence, Control Core and D1 memory readback. Safely refresh PR #342 only after dedicated review of its changed workflow and tests.
