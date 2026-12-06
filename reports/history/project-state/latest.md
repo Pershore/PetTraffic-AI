@@ -110,3 +110,14 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Daily-suite / issue #145:** vis dar open ir unresolved. Workflow cron yra 06:10, 08:10, 10:10, 11:10 UTC. Šio ciklo metu pilno pagal datą workflow run sąrašo gauti nepavyko; ankstesnis Control Center report nurodė trūkstamą schedule. Vėlesni cron slotai šiame cikle nepatvirtinti, todėl recovery nepažymėtas.
 - **Saugumas:** jokio merge, workflow dispatch, production D1 write, Worker deploy, main workflow pakeitimo, DNS/secrets/permissions pakeitimo. SEO straipsnis liko juodraštis.
 - **Kitas veiksmas:** pilnas Daily-suite schedule run sąrašo patikrinimas; PR #341 review ir D1 readback įrodymo gavimas. Merge ir produkcijos veiksmai lieka atskirai autorizuojami.
+
+
+## 2026-12-06 – PR #342 švari integracija ir CI
+
+- **Dokumentai:** main work-log atnaujintas commit `398d6fef0f63be3f04c30c12ee476275e5e85334`; šis project-state įrašas atskirai rašomas tik į `automation-history`.
+- **PR #342:** https://github.com/Pershore/PetTraffic-AI/pull/342; clean branch `fix/control-center-d1-sync-provenance-clean-20261206`, head `34c16615abbfa08d17dd170fd3943674b0a9bbdd`. Prieš galutinį work-log commit compare buvo 5 ahead / 0 behind. PR DRAFT, nesujungtas; žmogaus review reikalingas.
+- **CI – SĖKMINGAS:** site-check #47665629824; snapshot-sync test job #47665629802 (sync skipped PR event); Worker test ir Cloudflare validation #47665629804 (deploy skipped).
+- **PR #339 ir #341:** uždaryti kaip pakeisti #342; komentarai su nuoroda į #342 palikti. Nė vienas nesujungtas.
+- **Daily-suite / issue #145:** neišspręsta. Ankstesnė Control Center ataskaita fiksavo trūkstamą schedule; pilno workflow run sąrašo pagal datą turimas GitHub veiksmas nepateikė. Issue #145 lieka open; recovery statusas nepatvirtintas. Jokio workflow dispatch ar production D1 write neatlikta.
+- **Saugumas:** jokio merge, Worker deploy, production D1 write, DNS/secrets/permissions/Cloudflare pakeitimo. Straipsnis liko juodraštis.
+- **Kitas veiksmas:** PR #342 review; patikrinti pilną Daily-suite schedule run sąrašą ir tik po patvirtinimo naudoti owner-approved recovery grandinę. Issue #145 neuždaryti iki D1 readback įrodymo.
