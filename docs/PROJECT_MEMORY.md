@@ -1,3 +1,18 @@
+## Naujausia patikrinta būsena – 2026-12-06 18:29 LT
+
+- Main HEAD bazė: `5da4deb8c7eaf444c4f77d8e1224e59ee2b7c076`. PR #344 DRAFT/open, 4 ahead / 0 behind; site-check success, Worker 92 Node + 27 Python tests success, Cloudflare validation success, deploy skipped, snapshot-sync regression success, sync skipped. Nėra merge ar production deploy.
+- PR #342 DRAFT/open, 10 ahead / 16 behind, diverged; senas CI nepatvirtina dabartinės main. Reikia saugaus perkėlimo ir elgsenos testų.
+- Live Worker /health HTTP 200, D1/Control Core schema connected, heartbeat 200. AI 2026-12-06 completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps; analytics ir content-review needs_evidence; topics reviewed su 1 other gap; technical-seo reviewed. Memory present, updated 11:20:30.886Z. Issue #145 open.
+- Live Pages: homepage, dashboard, control, about, privacy ir 4 pagrindiniai gidai HTTP 200; sitemap/robots HTTP 200; trys išbandyti seni URL pasiekė teisingus tikslinius puslapius; 404 pavyzdys grąžino 404. 20 301 redirect taisyklių + 2 dashboard proxy 200.
+- Dashboard yra viešas READ-ONLY, noindex/nofollow nėra autentifikacija; control.js patikros rodo GET/HEAD duomenų užklausas. Paieškos „nerasta“ tekstas turi hidden atributą ir JS jį slepia, kai kortelės rodomos – false alarm, kodo keisti nereikia.
+- GA4 tuščias rows lieka no_data, ne nulis; GSC 0 impressions/clicks, sitemap processing ir 5 URL indexing nepatvirtinti. Automation-history latest.md/json snapshot 17:41 LT – auto-generuojamų failų rankiniu būdu nekeisti.
+- Jokio kodo, merge, production Worker/D1, DNS, secrets, Cloudflare, billing, ARO Vet ar viešo turinio pakeitimo.
+### Kiti veiksmai
+1. 2026-12-07 09:27 LT patikrinti Lighthouse tik su event=schedule.
+2. 2026-12-07 13:20 LT patikrinti vienintelį AI ciklą, visus specialistų įrodymus, Control Core ir to paties ciklo D1/memory readback; nekartoti, jei run_date jau yra.
+3. Saugiai perkelti PR #342 tik su elgsenos testais; tirti GA4 no_data ir GSC sitemap/URL Inspection.
+4. Issue #145 palikti open iki recovery_confirmed=true; Issue #248 palikti open, kol nebus atskiro autentifikuoto valdymo sprendimo.
+ 
 ## Naujausia patikrinta būsena – 2026-12-06 (sesijos pabaigos korekcija)
 
 - **PR #342 – PATIKRINTA:** šaka `fix/control-center-d1-sync-provenance-clean-20261206` buvo sinchronizuota su naujausia `main` įprastu dviejų tėvų merge commit, be force-push. Pakeisti tik duomenų sinchronizavimo workflow ir jų regresijos testai; main work-log, memory ir handover išsaugoti. PR lieka DRAFT/open, merged=false, laukia žmogaus review.
