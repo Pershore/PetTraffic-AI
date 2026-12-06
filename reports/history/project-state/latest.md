@@ -144,3 +144,10 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Work-log:** main darbo žurnalas papildytas šiuo ciklu; commit `5f3c119cb736e94ef717286f13df5acb79d11c63`. Dėl šio naujo main commit PR #342 palyginimas po work-log atnaujinimo yra `5 ahead / 1 behind`; PR šaka šiame cikle neatnaujinta, kad nebūtų daromas nepatvirtintas PR pakeitimas. Dabartinis PR head lieka `9b8e1f477ac077aaf249a216eae5e0af83919744`.
 - **Saugumas:** jokio merge, workflow dispatch, production D1 write, Worker deploy, DNS, secrets, repository settings/permissions, ARO Vet ar viešo turinio pakeitimo. Straipsnis lieka juodraštis. Aktyvus darbo laikas NEMATUOTAS.
 - **Kitas veiksmas:** žmogaus PR #342 review; atskirai tirti Daily-suite schedule event nepristatymą; po atskiro leidimo ir saugaus PR review tikrinti Control Center D1 snapshot sync/readback. Issue #145 neuždaryti iki pilno recovery patvirtinimo.
+
+
+### 2026-12-06 – PR #342 būsenos galutinė korekcija
+
+- Po work-log commit `5f3c119cb736e94ef717286f13df5acb79d11c63` pakartotinis GitHub patikrinimas patvirtino PR #342 compare `5 ahead / 1 behind`, status `diverged`, `mergeable=false`; PR tebėra DRAFT/open, merged=false. Ankstesnis PR aprašas ir ankstesnė 5/0 patikra buvo teisingi iki naujo main work-log commit, bet nebėra dabartinė būsena.
+- PR šaka šiame cikle neperrašyta ir neatnaujinta; nebuvo force-push, merge ar kodo pakeitimo. PR review dabar turėtų vykti tik po atskiro šakos atnaujinimo / naujo CI patvirtinimo.
+- Work-log ir šis project-state failas atnaujinti atitinkamai tik `main` ir `automation-history` šakose. Naujausia project-state blob SHA prieš šį papildymą: `0941ce6669857a199e06423e35073f0d5a1ce90a`.
