@@ -1,3 +1,14 @@
+# Naujausia sesijos būsena – 2026-12-06 18:12 LT
+
+- **Main / dokumentavimas PATIKRINTA:** main HEAD po automatinio work-log commit 750dc55861d8c49464c99cbff17c31f6589a8a5c. Work-log ir handover atnaujinti; automatinis work-log workflow #47671345410 success, site-check #47671345387 success. automation-history latest.md/json tebėra 17:41 LT snapshot; automatiniai failai rankiniu būdu nekeisti.
+- **PR #343 – PARUOŠTA / CI PATIKRINTA:** content-review evidence fix, head 96fde67c0d2c1006f6e5e5bb8dca6743563fc0df, 2 failai (worker/src/agents.mjs, worker/test/agents.test.mjs). Pateikia iki 3 turinio pastraipų, puslapio kelią, antraštes, išorinių veterinarinių šaltinių URL ir perspėjimą; 1300 simbolių / puslapiui, bendras 6000 simbolių model input limitas. PR #343 open/DRAFT, merged=false. CI: site-check #47671211553 success; Worker Node 92/92 + Python 27/27 success; Cloudflare validation success; production Worker deploy skipped; snapshot-sync test success, sync skipped. Cloudflare Pages PR preview deploy success – tai ne production.
+- **PR #342 – NEPATVIRTINTA:** owner-authorized Control Center/D1 provenance pakeitimas open/DRAFT. Compare su main 10 ahead / 1 behind (diverged); mergeable laukas nėra review pakaitalas. PR nesujungti, kol šaka nebus saugiai atnaujinta ir elgsenos testai peržiūrėti.
+- **AI / atmintis:** 2026-12-06 ciklas completed, 5 AI calls, error_code=null, bet Control Core needs_evidence, 4 spragos, recovery_confirmed=false. Content-review spragos tikėtina priežastis – ankstesnis įrodymų ekstraktorius perduodavo tik įžangą/antraštes/nuorodų etiketes/pabaigą; pataisa PR #343 dar neprodukcijoje. Antro dienos ciklo nepaleisti. Issue #145 palikti open.
+- **GA4 / GSC:** GA4 API ir Search Console API nepriklausomas connectivity run #47671272263 (event=schedule) success 2026-12-06 16:09:17Z; abu API request success. Tai patvirtina prieigą, bet ne realių GA4 page_view įvykių gavimą; GA4 2026-11-29–12-05 tuščias rows lieka „Duomenų nėra“, ne nulis. GSC 2026-11-27–12-03 aggregate 0 impressions/clicks; sitemap pending, URL Inspection 5 prioritetinių URL nepatvirtinta.
+- **Schedule:** Daily-suite tikras event=schedule #47667652647 success, bet paleistas 4h23 po paskutinio cron slot; runner queue vėlavimo nerasta, tiksli GitHub scheduler priežastis nežinoma. Cron nekeisti.
+- **Saugumas:** Worker/D1 production, DNS, secrets, Cloudflare config, billing, ARO Vet ir viešas turinys nepakeisti. Dashboard READ-ONLY. Kitas AI ciklas 2026-12-07 13:20 LT.
+
+---
 # Naujausia sesijos būsena – 2026-11-20 06:30 LT
 
 - **D1 diagnostikos grandinė PATIKRINTA:** PR #293 sujungtas į main (`00402eafc94a26a66b5c5bee71f1b18d6f80f55c`). Diagnostika dabar paleidžiama po sėkmingo snapshot sync workflow_run.
