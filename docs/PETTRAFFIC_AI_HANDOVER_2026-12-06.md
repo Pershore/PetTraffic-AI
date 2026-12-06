@@ -94,3 +94,15 @@
 - GA4 no_data (ne nulis); GSC 0 impressions/clicks, sitemap processing ir 5 URL indexing nepatvirtinti. automation-history latest snapshot 17:41 LT; auto-failų rankiniu būdu nekeisti.
 - Jokio kodo, merge, Worker/D1 production, DNS, Cloudflare, secrets, billing, ARO Vet ar viešo turinio pakeitimo.
 - Kitas: 2026-12-07 09:27 LT tikrinti Lighthouse schedule; 13:20 LT vieną AI ciklą ir specialistų/D1 readback; PR #342 perkelti tik su elgsenos testais. Issue #145 ir #248 lieka open.
+
+
+## 2026-12-06 vakaras – sesijos tęsinys
+
+- Current main bazė `c45c6690ca069cc374be66c138dd629cdcae8a4f`.
+- Content-review evidence fix atnaujintas PR #345; 2 failai, 2 commits ahead / 0 behind; site-check, Worker tests, Cloudflare validation, snapshot-sync regression success. Production Worker deploy ir sync skipped; Pages preview tik preview.
+- Control Center/D1 provenance saugumo fix atnaujintas PR #346; 5 failai, 5 commits ahead / 0 behind; galutinis CI site-check, snapshot-sync regression, Worker tests ir Cloudflare validation success. Production deploy/sync skipped.
+- Seni PR #344 ir #342 uždaryti kaip superseded; jų šakos/istorija išsaugotos. #345 ir #346 lieka DRAFT/open, reikia žmogaus review ir atskiro sprendimo dėl merge / produkcijos.
+- Live Worker /health 200; AI 2026-12-06 completed, 5 calls, error_code null, memory present, bet Control Core needs_evidence / 4 gaps. Issue #145 open.
+- GA4 2026-11-29–12-05 no_data; GSC 2026-11-27–12-03 0 impressions/clicks; sitemap pending, 5 URL inspection unknown. Nulių ir indeksavimo išvadų nepervertinti.
+- Jokių production Worker/D1, DNS, secrets, Cloudflare config, ARO Vet, billing ar viešo turinio pakeitimų.
+- Kitas: 2026-12-07 09:27 LT Lighthouse schedule ir 13:20 LT AI ciklo readback; Issue #145 uždaryti tik kai `recovery_confirmed=true`.
