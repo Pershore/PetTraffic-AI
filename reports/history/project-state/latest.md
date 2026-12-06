@@ -82,3 +82,16 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **D1 snapshot sinchronizavimas – LAUKIA:** diagnostikos artefakte šiandienos analytics/topic snapshot'ai yra iš fallback #47639787617, bet Control Center/recommendation snapshot'ai vis dar nurodo ankstesnį report #47639910173. Naujo post-cycle report #47651965499 snapshot į D1 dar nepatvirtintas; naujo sync run nerasta. D1 memory readback patvirtintas, bet tai nėra naujo Control Center snapshot sync įrodymas.
 - **Health/schema ribos:** Control Center #47651965499 nurodo Worker API + D1 health success ir heartbeat prieš 10 min.; tiesioginis /health URL per šią sesiją neatsidarė, o schema laukai atskirai nepateikti. Todėl health suvestinė PATIKRINTA pagal artefaktą, bet pilna schema patikra – NEPATVIRTINTA.
 - **Recovery – NEPATVIRTINTA:** `recovery_confirmed=false`; 4 evidence gaps, Daily-suite schedule šiandien nepatvirtintas, post-cycle Control Center D1 snapshot dar nesinchronizuotas. Issue #145 lieka open.
+
+
+## 2026-12-06 – tęstinis techninis ir SEO etapas
+
+- **Darbo pradžios protokolas – PATIKRINTA:** latest.md perskaitytas iš `automation-history`; main darbo žurnalas atskirai atnaujintas `main` šakoje commit `96b283c20fc9963246336291103cf61b0f287d18`. Work-log neperkeltas į automation-history.
+- **PR #339 – ATLIKTA:** patvirtinta ir ištaisyta dvigubo backslash regex klaida bridge identifikatorių validacijoje; pridėtas semantinis regresijos testas. Head `ef13c2ae4775d54b669f5cf51d48e9e3b7762a59`; PR DRAFT/open, mergeable=true, nesujungtas.
+- **CI – PATIKRINTA:** #47663007677 site-check success; #47663007674 snapshot-sync test job success, sync skipped (PR event); #47663007893 Worker test job ir Cloudflare validation success, deploy skipped. Produkcinis Worker nepakeistas.
+- **Daily-suite – NEPATVIRTINTA:** 2026-12-06 `event=schedule` įrodymo nėra; #47639787617 yra tik workflow_dispatch fallback. Tiksli GitHub schedule nepristatymo priežastis nepatvirtinta; repository settings nekeisti.
+- **D1 snapshot – LAUKIA:** Control Center #47651965499 post-cycle snapshot D1 readback vis dar nepatvirtintas. PR #339 numato fail-closed provenance validaciją; būtina review, merge tik atskiru savininko sprendimu.
+- **SEO – PATIKRINTA:** homepage metadata pagrindai yra; OG/Twitter image neatitikimas užfiksuotas, bet viešai netaisytas. Sitemap turi 7 URL. Google Trends/paieškos apimčių skaičiai šiame cikle nepatvirtinti.
+- **Turinys – PARUOŠTA:** parengtas pilnas lietuviškas žiemos letenų priežiūros straipsnio juodraštis, slug `/articles/suns-letenu-prieziura-ziema.html`, SEO title/meta description, vidinių nuorodų planas. Remtasi LRT 2026-12-03 veterinaro komentaru ir Cornell vet rekomendacijomis. Nepublikuota, sitemap nekeistas.
+- **Saugumas:** jokio merge, production deploy, Worker/D1 write/schema pakeitimo, DNS, secrets, repository settings/permissions, ARO Vet ar mokamų paslaugų pakeitimo. Aktyvaus darbo laikas NEMATUOTAS.
+- **Kitas veiksmas:** stebėti PR #339 naujausio head CI/review; diagnozuoti Daily-suite schedule event pristatymą; gauti Control Center snapshot D1 readback įrodymą. Straipsnį publikuoti tik po atskiro vartotojo patvirtinimo.
