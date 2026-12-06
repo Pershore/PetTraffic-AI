@@ -343,3 +343,17 @@ Tikras bootstrap iš Termux patvirtintas: Linux proot, Git, GitHub CLI, Codex CL
 - **Valdymo skydas / Termux:** `/control/` lieka viešas noindex komandų skydas su 7 fiksuotomis komandomis, kurios kopijuojamos į owner-only issue #145; tai nėra tiesioginis vieno paspaudimo valdymo API. `/v1/tasks*` sąmoningai lieka 503 iki atskiros agentų tapatybės ir privataus autentifikavimo. Termux bridge CI success patvirtina tik shell scenarijų validaciją, ne nuolatinę Android shell jungtį.
 - **Likutinė išvada:** pagrindinis tinklalapis, GA4/GSC ryšys, D1 snapshot kelias, Worker/heartbeat ir Control Center veikia. Visa autonominė grandinė **dar ne iki galo PATIKRINTA** dėl vėluojančių cron, 2 trūkstamų ChatGPT automatikų vykdymų ir laukiančio realaus po-deploy AI ciklo. Issue #145 lieka atviras.
 - Automation-history `latest.md` rankiniu būdu nekeistas, nes jis yra Control Center sugeneruotas snapshot ir paskutinis jo vykdymas vis dar pažymi `stale`; nauja būsena turi būti užrašyta tik po tikro naujo Control Center run. Jokio ARO Vet, DNS, Worker/D1 konfigūracijos, secrets, viešo turinio, billing ar mokamų paslaugų pakeitimo neatlikta.
+
+
+---
+
+# Naujausia sesijos būsena – 2026-12-06 vakaras
+
+- Privalomi starto dokumentai perskaityti; automation-history latest.md/json neperrašyti.
+- Main bazė `c45c6690ca069cc374be66c138dd629cdcae8a4f`.
+- PR #345 current-main content-review fix: site-check #47676526898, Worker #47676526892, snapshot-sync #47676526923 success; production deploy/sync skipped; Pages preview success.
+- PR #346 current-main Control Center/D1 provenance fix: po regex testo korekcijos site-check #47676860666, snapshot-sync #47676860615, Worker #47676860604 success; production deploy/sync skipped.
+- PR #344 ir #342 uždaryti kaip superseded; #345 ir #346 DRAFT/open, žmogaus review / atskiro production leidimo laukia.
+- Live Worker /health HTTP 200; D1/schema connected, heartbeat site 200. 2026-12-06 AI completed / 5 calls / error_code null, tačiau Control Core needs_evidence / 4 gaps / recovery_confirmed=false. Issue #145 open.
+- GA4 no_data; GSC 0 impressions/clicks, sitemap pending, 5 URL inspection unknown. GA4 consent opt-in gali paaiškinti dalį duomenų trūkumo, bet priežastis nepatvirtinta.
+- Kitas: 2026-12-07 09:27 LT Lighthouse tikras schedule; 13:20 LT vienas AI ciklas ir to paties ciklo specialistų / Control Core / D1 memory readback. Issue #248 lieka open; dashboard/control READ-ONLY.
