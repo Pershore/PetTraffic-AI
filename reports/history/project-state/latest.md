@@ -1,42 +1,47 @@
 # PetTraffic AI – paskutinė patikrinta projekto būsena
 
-- Atnaujinta: 2026-12-06T15:41:00Z (17:41 LT)
+- Atnaujinta: 2026-12-06T18:00:18.425628+00:00
 - Būsena: **REIKIA DĖMESIO**
-- Naujausias valdymo centro reportas: #47667728128
-- Naujausia diagnostika: #47667805733
-- Main šaltinio commit: 8f3653620f711c041ff0af1186f83ff953a7aa8c
+- GitHub run: 47682498794
+- Šaltinio commit: 98797b8c865b2590de5a2b153b8c062f8502e05e
 
 ## Paskutinis patikrintas etapas
 
-2026-12-06 suplanuotas Daily-suite ciklas, analytics/topic D1 sync, Control Center reporto D1 sync ir Worker AI/D1 read-only diagnostika patikrinti.
-
-## Patvirtinti procesai
-
-- Daily-suite: event=schedule, #47667652647, completed/success.
-- Analytics/topic snapshot D1 sync: #47667728089, completed/success; 2 snapshot write/read patvirtinti.
-- Control Center: #47667728128, completed/success.
-- Control Center D1 sync: #47667775582, completed/success; 2 snapshot write/read patvirtinti.
-- Worker AI ciklas: run_date=2026-12-06, status=completed, ai_calls=5, error_code=null, report JSON valid_object.
-- D1 memory: present; paskutinis run 2026-12-06, status=needs_evidence.
-- Worker/D1 health: Control Center reportas nurodo success; diagnostika sėkmingai atlikta SELECT-only režimu.
-
-## Likusios problemos
-
-- Control Core: needs_evidence, 4 evidence gaps, 1 recommendation; recovery_confirmed=false.
-- Analytics specialistas: trūksta Search Console duomenų (`search_console_data_missing`).
-- Topics specialistas: 1 bendro pobūdžio (`other`) spraga.
-- Content-review specialistas: `insufficient_evidence`.
-- GA4 2026-11-29–12-05 API grąžino tuščią rezultatą; nulis nepatvirtintas. API auth ir analytics workflow success, todėl reikia atskirti duomenų nebuvimą nuo property/API prieigos.
-- Search Console 2026-11-27–12-03 pateikė 0 parodymų ir 0 paspaudimų; URL inspection būsena dar nepatvirtinta, sitemap pateiktas ir laukia apdorojimo.
-
-## PR ir įspėjimas
-
-- PR #342 open, DRAFT, merged=false, compare 7 ahead / 2 behind (diverged), GitHub mergeable=true; laukia žmogaus review, nesujungtas.
-- Issue #145 open; neuždaryti, kol Control Core evidence spragos išspręstos ir recovery_confirmed=true.
+Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataskaitoje.
 
 ## Kitas veiksmas
 
-Read-only GA4 tuščio atsakymo priežasties tyrimas, Search Console URL inspection/sitemap būklės patikra ir specialistų evidence gaps analizė.
+Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning). AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.
+
+## Patvirtinti procesai
+
+- GA4, temų radaras ir svetainės stebėjimas: Paskutinis paleidimas sėkmingas.
+- Centrinės API sinchronizavimas: Paskutinis paleidimas sėkmingas.
+- Lighthouse auditas: Paskutinis paleidimas sėkmingas.
+- Centrinis valdymo centras: Paskutinis paleidimas sėkmingas.
+- Debesijos read-only užduočių vykdytojas: Paskutinis debesijos užduoties vykdymas sėkmingas.
+- Cloudflare Worker + D1: Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 0 min.
+
+## Problemos
+
+- **AI agentai + control-core atmintis** (warning): AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4. – https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health
+
+## Laukiančios patikros
+
+- Nėra.
+
+## AI agentų ir atminties patikra
+
+- Būsena: **warning** – AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.
+- Patikros šaltinis: https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health
+
+## Rekomendacijos
+
+- **[high] Patikrinti GA4 duomenų prieigą** – Patikrinti GA4 paslaugos paskyros skaitymo prieigą ir API atsakymą.
+- **[medium] Patikrinti Google paieškos matomumą** – Patikrinti URL indeksavimo būseną, sitemap apdorojimą ir ar svarbiausi puslapiai prieinami Googlebot.
+- **[info] Stebėti Google sitemap apdorojimą** – Pakartotinai patikrinti kitame cikle; sitemap pakartotinai neteikti, jei jis jau pateiktas.
+- **[low] Stebėti tuščias temų RSS užklausas** – Patikrinti, ar tai laikinas Google News RSS rezultatų nebuvimas; nekurti temų paklausos išvadų iš šių skaičių.
+- **[high] Pašalinti automatizacijų būklės problemas** – Atidaryti centrinio valdymo GitHub įspėjimą ir taisyti konkretaus proceso klaidą.
 
 ## Nekeičiamos saugumo ribos
 
