@@ -1358,3 +1358,10 @@ GitHub API patvirtino, kad Daily-suite run #44119444026 buvo tikras event=schedu
 - PR #343 (fix/content-review-evidence-depth-20261206) – Worker content-review įrodymų ekstraktoriaus pataisa; iki 3 prasmingų pastraipų, puslapio kelias, antraštės, veterinarinių šaltinių URL, perspėjimas. Head 96fde67c0d2c1006f6e5e5bb8dca6743563fc0df; CI patvirtino 92 Node + 27 Python testus, site-check ir Cloudflare validation. PR DRAFT, ne merge; production deploy skipped. Kitas 2026-12-07 AI ciklas patikrins realią specialistų evidence kokybę.
 - GA4/GSC connectivity #47671272263 (schedule) success; abi API užklausos success. Tai neįrodo GA4 event ingestion; tuščias GA4 report rows lieka „Duomenų nėra“, ne nulis. GSC sitemap pending, prioritetinių URL indeksavimas nepatvirtintas.
 - PR #342 lieka DRAFT/diverged (10 ahead / 1 behind); nejungti be atnaujinimo ir review. Issue #145 lieka open iki recovery_confirmed=true.
+## 2026-12-06 18:20 LT – PR #344 ir gyvas Worker health
+
+- PR #344 naujai perkeltas ant main (2 ahead / 0 behind), DRAFT/open. CI: 92 Node + 27 Python testai, site-check, Cloudflare validation ir snapshot-sync regression success; Worker production deploy ir snapshot sync skipped per PR. #343 uždarytas kaip superseded, ne merge.
+- PR #342 10 ahead / 8 behind, diverged; senas CI netinka dabartinei main versijai, nejungti. Issue #145 open.
+- Live /health 18:15 LT: ok=true, D1/schema connected, heartbeat 200. AI run 2026-12-06 completed, 5 calls, error_code=null, bet Control Core needs_evidence su 4 spragomis; analytics ir content-review specialistai needs_evidence; memory present. PR #344 dar nediegtas, poveikis nepatvirtintas.
+- GA4/GSC API connectivity success, bet GA4 rows no_data; GSC 0 impressions/clicks, sitemap pending, prioritetinių URL indexing unknown. Daily-suite schedule success, vėlavimas apie 4h23. Lighthouse laukia kito savaitinio audito.
+- Jokių produkcijos, Worker/D1, DNS, secrets, Cloudflare, ARO Vet ar viešo turinio pakeitimų.
