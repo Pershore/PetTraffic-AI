@@ -409,22 +409,22 @@ export function extractPublicPageEvidence(html, path, status = 200) {
 const CONTENT_REVIEW_TEXT_LIMIT = 1300;
 
 function cleanContentReviewText(html) {
- return String(html||"").replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi," ")
-  .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi," ")
-  .replace(/<br\\b[^>]*>/gi," ").replace(/<\\/(?:p|li|h[1-6]|div|section|blockquote)>/gi," ")
+ return String(html||"").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ")
+  .replace(/<br\b[^>]*>/gi," ").replace(/<\/(?:p|li|h[1-6]|div|section|blockquote)>/gi," ")
   .replace(/<[^>]+>/g," ").replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&")
   .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&quot;/gi,'"')
-  .replace(/&#39;/gi,"'").replace(/\\s+/g," ").trim();
+  .replace(/&#39;/gi,"'").replace(/\s+/g," ").trim();
 }
 
 export function extractContentReviewEvidence(html, path = "") {
  const raw=String(html||"");
- const main=(raw.match(/<main\\b[^>]*>([\\s\\S]*?)<\\/main>/i)||[])[1]||raw;
- const body=main.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi," ")
-  .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi," ");
- const headings=[...body.matchAll(/<h[1-3]\\b[^>]*>([\\s\\S]*?)<\\/h[1-3]>/gi)]
+ const main=(raw.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)||[])[1]||raw;
+ const body=main.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ");
+ const headings=[...body.matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/gi)]
   .map(match=>cleanContentReviewText(match[1])).filter(Boolean).slice(0,5);
- const paragraphs=[...body.matchAll(/<(?:p|li|blockquote)\\b[^>]*>([\\s\\S]*?)<\\/(?:p|li|blockquote)>/gi)]
+ const paragraphs=[...body.matchAll(/<(?:p|li|blockquote)\b[^>]*>([\s\S]*?)<\/(?:p|li|blockquote)>/gi)]
   .map(match=>cleanContentReviewText(match[1])).filter(text=>text.length>=35);
  const medicalTerms=/veterinar|simptom|požym|skub|nedels|šlap|viduri|vėm|krauj|apsinuod|gydym|vaist|temperat|dehidrat|neėd|neger|skausm|kvėp|dus|pavoj|rizik|traukul|negal|apžiūr|kliniko|pagalb/gi;
  const ranked=paragraphs.map((text,index)=>({text,index,score:[...text.matchAll(medicalTerms)].length}))
@@ -438,7 +438,7 @@ export function extractContentReviewEvidence(html, path = "") {
  const excerpts=selected.map(item=>item.text.slice(0,165)).join(" | ").slice(0,450);
  const seen=new Set();
  const sources=[];
- for(const match of body.matchAll(/<a\\b[^>]*href\\s*=\\s*(["'])(https?:\\/\\/[^"']+)\\1[^>]*>([\\s\\S]*?)<\\/a>/gi)) {
+ for(const match of body.matchAll(/<a\b[^>]*href\s*=\s*(["'])(https?:\/\/[^"']+)\1[^>]*>([\s\S]*?)<\/a>/gi)) {
   try {
    const url=new URL(match[2]);
    if(!["http:","https:"].includes(url.protocol)||url.hostname===new URL(SITE).hostname) continue;
@@ -459,7 +459,7 @@ export function extractContentReviewEvidence(html, path = "") {
   "Veterinariniai šaltiniai: "+sourceText.slice(0,330),
   disclaimer?"Pabaigos perspėjimas: "+disclaimer.slice(0,140):"",
  ].filter(Boolean);
- return sections.join("\\n").slice(0,CONTENT_REVIEW_TEXT_LIMIT);
+ return sections.join("\n").slice(0,CONTENT_REVIEW_TEXT_LIMIT);
 }
 async function getPublicContent(env) {
  const pages=[]; const fetcher=env.FETCH||fetch;
