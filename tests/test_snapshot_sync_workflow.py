@@ -62,8 +62,8 @@ class SnapshotSyncWorkflowTests(unittest.TestCase):
 
     def test_control_center_bridge_identifiers_use_digit_only_validation(self):
         workflow = Path(".github/workflows/sync-control-api.yml").read_text(encoding="utf-8")
-        self.assertIn(r"value => /^\\d+$/.test(value)", workflow)
-        self.assertNotIn(r"value => /^\\\\d+$/.test(value)", workflow)
+        self.assertIn(r"value => /^\d+$/.test(value)", workflow)
+        self.assertNotIn(r"value => /^\\d+$/.test(value)", workflow)
 
 if __name__ == "__main__":
     unittest.main()
