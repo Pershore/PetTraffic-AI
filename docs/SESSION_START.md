@@ -1,3 +1,15 @@
+# Naujausia sesijos būsena – 2026-12-06 vakaras (AI / atminties diagnostika)
+
+- Main bazė: a438408180c544fa54f081a5eea52d8e5ca95e50. Privalomi starto dokumentai perskaityti: AGENTS.md, docs/SESSION_START.md, reports/history/project-state/latest.md/json (automation-history), reports/work-log/README.md, docs/PROJECT_MEMORY.md ir naujausias handover.
+- Gyvas Worker /health 18:30:12Z: HTTP 200, D1/Control Core schema connected, site heartbeat 200. AI 2026-12-06 completed / 5 calls / error_code=null; Control Core needs_evidence / 4 gaps / recovery_confirmed=false; memory present, updated 11:20:30.886Z.
+- Read-only D1 diagnostika #47667805733 / artifact #15995119043: 7 SELECT, rows_written=0; visi keturi tos pačios dienos source snapshot tipai patvirtinti. Specialistai: analytics needs_evidence (search_console_data_missing), topics reviewed su 1 other gap, technical-seo reviewed be spragų, content-review needs_evidence (insufficient_evidence). Koordinatorius pakartojo analytics spragą; 4 gap count sudaro 3 unikalūs kodai.
+- PR #345 content-review evidence fix jau sujungtas ir Worker production deploy #47682498785 success, bet 2026-12-06 AI ciklas buvo prieš deploy. Read-only gyvų 4 gidų ekstrakcijos patikra: visi 200, 31–58 pastraipos, 22–40 medicininių pastraipų, po 2 išorinius šaltinius ir disclaimer. Įvestis pasiekiama; modelio peržiūra dar nepatvirtinta.
+- Analytics: GA4 no_data, ne nulis; Search Console API available ir aggregate 0 impressions/clicks, bet query/page rows tuščios, sitemap pending, Google download nėra, 5 URL Inspection nepatvirtinti. Tai detalių/indeksavimo įrodymų trūkumas, ne įrodytas API auth gedimas. Topics: 2/7 RSS kategorijų be antraščių, tai nėra search volume.
+- PR #346 DRAFT/open, atskiras owner-authorized D1 sync kelias; šiame darbe nekeistas. Issue #145 open. automation-history latest.md/json automatiškai generuojami, rankiniu būdu nekeisti.
+- Jokio antro 2026-12-06 AI ciklo, D1 write, Worker deploy, PR merge, DNS/Cloudflare/secrets/billing, ARO Vet ar viešo turinio pakeitimo.
+- Kitas veiksmas: 2026-12-07 13:20 LT vienintelis AI ciklas; sutikrinti visus specialistų įrodymus, Control Core, evidence_gaps ir to paties ciklo D1/memory readback. Issue #145 neuždaryti, kol recovery_confirmed=true.
+
+---
 # Naujausia sesijos būsena – 2026-12-06 (po PR #345 diegimo ir PR #346 peržiūros)
 
 - **Main / PR #345 – ATLIKTA, Worker PATIKRINTA:** PR #345 squash merge commit `98797b8c865b2590de5a2b153b8c062f8502e05e`; main HEAD po automatinio work-log commit `233d89c0f7184cb3fbd31d575a9e99e6b42b440a`. Worker production deploy run #47682498785 (`event=push`) success; versija `17ffe948-b133-409f-8ace-0306b7406bc9`; D1 migracijų nebuvo („No migrations to apply“). Gyvas /health HTTP 200, D1 ir Control Core schema connected, heartbeat site 200.
