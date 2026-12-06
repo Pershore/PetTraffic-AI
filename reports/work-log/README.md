@@ -2136,3 +2136,14 @@ Aktyvus techninis darbas: NEMATUOTA.
 
 
 - **PR #341 mergeability pakartotinis patikrinimas:** po šio PR sukūrimo į `main` įrašytas darbo žurnalo commit `5576e2bb5c759f20507ee17243c077691e688733`; dėl to PR tapo 5 ahead / 1 behind ir GitHub grąžino `mergeable=false`. Pataisų failai nekonfliktuoja pagal turinį, bet automatinio merge nedaryti. Paruošiamas švarus tos pačios pataisos branch nuo naujausio main; senas PR #341 bus pažymėtas kaip pakeistas nauju PR.
+
+
+## 2026-12-06 – PR #342 švari integracija ir CI
+
+- **Pradžios protokolas:** prieš šį ciklą perskaityti abu istorijos dokumentai tinkamose šakose. Work-log atnaujinamas tik `main` šakoje.
+- **PR #342 – PARUOŠTAS REVIEW:** https://github.com/Pershore/PetTraffic-AI/pull/342. Šaka `fix/control-center-d1-sync-provenance-clean-20261206`, head `34c16615abbfa08d17dd170fd3943674b0a9bbdd`; compare prieš šį žurnalo commit buvo 5 ahead / 0 behind. PR DRAFT, mergeable=true, nesujungtas.
+- **CI – SĖKMINGAS:** site-check #47665629824 success; snapshot-sync test job #47665629802 success (sync job skipped PR event); Worker test ir Cloudflare validation #47665629804 success, production deploy skipped. Jokio production D1 readback tai neįrodo.
+- **Pasenę PR:** #339 ir #341 uždaryti kaip pakeisti #342; abiejuose palikti komentarai su nuoroda į naują PR. Nė vienas nesujungtas.
+- **Daily-suite / Issue #145:** lieka neišspręsta. Ankstesnė Control Center ataskaita rodė trūkstamą suplanuotą ciklą; pilnas visų šios dienos workflow run sąrašas šiame cikle nebuvo pasiekiamas per turimą GitHub veiksmą. Cron faile: 06:10, 08:10, 10:10, 11:10 UTC. Issue #145 paliktas open; jokio rankinio recovery dispatch nebuvo.
+- **Produkcijos sauga:** nebuvo merge, workflow dispatch, production D1 write, Worker deploy, DNS, secrets, permissions ar Cloudflare konfigūracijos pakeitimų. SEO straipsnis liko juodraštis, nepublikuotas.
+- **Kitas veiksmas:** žmogaus review PR #342; po patvirtinimo atskirai nuspręsti dėl merge. Tada tik per owner-approved kelią patikrinti Daily-suite schedule, Control Center report ir D1 write/readback; Issue #145 neuždaryti iki pilno recovery patvirtinimo.
