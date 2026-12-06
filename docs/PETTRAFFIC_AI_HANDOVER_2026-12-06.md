@@ -75,3 +75,10 @@
 - GA4/GSC connectivity #47671272263 schedule success; GA4 report rows empty (no_data), GSC impressions/clicks 0 and sitemap pending. Daily-suite #47667652647 schedule success but late; runner queue delay not demonstrated. Lighthouse last successful 2026-11-30.
 - Issue #145 stays open. No production Worker/D1, DNS, secrets, Cloudflare configuration, ARO Vet or public content change.
 - Next: wait for the next daily AI cycle 2026-12-07 13:20 LT; do not rerun today's cycle. Check same-run specialist evidence, Control Core and D1 memory readback. Safely refresh PR #342 only after dedicated review of its changed workflow and tests.
+
+## 2026-12-06 18:23 LT – galutinė PR #344 patikra
+
+- PR #344 head `767ffe9a6f23b8a845e8c7f7af6dbb84d2d9ef2a`; šaka turi naujausią main per normalų merge commit, compare 3 ahead / 0 behind. CI: site-check #47672545266 success; Worker #146154770835 92 Node + 27 Python tests success; Cloudflare validation success; production Worker deploy skipped; snapshot-sync regression #146154770963 success, production sync skipped. PR DRAFT/open, ne merge.
+- PR #343 uždarytas kaip superseded. PR #342 10 ahead / 8 behind, diverged; paliktas DRAFT/open, nesujungtas.
+- Live /health HTTP 200, D1/schema connected, AI 2026-12-06 completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 spragos. Issue #145 open.
+- Jokio production Worker/D1, DNS, secrets, Cloudflare config, ARO Vet ar viešo turinio pakeitimo. Kitas AI ciklas 2026-12-07 13:20 LT.

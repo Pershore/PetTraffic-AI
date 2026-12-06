@@ -1365,3 +1365,8 @@ GitHub API patvirtino, kad Daily-suite run #44119444026 buvo tikras event=schedu
 - Live /health 18:15 LT: ok=true, D1/schema connected, heartbeat 200. AI run 2026-12-06 completed, 5 calls, error_code=null, bet Control Core needs_evidence su 4 spragomis; analytics ir content-review specialistai needs_evidence; memory present. PR #344 dar nediegtas, poveikis nepatvirtintas.
 - GA4/GSC API connectivity success, bet GA4 rows no_data; GSC 0 impressions/clicks, sitemap pending, prioritetinių URL indexing unknown. Daily-suite schedule success, vėlavimas apie 4h23. Lighthouse laukia kito savaitinio audito.
 - Jokių produkcijos, Worker/D1, DNS, secrets, Cloudflare, ARO Vet ar viešo turinio pakeitimų.
+
+## 2026-12-06 18:23 LT – PR #344 fresh-base CI
+
+- PR #344 šaka sync su main `be1fd5c43cb9af9814437083e25eaa2120cb8113` per merge commit `767ffe9a6f23b8a845e8c7f7af6dbb84d2d9ef2a`, compare 3 ahead / 0 behind. Fresh CI #47672545266 site-check success; #146154770835 92 Node + 27 Python tests success; Cloudflare validation success; production deploy skipped; snapshot-sync regression success, sync skipped. PR draft, not merged.
+- PR #343 superseded/closed. PR #342 10 ahead / 8 behind, diverged, not mergeable; no merge. Live health ok, but AI Control Core still needs_evidence / 4 gaps. Next AI cycle 2026-12-07 13:20 LT; Issue #145 open.

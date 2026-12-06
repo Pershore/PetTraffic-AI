@@ -2255,3 +2255,11 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Kiti prioritetai:** GA4/GSC connectivity #47671272263 `event=schedule` success, tačiau GA4 2026-11-29–12-05 tuščias rows lieka `no_data`, ne nulis; GSC 2026-11-27–12-03 0 impressions/clicks, sitemap pending, 5 URL indexing unknown/not checked. Daily-suite #47667652647 buvo `event=schedule` success, bet paleistas ~4h23 po paskutinio cron slot; runner queue delay neįrodytas. Lighthouse paskutinis patvirtintas 2026-11-30; kitas savaitinis run laukiamas.
 - **Saugumas:** jokio merge, Worker/D1 production deploy, D1 write, DNS, secrets, Cloudflare config, billing, ARO Vet ar viešo turinio pakeitimo šiame etape nebuvo. Naujų mokamų paslaugų / priklausomybių nėra.
 - **Kitas veiksmas:** laukti kito numatyto 2026-12-07 13:20 LT AI ciklo (nekartoti šiandien), tikrinti to paties ciklo specialistų įrodymus, Control Core, D1 memory readback; atskirai spręsti PR #342 atnaujinimą ir Lighthouse grafiką.
+
+### 2026-12-06 18:23 LT – PR #344 sinchronizavimas ir galutinė CI patikra
+
+- PR #344 šaka sinchronizuota su naujausia main `be1fd5c43cb9af9814437083e25eaa2120cb8113` normaliu dviejų tėvų merge commit `767ffe9a6f23b8a845e8c7f7af6dbb84d2d9ef2a`; force-push nenaudotas. Compare 3 ahead / 0 behind, tik du Worker source/test failai skiriasi nuo main.
+- **Šviežia CI – PATIKRINTA ant head `767ffe9a6f23b8a845e8c7f7af6dbb84d2d9ef2a`:** site-check #47672545266 success; Worker #146154770835 92/92 Node + 27/27 Python success; Cloudflare validation success; production Worker deploy skipped; snapshot-sync regression #146154770963 success, production sync skipped. PR #344 DRAFT/open, mergeable=true, merged=false. Jokių produkcijos veiksmų.
+- PR #343 uždarytas kaip superseded, ne merged. PR #342 lieka DRAFT/open, 10 ahead / 8 behind, diverged; mergeable=false. PR #342 senieji testai nepatvirtina dabartinės main; reikia atskiro saugaus perkėlimo ir elgsenos testų.
+- Live Worker health 18:15 LT lieka ok=true, D1/schema connected, heartbeat 200; AI 2026-12-06 completed/5 calls/error_code null, bet Control Core needs_evidence su 4 spragomis. PR #344 dar neprodukcijoje.
+- Kitas AI ciklas 2026-12-07 13:20 LT; šiandien antro ciklo nepaleisti. Issue #145 open.

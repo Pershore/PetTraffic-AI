@@ -1,3 +1,14 @@
+# Naujausia sesijos būsena – 2026-12-06 18:23 LT
+
+- Main code baseline prieš šį docs-only įrašą: `be1fd5c43cb9af9814437083e25eaa2120cb8113`. Privalomi starto dokumentai ir automation-history latest.md/json perskaityti; latest snapshot 17:41 LT, automatiniai failai nekeisti.
+- PR #344 head `767ffe9a6f23b8a845e8c7f7af6dbb84d2d9ef2a`; normalus merge su latest main, compare 3 ahead / 0 behind. CI: site-check #47672545266 success; Worker #146154770835 92 Node + 27 Python tests success; Cloudflare validation success; Worker deploy skipped; snapshot-sync regression #146154770963 success, sync skipped. PR DRAFT/open, ne merge.
+- PR #343 closed as superseded, not merged. PR #342 DRAFT/open, 10 ahead / 8 behind, diverged, mergeable=false; senas CI netinka dabartiniam main.
+- Live Worker /health 2026-12-06T16:15:13Z HTTP 200, ok=true, D1/schema connected, heartbeat 200. AI run_date 2026-12-06 completed / 5 calls / error_code null; Control Core needs_evidence / 4 gaps / 1 recommendation; analytics + content-review needs_evidence; memory present. PR #344 dar neprodukcijoje.
+- GA4/GSC connectivity #47671272263 schedule success; GA4 rows no_data, GSC 0 impressions/clicks, sitemap pending, 5 URL inspection unknown. Daily-suite schedule #47667652647 success, apie 4h23 vėlavimas iki run creation; runner queue delay nenustatytas. Lighthouse last success 2026-11-30.
+- Issue #145 open; kitas AI ciklas 2026-12-07 13:20 LT. Šiandien antro ciklo nepaleisti. Jokio Worker/D1 production, DNS, secrets, Cloudflare config, billing, ARO Vet ar viešo turinio pakeitimo.
+
+---
+
 # Naujausia sesijos būsena – 2026-12-06 18:20 LT
 
 - Main HEAD audito pradžioje: `f399e0f42a68b984dd51474bcc7cc2b41cce71f3`; dokumentų pakeitimai šioje sesijoje sukurs naujus main commitus. Privalomi starto dokumentai ir automation-history latest.md/json perskaityti; latest snapshot 17:41 LT, automatiniai failai nekeisti.
