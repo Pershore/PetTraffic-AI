@@ -49,5 +49,20 @@ class SnapshotSyncWorkflowTests(unittest.TestCase):
         self.assertIn("OK: D1 snapshot write/read verified.", workflow)
 
 
+    def test_workflow_run_sync_name_identifies_its_exact_source_run(self):
+        workflow = Path(".github/workflows/sync-control-api.yml").read_text(encoding="utf-8")
+        self.assertIn("github.event.workflow_run.name", workflow)
+        self.assertIn("github.event.workflow_run.id", workflow)
+        self.assertIn("Sync {0} snapshot #{1}", workflow)
+        self.assertIn('dailySync.event === "workflow_run"', workflow)
+        self.assertIn('"Sync Pet traffic daily automation suite snapshot #" + dailyRunId', workflow)
+        self.assertIn('String(comment.body || "").trim() === "/pettraffic-run-control-center"', workflow)
+        self.assertIn('daily.event === "schedule"', workflow)
+
+    def test_control_center_bridge_identifiers_use_digit_only_validation(self):
+        workflow = Path(".github/workflows/sync-control-api.yml").read_text(encoding="utf-8")
+        self.assertIn(r"value => /^\d+$/.test(value)", workflow)
+        self.assertNotIn(r"value => /^\\d+$/.test(value)", workflow)
+
 if __name__ == "__main__":
     unittest.main()
