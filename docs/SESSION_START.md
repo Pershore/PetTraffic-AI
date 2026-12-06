@@ -1,3 +1,15 @@
+# Naujausia sesijos būsena – 2026-12-06 18:29 LT
+
+- Privalomi starto dokumentai perskaityti; automation-history latest.md/json tebėra 17:41 LT snapshot, rankiniu būdu nekeisti.
+- Main code baseline `5da4deb8c7eaf444c4f77d8e1224e59ee2b7c076`. PR #344 head `5560997ac60bba8802021ac78332b9a7830634a8`, 4 ahead / 0 behind, DRAFT/open; site-check #47672736088, Worker #47672736130 (92 Node + 27 Python), Cloudflare validation ir snapshot-sync regression #47672736154 success; production deploy/sync skipped.
+- PR #342 10 ahead / 16 behind, diverged, DRAFT/open; nejungti.
+- Live Worker /health 200, D1/Control Core schema connected, heartbeat 200. AI 2026-12-06 completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps; analytics + content-review needs_evidence; memory updated 11:20:30.886Z. Issue #145 open.
+- Live homepage, dashboard/control, about/privacy, 4 guides, sitemap ir robots HTTP 200; trys retires URL redirect testai pasiekė teisingus galutinius puslapius; 404 testas grąžino 404. Dashboard noindex/nofollow, viešas READ-ONLY.
+- Search empty-state įtarimas atmestas: elementas turi hidden, JS jį slepia, kai randamos kortelės. GA4 no_data, GSC indexing/sitemap processing nepatvirtinti.
+- Jokių kodo ar produkcijos pakeitimų. Kitas: 2026-12-07 09:27 LT Lighthouse schedule; 13:20 LT AI ciklas; saugiai peržiūrėti PR #342.
+ 
+---
+
 # Naujausia sesijos būsena – 2026-12-06 18:23 LT
 
 - Main code baseline prieš šį docs-only įrašą: `be1fd5c43cb9af9814437083e25eaa2120cb8113`. Privalomi starto dokumentai ir automation-history latest.md/json perskaityti; latest snapshot 17:41 LT, automatiniai failai nekeisti.
