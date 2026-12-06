@@ -95,3 +95,6 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Turinys – PARUOŠTA:** parengtas pilnas lietuviškas žiemos letenų priežiūros straipsnio juodraštis, slug `/articles/suns-letenu-prieziura-ziema.html`, SEO title/meta description, vidinių nuorodų planas. Remtasi LRT 2026-12-03 veterinaro komentaru ir Cornell vet rekomendacijomis. Nepublikuota, sitemap nekeistas.
 - **Saugumas:** jokio merge, production deploy, Worker/D1 write/schema pakeitimo, DNS, secrets, repository settings/permissions, ARO Vet ar mokamų paslaugų pakeitimo. Aktyvaus darbo laikas NEMATUOTAS.
 - **Kitas veiksmas:** stebėti PR #339 naujausio head CI/review; diagnozuoti Daily-suite schedule event pristatymą; gauti Control Center snapshot D1 readback įrodymą. Straipsnį publikuoti tik po atskiro vartotojo patvirtinimo.
+
+
+- **PR #339 palyginimo papildymas:** compare su tuo metu esančia main parodė diverged šakas: 12 commits ahead / 8 behind; GitHub `mergeable=false`. PR paliktas DRAFT/open; nejungti ir neforce-push. Main darbo žurnale papildymas įrašytas atskirai `main` šakoje.
