@@ -145,7 +145,7 @@ jobs:
               ownerBridgeCommentId = String(process.env.OWNER_BRIDGE_COMMENT_ID || "");
               const dailyRunId = Number(process.env.DAILY_SUITE_RUN_ID);
               const dailySyncRunId = Number(process.env.DAILY_SUITE_SYNC_RUN_ID);
-              if (![ownerBridgeRunId, ownerBridgeCommentId].every(value => /^\\d+$/.test(value)) ||
+              if (![ownerBridgeRunId, ownerBridgeCommentId].every(value => /^\d+$/.test(value)) ||
                   !Number.isSafeInteger(dailyRunId) || dailyRunId <= 0 ||
                   !Number.isSafeInteger(dailySyncRunId) || dailySyncRunId <= 0) {
                 core.setFailed("Control Center fallback provenance identifiers are incomplete.");
