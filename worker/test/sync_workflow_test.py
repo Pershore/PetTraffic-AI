@@ -29,6 +29,8 @@ class SyncWorkflowRoutingTests(unittest.TestCase):
         )
 
     def test_dynamic_schedule_run_name_is_normalized_for_event_builder(self):
+        self.assertIn("run-name:", self.workflow)
+        self.assertIn("github.event.workflow_run.workflow_id == 418322987 && 'Pet traffic daily automation suite'", self.workflow)
         expected = (
             "github.event.workflow_run.workflow_id == "
             f"{DAILY_SUITE_WORKFLOW_ID} && 'Pet traffic daily automation suite'"
