@@ -54,6 +54,7 @@ class SnapshotSyncWorkflowTests(unittest.TestCase):
         workflow = Path(".github/workflows/sync-control-api.yml").read_text(encoding="utf-8")
         self.assertIn("github.event.workflow_run.name", workflow)
         self.assertIn("github.event.workflow_run.workflow_id == 418322987 && 'Pet traffic daily automation suite'", workflow)
+        self.assertIn("github.event_name == 'pull_request' && format('Validate snapshot sync PR #{0}', github.event.pull_request.number)", workflow)
         self.assertIn("github.event.workflow_run.id", workflow)
         self.assertIn("Sync {0} snapshot #{1}", workflow)
         self.assertIn('dailySync.event === "workflow_run"', workflow)
