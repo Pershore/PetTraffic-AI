@@ -1385,3 +1385,14 @@ GitHub API patvirtino, kad Daily-suite run #44119444026 buvo tikras event=schedu
 
 - PR #344 šaka sync su main `be1fd5c43cb9af9814437083e25eaa2120cb8113` per merge commit `767ffe9a6f23b8a845e8c7f7af6dbb84d2d9ef2a`, compare 3 ahead / 0 behind. Fresh CI #47672545266 site-check success; #146154770835 92 Node + 27 Python tests success; Cloudflare validation success; production deploy skipped; snapshot-sync regression success, sync skipped. PR draft, not merged.
 - PR #343 superseded/closed. PR #342 10 ahead / 8 behind, diverged, not mergeable; no merge. Live health ok, but AI Control Core still needs_evidence / 4 gaps. Next AI cycle 2026-12-07 13:20 LT; Issue #145 open.
+
+
+## 2026-12-06 vakaras – PR #345/#346 current-main ir gyvos būklės korekcija
+
+- Main bazė audito metu: `c45c6690ca069cc374be66c138dd629cdcae8a4f`.
+- PR #344 uždarytas kaip superseded; current-main PR #345 perkelia content-review evidence fix. CI site-check #47676526898, Worker #47676526892 (test + Cloudflare validation; deploy skipped) ir snapshot-sync #47676526923 success.
+- PR #342 uždarytas kaip superseded; current-main PR #346 perkelia owner-authorized Control Center/D1 provenance patikrą. Po vienos testo regex escape korekcijos galutinis CI: site-check #47676860666, snapshot-sync #47676860615, Worker #47676860604 success; production deploy ir sync skipped.
+- PR #345/#346 palikti DRAFT/open, ne merge. Production Worker/D1, D1 duomenys, DNS, secrets, Cloudflare config, ARO Vet ir viešas turinys nepakeisti.
+- Live Worker health HTTP 200, D1/schema connected, heartbeat site 200. 2026-12-06 AI run completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps / recovery_confirmed=false; Issue #145 open.
+- GA4 no_data (ne nulis); GSC 0 impressions/clicks, sitemap pending, URL inspection 5 prioritetinių URL unknown. Consent opt-in yra įdiegtas; jo įtaka GA4 duomenų nebuvimui dar neįrodyta.
+- Kitas: 2026-12-07 09:27 LT Lighthouse schedule; 13:20 LT vienas AI ciklas ir to paties ciklo specialistų / Control Core / D1 readback. Issue #248 lieka open, dashboard/control READ-ONLY.
