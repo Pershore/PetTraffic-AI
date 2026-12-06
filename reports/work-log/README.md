@@ -2121,3 +2121,15 @@ Aktyvus techninis darbas: NEMATUOTA.
 
 
 - **PR #339 palyginimo papildymas:** po istorijos įrašo palyginta su tuo metu esančia main: šaka diverged, 12 commits ahead / 8 behind; GitHub grąžino `mergeable=false`. PR paliekamas DRAFT/open; automatinio merge ar priverstinio atnaujinimo neatlikti. Šis palyginimas atliktas prieš šio papildymo commit.
+
+
+## 2026-12-06 – PR #339 saugus perkėlimas į naują PR #341
+
+- **Pradžios protokolas – PATIKRINTA:** prieš darbus perskaitytas `reports/history/project-state/latest.md` iš `automation-history` ir šis failas iš `main`; SHA prieš įrašymą: history `154dd77036bb76a686244f7a0b45d4015e140f35`, work-log `de1019004580249bdaee545c33010ab6b63efdfa`.
+- **PR #339 integracijos kliūtis – IŠSPRĘSTA BE FORCE-PUSH:** senoji šaka buvo diverged nuo main (12 ahead / 9 behind). Sukurta nauja šaka `fix/control-center-d1-sync-provenance-rebased-20261206` ties dabartiniu main commit `1b4f53a83b395dbe8e23704b23b49d99bd655063`; perkelti tik penki tiksliniai failų pakeitimai. Compare: ahead 5, behind 0.
+- **Naujas PR #341 – PARUOŠTAS:** https://github.com/Pershore/PetTraffic-AI/pull/341. DRAFT/open, mergeable=true, nesujungtas. Įtrauktas Daily-suite scheduled evidence, tikslaus Daily-suite D1 sync run/job tikrinimas, owner bridge patikra, Control Center report ir jo D1 readback patikra.
+- **CI – SĖKMINGAS:** site-check #47665413587 success; snapshot-sync test job #47665413726 success (sync job skipped dėl PR event – tikėtina ir saugu); Worker test ir Cloudflare validation #47665413602 success, deploy skipped. CI patvirtina PR testus, bet ne produkcinį D1 readback.
+- **Senas PR #339 – PAŽYMĖTAS:** paliktas open auditui; pridėtas komentaras, kad tolesnis review turi vykti per PR #341. Jokio merge.
+- **Daily-suite / Issue #145 – NEIŠSPRĘSTA:** issue #145 lieka open. Anksčiau pateiktas Control Center report nurodė, kad suplanuotas ciklas trūksta; šio ciklo metu pilno workflow run sąrašo pagal datą įrankis nepateikė, todėl vėlesnių cron slotų būklė nepatvirtinta. Workflow faile cron nustatyti 06:10, 08:10, 10:10 ir 11:10 UTC; vien workflow_dispatch nepakeičia schedule įrodymo.
+- **Produkcijos sauga:** nebuvo workflow dispatch, production D1 write, Worker deploy, main workflow pakeitimo, DNS/secrets/permissions pakeitimų. Straipsnis liko juodraštis, nepaskelbtas.
+- **Kitas veiksmas:** PR #341 review (palikti DRAFT iki review), patikrinti pilną Daily-suite `event=schedule` run sąrašą ir Control Center D1 readback. Tik po sėkmingų įrodymų spręsti dėl PR merge ir atskiro savininko leidimo production veiksmams.
