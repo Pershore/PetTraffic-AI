@@ -1,15 +1,13 @@
 # Pet traffic – perdavimas 2026-12-06
 
-## Naujausia sesija
+## Naujausia sesija ir PR #342
 
-### PR #342 – šaka sinchronizuota, CI patikrintas
-
-- Dabartinis main: `a52863b1e337ea3c7a3be832efa91e5e9f0fcf8f`.
 - PR šaka: `fix/control-center-d1-sync-provenance-clean-20261206`.
-- Naujas dviejų tėvų merge commit: `32afe492a9edefd0d2891e204f2e066301329693`; parent'ai – main ir ankstesnis PR head `759ac97150c7e005686b31ec3ca011df9cedfc12`.
-- Compare: 8 ahead / 0 behind. Force-push nenaudotas; main work-log išsaugotas.
-- CI: site-check #47668859062 success; snapshot-sync test job #47668859059 success, production sync skipped PR event; Worker tests + Cloudflare validation #47668859039 success, production deploy skipped.
-- PR #342 lieka DRAFT/open, merged=false, laukia žmogaus review. PR aprašas atnaujintas. Jokio merge į main ar Worker production deploy neatlikta.
+- Šaka sinchronizuota su naujausia `main` įprastais dviejų tėvų merge commit; force-push / history rewrite nenaudotas.
+- Main work-log, project memory ir šis handover išsaugoti PR šakos sinchronizavimo metu.
+- Pakeisti tik `.github/workflows/dispatch-daily-suite.yml`, `.github/workflows/sync-control-api.yml` ir trys regresijos testų failai.
+- Naujausio šakos atnaujinimo CI: site-check success; snapshot-sync regression tests success, production sync skipped PR event; Worker tests ir Cloudflare validation success, production deploy skipped PR event.
+- PR #342 lieka DRAFT/open, merged=false, laukia žmogaus review. Jokio merge į main ar Worker production deploy neatlikta.
 
 ## 2026-12-06 workflow įrodymai
 
