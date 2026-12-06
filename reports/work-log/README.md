@@ -2226,3 +2226,16 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Kiti žingsniai:** atskiru PR pagerinti content-review įrodymų pilnumą ir testus; per kitą numatytą AI ciklą 2026-12-07 13:20 LT patikrinti specialistų evidence ir memory readback; tęsti sitemap/URL Inspection stebėjimą; PR #342 sujungti tik po elgsenos testų ir review.
 
 Aktyvaus darbo trukmė: NEMATUOTA.
+
+
+### 2026-12-06 18:10 LT – AI content-review evidence fix (PR #343)
+
+- **Priežastis – PATIKRINTA iš kodo:** `extractContentReviewEvidence` ankstesnė versija pateikė tik įžangą, antraštes, išorinių nuorodų etiketes/hostus ir pabaigos fragmentą. Turinio vidurinės pastraipos ir tikslūs šaltinių URL nebuvo pakankamai perduodami specialistui; tai paaiškina, kodėl content-review negalėjo pateikti patikimų straipsnių įrodymų.
+- **Pataisa – PARUOŠTA PR:** nauja šaka `fix/content-review-evidence-depth-20261206`, PR #343. Dabar atrenkamos iki 3 turinio pastraipų pagal veterinarinės rizikos / simptomų terminus, išsaugomos puslapio nuoroda, antraštės, iki 2 išorinių veterinarinių šaltinių etiketės ir URL bei pabaigos perspėjimas. Triukšmas iš nav / cookie UI pašalinamas. Išlaikomas iki 1300 simbolių puslapiui ir bendras 6000 simbolių AI input limitas.
+- **Testai – PATIKRINTA:** PR head `96fde67c0d2c1006f6e5e5bb8dca6743563fc0df`; site-check #47671211553 success; Worker Node + Python test job #146150520586 success (92 Node tests, 27 Python tests); Cloudflare validation #146150520409 success; Worker deploy skipped (PR); snapshot-sync regression #47671211449 success, sync skipped (PR). PR #343 open/DRAFT/merged=false; jokio Worker production deploy ar viešo turinio pakeitimo.
+- **PR #342 – NEPATVIRTINTA merge:** naujausias compare su main 10 ahead / 1 behind, status diverged; DRAFT/open. Senas PR #342 CI success nėra naujausio main merge įrodymas; žmogaus review ir šakos sinchronizavimas vis dar reikalingi. Nejungti.
+- **GA4 – NEPATVIRTINTA priežastis:** source code patvirtina GA4 įjungimą tik po aiškaus consent; po consent įterpiamas gtag config ir async gtag.js. Šiame audite nebuvo galimybės patikrinti realaus GA4 page_view priėmimo; tuščias API rows nėra įrodymas, kad naudotojų skaičius lygus nuliui. Nekeisti consent logikos be realaus naršyklės / GA4 DebugView įrodymo.
+- **Saugumas:** PR #343 tik Worker kodo ir testų failai; nėra dependency, paid API, Worker/D1 production, DNS, secrets, ARO Vet ar viešo turinio pakeitimų. automation-history latest failai rankiniu būdu nekeisti.
+- **Kitas veiksmas:** peržiūrėti PR #343 naujausią preview/build ir CI; tik po review bei atskiro merge sprendimo leisti kodui patekti į main. Kitas numatytas AI ciklas – 2026-12-07 13:20 LT; jo metu tikrinti content-review evidence, visų specialistų būsenas, Control Core ir memory readback. Issue #145 lieka open.
+
+Aktyvaus darbo trukmė: NEMATUOTA.
