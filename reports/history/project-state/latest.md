@@ -98,3 +98,15 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 
 
 - **PR #339 palyginimo papildymas:** compare su tuo metu esančia main parodė diverged šakas: 12 commits ahead / 8 behind; GitHub `mergeable=false`. PR paliktas DRAFT/open; nejungti ir neforce-push. Main darbo žurnale papildymas įrašytas atskirai `main` šakoje.
+
+
+## 2026-12-06 – saugus PR #339 perkėlimas į #341
+
+- **Pradžios protokolas:** perskaityti abu dokumentai tinkamose šakose. Main darbo žurnalas atnaujintas atskiru commit `5576e2bb5c759f20507ee17243c077691e688733`; jo turinys nekopijuotas į automation-history.
+- **Integracija:** PR #339 šaka buvo diverged nuo main (12 ahead / 9 behind). Sukurta nauja šaka `fix/control-center-d1-sync-provenance-rebased-20261206` nuo tuo metu buvusio main SHA `1b4f53a83b395dbe8e23704b23b49d99bd655063`; perkelti tik 5 tiksliniai failai. Compare: 5 ahead / 0 behind.
+- **PR #341:** https://github.com/Pershore/PetTraffic-AI/pull/341; DRAFT/open, mergeable=true, nesujungtas. Naujas PR turi tą pačią scheduled Daily-suite → exact D1 sync → Control Center → Control Center D1 readback įrodymų grandinę, su owner command, identity, order ir Vilnius day patikromis.
+- **CI – SĖKMINGAS:** site-check #47665413587; snapshot-sync test job #47665413726 (sync job skipped dėl PR event); Worker tests ir Cloudflare validation #47665413602. Production deploy skipped. Tai nėra production D1 readback įrodymas.
+- **PR #339:** paliktas open, pridėtas komentaras, kad tolesnis review vykdomas per #341.
+- **Daily-suite / issue #145:** vis dar open ir unresolved. Workflow cron yra 06:10, 08:10, 10:10, 11:10 UTC. Šio ciklo metu pilno pagal datą workflow run sąrašo gauti nepavyko; ankstesnis Control Center report nurodė trūkstamą schedule. Vėlesni cron slotai šiame cikle nepatvirtinti, todėl recovery nepažymėtas.
+- **Saugumas:** jokio merge, workflow dispatch, production D1 write, Worker deploy, main workflow pakeitimo, DNS/secrets/permissions pakeitimo. SEO straipsnis liko juodraštis.
+- **Kitas veiksmas:** pilnas Daily-suite schedule run sąrašo patikrinimas; PR #341 review ir D1 readback įrodymo gavimas. Merge ir produkcijos veiksmai lieka atskirai autorizuojami.
