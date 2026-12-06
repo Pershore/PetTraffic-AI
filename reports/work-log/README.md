@@ -16,6 +16,19 @@ Paskirtis: fiksuoti atliktus darbus, jų trukmę, patikrinimus ir sprendimus, ka
 
 ## Darbo įrašai
 
+### 2026-12-06 – tęstinė priežiūra: PR #345 deploy, AI evidence, schedule ir PR #346 review
+
+- **Privalomas startas PATIKRINTA:** perskaityti AGENTS.md, SESSION_START.md, automation-history latest.md/json, work-log, PROJECT_MEMORY.md ir 2026-12-06 handover. automation-history snapshot yra automatiškai generuojamas; rankiniu būdu nekeistas.
+- **PR #345 – ATLIKTA / Worker PATIKRINTA:** merge commit `98797b8c865b2590de5a2b153b8c062f8502e05e`; production deploy #47682498785 (`event=push`) success, Worker version `17ffe948-b133-409f-8ace-0306b7406bc9`, D1 „No migrations to apply“. Live /health HTTP 200, D1/Control Core schema connected, heartbeat site 200.
+- **PR #346 – pataisa ATLIKTA, CI PATIKRINTA, merge NEATLIKTA:** live run #47667652647 turi API label „Scheduled daily automation suite“, workflow ID 418322987; PR sync run-name išraiška normalizuota pagal ID, kad atitiktų provenance patikrų tikėtiną label. Pridėti regresijos testai. Site-check #47683300800 success; Worker #47683300790 – 175 Python testai, Cloudflare validation success, deploy skipped; sync #47683300781 – 16 testų success, production sync skipped. PR lieka DRAFT/open, nes keičia savininko autorizuotą D1 write/readback kelią ir laukia atskiro konkretaus review / merge sprendimo.
+- **AI / atmintis – NEPATVIRTINTA:** 2026-12-06 ciklas completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps / recovery_confirmed=false. Analytics search_console_data_missing; topics reviewed su 1 other; technical SEO reviewed; content-review insufficient_evidence. PR #345 content evidence fix jau produkcijoje, bet ciklas įvyko prieš deploy; jo poveikį tikrinti 2026-12-07 13:20 LT. Nekartoti 2026-12-06 ciklo; Issue #145 open.
+- **Grafikai – PATIKRINTA:** Daily-suite schedule #47667652647 created_at=run_started_at=15:33:32Z, 263 min po paskutinio cron slot 11:10Z; paskutinių 20 schedule run median 263 min (12-02 02:06Z anomalija, neatitinkanti deklaruoto cron, atskirta). Site-check schedule #47662176413 created_at=run_started_at=14:39:48Z, 542 min po 05:37Z cron; 20 run mediana 537,5 min. Runner queue delay nematomas; GitHub scheduler priežastis nepatvirtinta; cron nekeistas.
+- **GA4 / GSC:** connectivity #47671272263 schedule success; abi API užklausos pavyko. GA4 7 d. ataskaita tuščia – no_data, ne nulis; tracking JS įkeliamas tik po consent, bet tai neįrodyta kaip vienintelė priežastis. GSC aggregate 0 parodymų/paspaudimų, query/page eilučių nėra; sitemap pending, Google download ir 5 URL Inspection nepatvirtinti. Sitemap pakartotinai neteikti.
+- **Laukia:** 2026-12-07 09:27 LT Lighthouse schedule tikrinimas; 13:20 LT vienintelis AI ciklas ir to paties ciklo specialistų / Control Core / D1 memory readback. Issue #145 palikti open iki recovery_confirmed=true. Issue #248 lieka open; dashboard/control READ-ONLY.
+- **Saugumas:** jokio D1 production write, DNS, Cloudflare production settings, secrets, billing, ARO Vet, mokamų paslaugų ar viešo turinio pakeitimo. PR #346 production sync/deploy job'ai PR event metu skipped.
+
+Aktyvaus darbo trukmė: NEMATUOTA.
+
 ### 2026-12-06 18:29 LT – tęstinė priežiūra: gyva svetainė, Worker, PR ir saugumo ribos
 
 - **Privalomas startas PATIKRINTA:** perskaityti AGENTS.md, docs/SESSION_START.md, automation-history latest.md/json, main work-log, PROJECT_MEMORY.md ir naujausią handover. Automation-history snapshot tebėra 2026-12-06 17:41 LT; auto-generuojamų latest.md/json failų nekeičiau.
