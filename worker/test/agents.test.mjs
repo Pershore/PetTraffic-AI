@@ -507,16 +507,19 @@ test("model JSON with non-string array items is never marked reviewed",()=>{
  assert.match(partial.evidence_gaps[0],/recommendations, evidence_gaps/);
 });
 
-test("content review preserves headings, external veterinary sources and the closing disclaimer",()=>{
- const intro="Gyvūno sveikata ir svarbūs požymiai. ".repeat(20);
- const middle="Išsamus straipsnio tekstas apie simptomus ir saugius veiksmus. ".repeat(40);
+test("content review preserves substantive paragraphs, page path, full veterinary sources and disclaimer",()=>{
+ const intro="Trumpa įžanga apie augintinio priežiūrą. ".repeat(20);
+ const middle="Išsamus straipsnio tekstas apie simptomus, skubios pagalbos požymius ir saugius veiksmus. ".repeat(20);
  const html="<nav>NAVIGATION_NOISE</nav><main><h1>Katės sveikatos vadovas</h1><p>"+intro+"</p><h2>Skubios pagalbos požymiai</h2><p>"+middle+"</p><h2>Patikimi šaltiniai</h2><ul><li><a href='https://www.vet.cornell.edu/health'>Cornell Veterinary Medicine</a></li><li><a href='https://www.acvs.org/small-animal/'>American College of Veterinary Surgeons</a></li></ul><p>Šis straipsnis nepakeičia veterinarijos gydytojo apžiūros.</p></main><section>COOKIE_BANNER_NOISE</section>";
- const evidence=extractContentReviewEvidence(html);
- assert.ok(evidence.length<=1150);
+ const evidence=extractContentReviewEvidence(html,"/articles/kate-negali-pasislapinti-skubi-pagalba.html");
+ assert.ok(evidence.length<=1300);
+ assert.match(evidence,/kate-negali-pasislapinti-skubi-pagalba/);
  assert.match(evidence,/Katės sveikatos vadovas/);
  assert.match(evidence,/Skubios pagalbos požymiai/);
+ assert.match(evidence,/Turinio ištraukos:.*Išsamus straipsnio tekstas/);
  assert.match(evidence,/Cornell Veterinary Medicine/);
- assert.match(evidence,/vet\.cornell\.edu/);
+ assert.match(evidence,/https:\/\/www\.vet\.cornell\.edu\/health/);
+ assert.match(evidence,/American College of Veterinary Surgeons/);
  assert.match(evidence,/nepakeičia veterinarijos gydytojo apžiūros/);
  assert.doesNotMatch(evidence,/NAVIGATION_NOISE|COOKIE_BANNER_NOISE/);
 });
@@ -525,9 +528,10 @@ test("four content-review summaries fit the existing model input budget",()=>{
  const headings=Array.from({length:20},(_,i)=>"<h2>Ilgas skyriaus pavadinimas "+i+" apie augintinio sveikatos požymius</h2>").join("");
  const sources=Array.from({length:4},(_,i)=>"<a href='https://source"+i+".example.org/veterinary'>Veterinarinės medicinos šaltinis "+i+"</a>").join("");
  const html="<main><h1>Gyvūno priežiūra</h1><p>"+"Įžanginis tekstas apie augintinio sveikatą. ".repeat(40)+"</p>"+headings+"<p>"+"Turinio dalis apie simptomus, rizikas ir saugius veiksmus. ".repeat(100)+"</p>"+sources+"<p>Informacija nepakeičia veterinaro apžiūros.</p></main>";
- const publicPages=Array.from({length:4},(_,i)=>({path:"/articles/guide-"+i+".html",status:200,text:extractContentReviewEvidence(html)}));
+ const publicPages=Array.from({length:4},(_,i)=>({path:"/articles/guide-"+i+".html",status:200,text:extractContentReviewEvidence(html,"/articles/guide-"+i+".html")}));
  const input=JSON.stringify({task:"Peržiūrėk viešų puslapių tekstą ir struktūrą.",source:{expected_run_date:"2026-12-02",evidence_status:"available",requested_pages:4,available_pages:4,unavailable_pages:[],public_pages:publicPages}});
  assert.ok(input.length<=6000);
+ assert.ok(publicPages.every(page=>page.text.length<=1300));
 });
 
 test("partial content-review schema is counted as degraded without discarding other specialist results",async()=>{
