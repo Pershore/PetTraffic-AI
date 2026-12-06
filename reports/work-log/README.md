@@ -2133,3 +2133,6 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Daily-suite / Issue #145 – NEIŠSPRĘSTA:** issue #145 lieka open. Anksčiau pateiktas Control Center report nurodė, kad suplanuotas ciklas trūksta; šio ciklo metu pilno workflow run sąrašo pagal datą įrankis nepateikė, todėl vėlesnių cron slotų būklė nepatvirtinta. Workflow faile cron nustatyti 06:10, 08:10, 10:10 ir 11:10 UTC; vien workflow_dispatch nepakeičia schedule įrodymo.
 - **Produkcijos sauga:** nebuvo workflow dispatch, production D1 write, Worker deploy, main workflow pakeitimo, DNS/secrets/permissions pakeitimų. Straipsnis liko juodraštis, nepaskelbtas.
 - **Kitas veiksmas:** PR #341 review (palikti DRAFT iki review), patikrinti pilną Daily-suite `event=schedule` run sąrašą ir Control Center D1 readback. Tik po sėkmingų įrodymų spręsti dėl PR merge ir atskiro savininko leidimo production veiksmams.
+
+
+- **PR #341 mergeability pakartotinis patikrinimas:** po šio PR sukūrimo į `main` įrašytas darbo žurnalo commit `5576e2bb5c759f20507ee17243c077691e688733`; dėl to PR tapo 5 ahead / 1 behind ir GitHub grąžino `mergeable=false`. Pataisų failai nekonfliktuoja pagal turinį, bet automatinio merge nedaryti. Paruošiamas švarus tos pačios pataisos branch nuo naujausio main; senas PR #341 bus pažymėtas kaip pakeistas nauju PR.
