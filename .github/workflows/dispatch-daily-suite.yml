@@ -321,7 +321,82 @@ jobs:
 
             if (action === "control-center") {
               const workflow_id = "control-center.yml";
-              const { data } = await github.rest.actions.listWorkflowRuns({
+              const vilniusDay = value => {
+                const parts = new Intl.DateTimeFormat("en-GB", {
+                  timeZone: "Europe/Vilnius",
+                  year: "numeric",
+                  month: "2-digit",
+                  day: "2-digit"
+                }).formatToParts(new Date(value));
+                const fields = Object.fromEntries(parts.map(part => [part.type, part.value]));
+                return fields.year + "-" + fields.month + "-" + fields.day;
+              };
+              const today = vilniusDay(new Date(now).toISOString());
+              const getRuns = async id => (await github.rest.actions.listWorkflowRuns({
+                owner, repo, workflow_id: id, branch: "main", per_page: 100
+              })).data.workflow_runs;
+              const sleep = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+              const waitForCompletion = async (runId, label, timeoutMs = 5 * 60 * 1000) => {
+                const started = Date.now();
+                while (Date.now() - started < timeoutMs) {
+                  const { data: run } = await github.rest.actions.getWorkflowRun({
+                    owner, repo, run_id: runId
+                  });
+                  if (run.status === "completed") {
+                    if (run.conclusion !== "success") {
+                      throw new Error(label + " failed: " + run.conclusion + " " + run.html_url);
+                    }
+                    return run;
+                  }
+                  await sleep(5000);
+                }
+                throw new Error(label + " did not complete before the bounded wait expired.");
+              };
+
+              const dailyRuns = await getRuns("daily-suite.yml");
+              const dailySuiteRun = dailyRuns.find(run =>
+                run.event === "schedule" && run.head_branch === "main" &&
+                run.status === "completed" && run.conclusion === "success" &&
+                vilniusDay(run.created_at) === today
+              );
+              if (!dailySuiteRun) {
+                core.setFailed("No successful same-day Daily-suite schedule exists. Use the owner-approved /pettraffic-run-daily-suite recovery path; standalone Control Center sync is fail-closed.");
+                return;
+              }
+              const dailyJobs = (await github.rest.actions.listJobsForWorkflowRun({
+                owner, repo, run_id: dailySuiteRun.id, per_page: 100
+              })).data.jobs;
+              for (const requiredJob of ["analytics", "topic-radar"]) {
+                const job = dailyJobs.find(item => item.name === requiredJob);
+                if (!job || job.conclusion !== "success") {
+                  core.setFailed("Daily-suite schedule #" + dailySuiteRun.id +
+                    " lacks successful " + requiredJob + " evidence; Control Center sync was not started.");
+                  return;
+                }
+              }
+
+              const dailySyncTitle = "Sync Pet traffic daily automation suite snapshot #" + dailySuiteRun.id;
+              const dailySync = (await getRuns("sync-control-api.yml")).find(run =>
+                run.event === "workflow_run" && run.head_branch === "main" &&
+                run.status === "completed" && run.conclusion === "success" &&
+                run.display_title === dailySyncTitle &&
+                Date.parse(run.created_at) >= Date.parse(dailySuiteRun.created_at) &&
+                vilniusDay(run.created_at) === today
+              );
+              if (!dailySync) {
+                core.setFailed("No successful D1 readback sync is linked to today's scheduled Daily-suite run. Control Center sync was not started.");
+                return;
+              }
+              const dailySyncJobs = (await github.rest.actions.listJobsForWorkflowRun({
+                owner, repo, run_id: dailySync.id, per_page: 100
+              })).data.jobs;
+              if (!dailySyncJobs.some(job => job.name === "sync" && job.conclusion === "success")) {
+                core.setFailed("Daily-suite D1 sync #" + dailySync.id +
+                  " has no successful OIDC write/readback job; Control Center sync was not started.");
+                return;
+              }
+
+              const { data: data } = await github.rest.actions.listWorkflowRuns({
                 owner, repo, workflow_id, branch: "main", per_page: 100
               });
               const cutoff = now - 60 * 60 * 1000;
@@ -335,10 +410,74 @@ jobs:
                   recent.run_number + " (" + recent.event + ") " + recent.html_url);
                 return;
               }
+
+              const dispatchAt = Date.now();
               await github.rest.actions.createWorkflowDispatch({
                 owner, repo, workflow_id, ref: "main"
               });
-              core.notice("Authorized Control Center workflow_dispatch sent to main.");
+              let controlRun = null;
+              const dispatchDeadline = Date.now() + 2 * 60 * 1000;
+              while (!controlRun && Date.now() < dispatchDeadline) {
+                controlRun = (await getRuns(workflow_id)).find(run =>
+                  run.event === "workflow_dispatch" &&
+                  Date.parse(run.created_at) >= dispatchAt - 30000
+                );
+                if (!controlRun) await sleep(5000);
+              }
+              if (!controlRun) {
+                core.setFailed("Could not locate the dispatched Control Center run; no D1 sync was started.");
+                return;
+              }
+              controlRun = await waitForCompletion(controlRun.id, "Control Center report");
+              const controlJobs = (await github.rest.actions.listJobsForWorkflowRun({
+                owner, repo, run_id: controlRun.id, per_page: 100
+              })).data.jobs;
+              if (!controlJobs.some(job =>
+                job.name === "Read-only automation health and priorities" && job.conclusion === "success"
+              )) {
+                core.setFailed("Control Center run #" + controlRun.id +
+                  " has no successful report-generation job; no D1 sync was started.");
+                return;
+              }
+
+              const controlSyncTitle = "Sync control-center snapshot #" + controlRun.id;
+              const syncDispatchAt = Date.now();
+              await github.rest.actions.createWorkflowDispatch({
+                owner, repo, workflow_id: "sync-control-api.yml", ref: "main",
+                inputs: {
+                  source_run_id: String(controlRun.id),
+                  source_kind: "control_center",
+                  owner_bridge_run_id: String(context.runId),
+                  owner_bridge_comment_id: String(context.payload.comment.id),
+                  daily_suite_run_id: String(dailySuiteRun.id),
+                  daily_suite_sync_run_id: String(dailySync.id)
+                }
+              });
+              let controlSync = null;
+              const syncDeadline = Date.now() + 2 * 60 * 1000;
+              while (!controlSync && Date.now() < syncDeadline) {
+                controlSync = (await getRuns("sync-control-api.yml")).find(run =>
+                  run.event === "workflow_dispatch" && run.display_title === controlSyncTitle &&
+                  Date.parse(run.created_at) >= syncDispatchAt - 30000
+                );
+                if (!controlSync) await sleep(5000);
+              }
+              if (!controlSync) {
+                core.setFailed("Could not locate the owner-authorized Control Center D1 sync run.");
+                return;
+              }
+              controlSync = await waitForCompletion(controlSync.id, "Control Center D1 snapshot sync");
+              const syncJobs = (await github.rest.actions.listJobsForWorkflowRun({
+                owner, repo, run_id: controlSync.id, per_page: 100
+              })).data.jobs;
+              if (!syncJobs.some(job => job.name === "sync" && job.conclusion === "success")) {
+                core.setFailed("Control Center D1 sync #" + controlSync.id +
+                  " has no successful OIDC write/readback job.");
+                return;
+              }
+              core.notice("Owner-authorized Control Center sync completed: Daily-suite schedule #" +
+                dailySuiteRun.id + " → D1 sync #" + dailySync.id + " → Control Center #" +
+                controlRun.id + " → Control Center D1 sync #" + controlSync.id + ".");
               return;
             }
 
