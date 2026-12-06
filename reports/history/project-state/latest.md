@@ -121,3 +121,15 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Daily-suite / issue #145:** neišspręsta. Ankstesnė Control Center ataskaita fiksavo trūkstamą schedule; pilno workflow run sąrašo pagal datą turimas GitHub veiksmas nepateikė. Issue #145 lieka open; recovery statusas nepatvirtintas. Jokio workflow dispatch ar production D1 write neatlikta.
 - **Saugumas:** jokio merge, Worker deploy, production D1 write, DNS/secrets/permissions/Cloudflare pakeitimo. Straipsnis liko juodraštis.
 - **Kitas veiksmas:** PR #342 review; patikrinti pilną Daily-suite schedule run sąrašą ir tik po patvirtinimo naudoti owner-approved recovery grandinę. Issue #145 neuždaryti iki D1 readback įrodymo.
+
+
+## 2026-12-06 – PR #342 galutinai atnaujintas po work-log commit
+
+- **Branch refresh:** main darbo žurnalo commit `398d6fef0f63be3f04c30c12ee476275e5e85334` buvo praleistas PR #342 šakoje. Išsaugotas ankstesnis head atsarginėje šakoje `backup/control-center-d1-sync-before-refresh-20261206`; PR šaka atnaujinta su force-with-lease į naujausią main ir tie patys 5 tiksliniai failai perkelti atgal. Backup išsaugotas.
+- **Dabartinis PR #342 head:** `9b8e1f477ac077aaf249a216eae5e0af83919744`; compare: 5 ahead / 0 behind; GitHub mergeable=true. PR DRAFT/open, merged=false.
+- **CI po refresh – SĖKMINGAS:** site-check #47665817002 success; snapshot-sync test job #47665817003 success (sync skipped PR event); Worker test ir Cloudflare validation #47665816989 success (deploy skipped).
+- **PR aprašas atnaujintas:** įrašytas galutinis head ir tikslūs CI run ID. PR #339 ir #341 uždaryti kaip pakeisti #342; backup branch paliktas rollback/auditui.
+- **Svarbi riba:** PR testai ir Cloudflare token validation nėra production D1 readback įrodymas. Jokio production workflow dispatch, D1 write, Worker deploy ar merge neatlikta.
+- **Work-log chronologija:** main work-log įrašas #342 buvo sukurtas prieš paskutinį branch refresh, todėl jo head SHA yra ankstesnis snapshot; dabartinis autoritetingas head yra PR #342 `9b8e1f4`. Work-log neperrašytas, kad PR šaka vėl neatsiliktų nuo main.
+- **Daily-suite / issue #145:** neišspręsta; issue lieka open, schedule run sąrašas pagal datą vis dar nepatvirtintas per turimą GitHub veiksmą. Nenaudotas rankinis fallback, nes be pilnų schedule/D1 įrodymų jis neatitiktų fail-closed sąlygų.
+- **Kitas veiksmas:** žmogaus review PR #342; tik po review spręsti dėl merge. Po atskiro leidimo patikrinti owner-approved recovery grandinę ir D1 readback. Issue #145 neuždaryti iki pilno recovery patvirtinimo.
