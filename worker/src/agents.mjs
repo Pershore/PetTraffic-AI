@@ -467,7 +467,7 @@ async function getPublicContent(env) {
   try {
    const response=await fetcher(SITE+path,{headers:{"user-agent":"PetTraffic-AgentContentReview/1.0"},redirect:"follow"});
    if(!response.ok){pages.push({path,status:response.status,text:"",source_count:0,source_links:[]});continue;}
-   pages.push({path,status:response.status,text:extractContentReviewEvidence(await response.text())});
+   pages.push({path,status:response.status,text:extractContentReviewEvidence(await response.text(),path)});
   } catch { pages.push({path,status:0,text:"",source_count:0,source_links:[]}); }
  }
  return pages;
