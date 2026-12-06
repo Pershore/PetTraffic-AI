@@ -55,3 +55,14 @@
 2. Read-only ištirti GA4 tuščio rezultato priežastį ir GSC sitemap / URL Inspection.
 3. Išanalizuoti specialistų evidence gaps, nepakartojant šiandienos AI ciklo.
 4. Issue #145 neuždaryti, kol `recovery_confirmed=true` ir visų specialistų įrodymai bei to paties ciklo D1 readback patvirtinti.
+
+
+## 2026-12-06 18:10 LT – tęstinis darbas
+
+- PR #343: `fix/content-review-evidence-depth-20261206`, head `96fde67c0d2c1006f6e5e5bb8dca6743563fc0df`, pakeisti tik `worker/src/agents.mjs` ir `worker/test/agents.test.mjs`. Content-review gauna turinio pastraipas, puslapio kelią, antraštes, veterinarinių šaltinių etiketes/URL ir perspėjimą; 1300 simbolių/puslapiui, 6000 bendras input limitas.
+- PR #343 CI: site-check #47671211553 success; Worker test job #146150520586 success (92 Node + 27 Python); Cloudflare validation success; production deploy skipped; sync skipped. PR paliktas DRAFT/open, be merge.
+- PR #342 compare su main: 10 ahead / 1 behind, diverged; paliktas DRAFT/open. Nesu(si)jungti be žmogaus review ir atnaujinto CI.
+- GA4 įjungiamas tik po consent; realaus page_view priėmimo įrodymo nėra. Tuščias GA4 API atsakymas nelaikomas nuliu.
+- Produkcija, Worker/D1, DNS, secrets, ARO Vet ir viešas turinys nepakeisti. Issue #145 open; recovery nepatvirtintas.
+- Kitas: PR #343 review, PR #342 saugus atnaujinimas ir testai; 2026-12-07 13:20 LT ciklo content-review įrodymų readback.
+
