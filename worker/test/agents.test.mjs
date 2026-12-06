@@ -528,7 +528,7 @@ test("four content-review summaries fit the existing model input budget",()=>{
  const headings=Array.from({length:20},(_,i)=>"<h2>Ilgas skyriaus pavadinimas "+i+" apie augintinio sveikatos požymius</h2>").join("");
  const sources=Array.from({length:4},(_,i)=>"<a href='https://source"+i+".example.org/veterinary'>Veterinarinės medicinos šaltinis "+i+"</a>").join("");
  const html="<main><h1>Gyvūno priežiūra</h1><p>"+"Įžanginis tekstas apie augintinio sveikatą. ".repeat(40)+"</p>"+headings+"<p>"+"Turinio dalis apie simptomus, rizikas ir saugius veiksmus. ".repeat(100)+"</p>"+sources+"<p>Informacija nepakeičia veterinaro apžiūros.</p></main>";
- const publicPages=Array.from({length:4},(_,i)=>({path:"/articles/guide-"+i+".html",status:200,text:extractContentReviewEvidence(html)}));
+ const publicPages=Array.from({length:4},(_,i)=>({path:"/articles/guide-"+i+".html",status:200,text:extractContentReviewEvidence(html,"/articles/guide-"+i+".html")}));
  const input=JSON.stringify({task:"Peržiūrėk viešų puslapių tekstą ir struktūrą.",source:{expected_run_date:"2026-12-02",evidence_status:"available",requested_pages:4,available_pages:4,unavailable_pages:[],public_pages:publicPages}});
  assert.ok(input.length<=6000);
  assert.ok(publicPages.every(page=>page.text.length<=1300));
