@@ -82,3 +82,15 @@
 - PR #343 uždarytas kaip superseded. PR #342 10 ahead / 8 behind, diverged; paliktas DRAFT/open, nesujungtas.
 - Live /health HTTP 200, D1/schema connected, AI 2026-12-06 completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 spragos. Issue #145 open.
 - Jokio production Worker/D1, DNS, secrets, Cloudflare config, ARO Vet ar viešo turinio pakeitimo. Kitas AI ciklas 2026-12-07 13:20 LT.
+
+
+## 2026-12-06 18:29 LT – papildoma gyva patikra
+
+- Main bazė `5da4deb8c7eaf444c4f77d8e1224e59ee2b7c076`; PR #344 head `5560997ac60bba8802021ac78332b9a7830634a8`, compare 4 ahead / 0 behind, DRAFT/open. CI #47672736088 site-check success, #47672736130 Worker 92 Node + 27 Python success / Cloudflare validation success / deploy skipped, #47672736154 snapshot-sync regression success / sync skipped.
+- PR #342 10 ahead / 16 behind, diverged, DRAFT/open; jo dabartinis CI senas, todėl merge negalimas.
+- Live Worker /health HTTP 200; D1/Control Core schema connected, heartbeat 200. AI 2026-12-06 completed, 5 calls, error_code null; Control Core needs_evidence / 4 gaps. Analytics ir content-review needs_evidence, topics reviewed su 1 other gap, technical-seo reviewed. Memory present, updated 11:20:30.886Z.
+- Live homepage, dashboard/control, about/privacy, 4 core guides, sitemap ir robots HTTP 200; 3 senų URL redirect bandymai pasiekė numatytus puslapius, 404 bandymas tikras 404. 20 301 taisyklių ir 2 dashboard proxy 200.
+- Dashboard noindex/nofollow, bet ne autentifikuotas; viešas READ-ONLY. Pagrindinio puslapio „nerasta“ tekstas hidden, o JS jį slepia radus kortelių – klaidingas scrape įspūdis, kodo keisti nereikia.
+- GA4 no_data (ne nulis); GSC 0 impressions/clicks, sitemap processing ir 5 URL indexing nepatvirtinti. automation-history latest snapshot 17:41 LT; auto-failų rankiniu būdu nekeisti.
+- Jokio kodo, merge, Worker/D1 production, DNS, Cloudflare, secrets, billing, ARO Vet ar viešo turinio pakeitimo.
+- Kitas: 2026-12-07 09:27 LT tikrinti Lighthouse schedule; 13:20 LT vieną AI ciklą ir specialistų/D1 readback; PR #342 perkelti tik su elgsenos testais. Issue #145 ir #248 lieka open.
