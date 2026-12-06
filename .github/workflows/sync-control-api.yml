@@ -1,5 +1,5 @@
 name: Sync PetTraffic snapshots to central API
-run-name: "${{ github.event_name == 'workflow_dispatch' && format('Sync {0} snapshot #{1}', inputs.source_kind == 'control_center' && 'control-center' || 'daily-suite', inputs.source_run_id) || format('Sync {0} snapshot #{1}', github.event.workflow_run.workflow_id == 418322987 && 'Pet traffic daily automation suite' || github.event.workflow_run.name, github.event.workflow_run.id) }}"
+run-name: "${{ github.event_name == 'pull_request' && format('Validate snapshot sync PR #{0}', github.event.pull_request.number) || (github.event_name == 'workflow_dispatch' && format('Sync {0} snapshot #{1}', inputs.source_kind == 'control_center' && 'control-center' || 'daily-suite', inputs.source_run_id) || format('Sync {0} snapshot #{1}', github.event.workflow_run.workflow_id == 418322987 && 'Pet traffic daily automation suite' || github.event.workflow_run.name, github.event.workflow_run.id)) }}"
 
 on:
   workflow_run:
