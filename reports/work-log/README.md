@@ -16,6 +16,21 @@ Paskirtis: fiksuoti atliktus darbus, jų trukmę, patikrinimus ir sprendimus, ka
 
 ## Darbo įrašai
 
+### 2026-12-06 18:29 LT – tęstinė priežiūra: gyva svetainė, Worker, PR ir saugumo ribos
+
+- **Privalomas startas PATIKRINTA:** perskaityti AGENTS.md, docs/SESSION_START.md, automation-history latest.md/json, main work-log, PROJECT_MEMORY.md ir naujausią handover. Automation-history snapshot tebėra 2026-12-06 17:41 LT; auto-generuojamų latest.md/json failų nekeičiau.
+- **Main / PR – PATIKRINTA:** main bazė `5da4deb8c7eaf444c4f77d8e1224e59ee2b7c076`. PR #344 DRAFT/open, head `5560997ac60bba8802021ac78332b9a7830634a8`, compare 4 ahead / 0 behind, tik Worker agentų kodas ir testai. CI: site-check #47672736088 success; Worker #47672736130 success (92 Node + 27 Python testai); Cloudflare validation success; deploy skipped; snapshot-sync regression #47672736154 success, production sync skipped. PR ne merge ir ne deploy.
+- **PR #342 – NEPATVIRTINTA:** DRAFT/open, compare 10 ahead / 16 behind, diverged. Jo dabartinis senas CI nepatvirtina dabartinės main; merge nesiūlyti. Reikia saugiai perkelti pakeitimus ir pridėti elgsenos testus prieš svarstant.
+- **Worker / AI – PATIKRINTA, recovery NEPATVIRTINTAS:** live /health HTTP 200; D1 ir Control Core schema connected; heartbeat site 200. 2026-12-06 AI run completed, 5 calls, error_code=null, memory updated 11:20:30.886Z; Control Core needs_evidence, 4 spragos. Analytics needs_evidence, topics reviewed su 1 other spraga, technical-seo reviewed, content-review needs_evidence. Issue #145 paliktas open; šiandienos ciklo nekartoti.
+- **Svetainė – PATIKRINTA:** homepage, /dashboard/, /control/, about, privacy, visi 4 pagrindiniai gidai atsako HTTP 200; sitemap.xml ir robots.txt HTTP 200. Trys seni URL bandymai nukreipti į teisingus galutinius puslapius; 404 pavyzdys grąžina tikrą 404. `_redirects` turi 20 301 taisyklių ir 2 dashboard 200 proxy taisykles. Dashboard HTML noindex/nofollow, o ne autentifikacija; control.js tikrintuose fetch keliuose naudoja GET/HEAD, viešas valdymas lieka read-only.
+- **Paieškos tuščios būsenos patikra:** pradinis įtarimas dėl matomo „neradome“ teksto buvo klaidingas – tekstas yra HTML su `hidden`, o site.js jį paslepia, kai randama bent viena kortelė. Kodo keisti nereikia.
+- **Analitika / indeksavimas:** paskutiniai patikimi duomenys nesikeičia: GA4 tuščias API rows = no_data, ne nulis; GSC aggregate 0 parodymų/paspaudimų, sitemap apdorojimas ir 5 URL indeksavimas nepatvirtinti. Jokių papildomų Google API užklausų ar indeksavimo prašymų neatlikau.
+- **Saugumas:** nebuvo kodo pakeitimų, merge, production Worker/D1, D1 write, DNS, Cloudflare konfigūracijos, secrets, billing, ARO Vet ar viešo turinio pakeitimų. Jokių mokamų paslaugų.
+- **Kiti žingsniai:** 2026-12-07 09:27 LT tikrinti tikrą Lighthouse `event=schedule`; 13:20 LT tikrinti vienintelį dienos AI ciklą, specialistų įrodymus, Control Core ir to paties ciklo D1/memory readback; atskirai saugiai peržiūrėti PR #342 ir GA4/GSC trūkstamų įrodymų priežastis.
+
+Aktyvaus darbo trukmė: NEMATUOTA.
+
+
 ### 2026-12-02 16:27 LT – PR #335 sujungimas ir Worker production deploy
 
 - **PATIKRINTA prieš pakeitimą:** privalomi sesijos dokumentai ir istorija perskaityti. Main prieš merge: `bf1832297d00aa00b6e78aa466c0d79b2183dc0c`. PR #335 buvo atnaujintas kaip merge commit be force-push; palyginimas su main: 4 commits ahead, 0 behind, tik `worker/src/agents.mjs` ir `worker/test/agents.test.mjs`.
