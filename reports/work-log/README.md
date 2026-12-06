@@ -2095,3 +2095,14 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Po-report grandinė – PATIKRINTA / LAUKIA:** site-check #47652024051 (`push`) success, 12:56:04Z–12:56:20Z (**16 s**). Atskiro D1 snapshot sync po #47651965499 naujausių run sąraše nėra. Read-only agent diagnostics komentaras #7457758834 pateiktas; bridge #47652054255 (`issue_comment`) buvo queued 12:56:25Z paskutinės patikros metu; diagnostikos artefaktas dar negautas.
 - **Daily-suite – NEPATVIRTINTA:** 2026-12-06 `event=schedule` nerasta. Fallback #47639787617 yra `workflow_dispatch` success (46 s), ne cron įrodymas. Issue #145 open; `recovery_confirmed=false`.
 - **Kitas veiksmas:** užbaigti jau queued read-only agent diagnostics, nuskaityti D1 /health ir atminties laukus; patikrinti, ar po reporto atsiranda D1 snapshot sync. Cron problemos priežastis kol kas nepatvirtinta; jokių repository settings ar production pakeitimų nedaryti.
+
+
+### 2026-12-06 14:58 LT – Worker AI ir D1 read-only diagnostikos rezultatas
+
+- **Diagnostika – PATIKRINTA:** bridge #47652054255 success; Worker agent diagnostics #47652066255 (`workflow_dispatch`) success, 12:56:34Z–12:56:47Z (**13 s**); artefaktas #15988797410.
+- **Worker AI – PATIKRINTA:** `run_date=2026-12-06`; `started_at=2026-12-06T11:20:23.667Z` (13:20:23 LT); `completed_at=11:20:31.007Z`; `status=completed`; `ai_calls=5`; `error_code=null`; JSON `valid_object`; 4 specialistai; degraded specialist count 0; invalid event payload count 0.
+- **D1 / Control Core – PATIKRINTA:** memory present, updated 11:20:30.886Z, last_run_date 2026-12-06, last_status `needs_evidence`; Control Core present, `needs_evidence`, 4 evidence gaps, 1 recommendation; decision JSON valid_object. Specialistai: analytics `needs_evidence` (`search_console_data_missing`); topics `reviewed` (1 `other` spraga); technical-seo `reviewed` (0); content-review `needs_evidence` (`insufficient_evidence`).
+- **Žinoma JSON klaida – nepasikartojo:** `content-review_model_output_invalid_json` šiandien neaptikta; bendras report JSON validus, invalid event payload 0. Content-review vis dar trūksta įrodymų, bet tai atskira `insufficient_evidence` būsena, ne JSON sintaksės klaida.
+- **D1 snapshot sync – LAUKIA:** analytics/topic snapshot'ai šiandienos datai yra iš fallback #47639787617; Control Center/recommendation snapshot'ai D1 dar rodo ankstesnį run #47639910173. Naujo post-cycle Control Center #47651965499 snapshot sync į D1 nepatvirtintas; naujo sync run nerasta. Atminties readback present, bet tai nepakeičia snapshot sync įrodymo.
+- **Worker health / schema:** Control Center artefaktas nurodo Worker API + D1 health success, heartbeat prieš 10 min.; tiesioginis /health URL šioje sesijoje neatsidarė, o schema detalės artefakte nepateiktos. Todėl pilna schema patikra lieka NEPATVIRTINTA.
+- **Recovery – NEPATVIRTINTA:** 4 evidence gaps, `recovery_confirmed=false`, šiandienos Daily-suite schedule nėra, post-cycle D1 snapshot sync nepatvirtintas. Issue #145 paliktas open.
