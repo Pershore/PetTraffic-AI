@@ -1,3 +1,19 @@
+
+
+## Naujausia patikrinta būsena – 2026-12-06 (sesijos tęsinys)
+
+- **PR #342 – šaka sinchronizuota ir CI PATIKRINTA:** merge commit `32afe492a9edefd0d2891e204f2e066301329693`, current main `a52863b1e337ea3c7a3be832efa91e5e9f0fcf8f` įtrauktas be force-push; compare 8 ahead / 0 behind. Site-check #47668859062 success; snapshot-sync tests #47668859059 success (production sync skipped); Worker tests ir Cloudflare validation #47668859039 success (production deploy skipped). PR #342 lieka DRAFT/open, nesujungtas, laukia žmogaus review.
+- **2026-12-06 duomenų grandinė PATIKRINTA:** owner-approved Daily-suite fallback #47639787617 ir D1 sync #47639863126 success; Control Center #47639910173 ir D1 sync #47639956685 success. Vėliau tikras Daily-suite schedule #47667652647 success; analytics/topic D1 sync #47667728089 success; Control Center #47667728128 ir jo D1 sync #47667775582 success.
+- **Schedule vėlavimas:** Daily-suite cron `10 6,8,10,11 * * *` UTC; run #47667652647 sukurtas/pradėtas 15:33:32Z, t. y. 4h23 po paskutinio deklaruoto 11:10 UTC slot. created_at ir run_started_at sutampa; runner eilė šio vėlavimo nepaaiškina. Tiksli GitHub scheduler priežastis nepatvirtinta; cron nekeistas.
+- **AI / memory – NEPATVIRTINTA:** run_date=2026-12-06, completed, 5 AI calls, error_code=null, JSON valid, memory present. Tačiau Control Core `needs_evidence`, 4 evidence gaps, recovery_confirmed=false. Specialistai: analytics `search_console_data_missing`; topics reviewed su 1 `other`; technical-seo reviewed; content-review `insufficient_evidence`. Diagnostika #47667805733 atliko 7 SELECT-only užklausas, rows_written=0. Issue #145 lieka open.
+- **GA4/GSC:** GA4 tuščias API rezultatas („Duomenų nėra“), ne patvirtintas nulis. GSC turi aiškius 0 impressions/clicks, tačiau query/page eilučių nėra; sitemap pending, Google download data nėra, priority URL inspection dar neatlikta / URL nežinomas. Organinio srauto iš šių duomenų patvirtinti negalima.
+- **Saugumas:** jokio PR merge, Worker deploy, production D1 write, DNS, secrets, permissions, Cloudflare, ARO Vet, billing ar viešo turinio pakeitimo. Issue #248 lieka open; dashboard/control READ-ONLY.
+
+### Kiti veiksmai
+1. Žmogaus review PR #342; po jo atskirai nuspręsti dėl merge. CI sėkmė PR event metu nėra production deploy / D1 readback įrodymas.
+2. Read-only atskirti GA4 tuščio atsakymo priežastį; patikrinti GSC sitemap processing ir penkių prioritetinių URL Inspection.
+3. Ištirti AI specialistų spragų reikšmę ir kokybę; nenaudoti raw model output kaip patikimo fakto. Nekartoti 2026-12-06 ciklo.
+4. Issue #145 palikti open, kol visi specialistų įrodymai, Control Core ir to paties ciklo memory/D1 readback patvirtins `recovery_confirmed=true`.
 ## Naujausia patikrinta būsena – 2026-12-02 16:27 LT
 
 - **PR #335 – ATLIKTA / sujungta:** squash merge commit `21aae57ff3397f31dd7fa17193f82562d0118516`. Prieš merge šaka atnaujinta pagal main be force-push; compare 4 ahead / 0 behind, tik Worker agentų kodas ir testai pakeisti.
