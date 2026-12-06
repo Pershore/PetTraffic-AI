@@ -2186,3 +2186,10 @@ Aktyvus techninis darbas: NEMATUOTA.
 - **Issue #145 / recovery – NEUŽDARYTI:** issue #145 open. Daily-suite schedule ir abu D1 sync keliai dabar patvirtinti, bet Control Core turi 4 evidence gaps ir naujausias reportas `recovery_confirmed=false`; todėl issue neuždaryti.
 - **Saugumas:** jokių kodo, PR, merge, production Worker deploy, rankinio D1 write, DNS, secrets, repository settings/permissions, Cloudflare konfigūracijos, ARO Vet ar viešo turinio pakeitimų. Jokio mokamo API naudojimo. SEO žiemos letenų straipsnis liko juodraštis. Aktyvaus darbo laikas NEMATUOTAS.
 - **Kitas veiksmas:** atskirti GA4 API tuščio rezultato priežastį read-only būdu; patikrinti GSC URL inspection/sitemap apdorojimo eigą, jei prieinama. Po to įvertinti specialistų evidence gaps; Issue #145 palikti open, kol Control Core recovery kriterijai tikrai įvykdyti.
+
+
+### 2026-12-06 17:42 LT – PR #342 palyginimo korekcija po darbo žurnalo commit
+
+- **PATIKRINTA:** ankstesnis šios sesijos work-log įrašas main šakoje sukūrė commit `abd662f3057a21019930004a653fcabf0213785c`. Po jo PR #342 compare pasikeitė iš 7 ahead / 0 behind į 7 ahead / 1 behind; status diverged, GitHub `mergeable=false`, PR vis dar open/DRAFT/merged=false.
+- **Korekcija:** PR šaka po work-log commit nėra 0 behind. Jos automatiškai neatnaujinau, nes saugiam dviejų tėvų merge reikia sujungto medžio, o ne vien pakeisti tėvų SHA; jokio force-push ar neteisingo medžio commit nedaryta. PR paliktas nesujungtas ir laukia review.
+- **Saugumas:** PR kodas, main, produkcija ir Worker/D1 nekeičiami. PR aprašas atnaujinamas, kad neberodytų pasenusio 0 behind statuso.
