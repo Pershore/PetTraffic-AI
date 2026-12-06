@@ -133,3 +133,14 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Work-log chronologija:** main work-log įrašas #342 buvo sukurtas prieš paskutinį branch refresh, todėl jo head SHA yra ankstesnis snapshot; dabartinis autoritetingas head yra PR #342 `9b8e1f4`. Work-log neperrašytas, kad PR šaka vėl neatsiliktų nuo main.
 - **Daily-suite / issue #145:** neišspręsta; issue lieka open, schedule run sąrašas pagal datą vis dar nepatvirtintas per turimą GitHub veiksmą. Nenaudotas rankinis fallback, nes be pilnų schedule/D1 įrodymų jis neatitiktų fail-closed sąlygų.
 - **Kitas veiksmas:** žmogaus review PR #342; tik po review spręsti dėl merge. Po atskiro leidimo patikrinti owner-approved recovery grandinę ir D1 readback. Issue #145 neuždaryti iki pilno recovery patvirtinimo.
+
+
+## 2026-12-06 – tęstinės patikros tęsinys
+
+- **PR #342:** po ankstesnės būsenos patikrintas PR: open, DRAFT, merged=false, mergeable=true; head `9b8e1f477ac077aaf249a216eae5e0af83919744`; tuo metu compare 5 ahead / 0 behind. CI run #47665817002, #47665817003 ir #47665816989 success; PR sync job / production deploy buvo skipped pagal PR event. Tai nėra production D1 readback.
+- **Daily-suite:** per naujausių 100 Actions run'ų sąrašą (2026-12-06 patikra) Daily-suite workflow ID 418322987 šiandien turi tik #47639787617 `workflow_dispatch` success (46 s); paskutinis tikras `schedule` yra #47536523723, 2026-12-05 15:29:53Z–15:30:32Z (39 s). 2026-12-06 Daily-suite `event=schedule` nerastas. Main `.github/workflows/daily-suite.yml` cron yra `10 6,8,10,11 * * *` UTC. Tiksli priežastis nepatvirtinta.
+- **Atskiras site-check:** šiandienos `event=schedule` #47662176413 success, 14:39:48Z–14:40:05Z (17 s). Tai ne Daily-suite paleidimo įrodymas.
+- **Worker / D1:** ankstesnė read-only diagnostika patvirtino 2026-12-06 AI ciklą completed, 5 calls, error_code null, valid JSON, memory present; Control Core needs_evidence su 4 evidence gaps. Post-cycle Control Center snapshot #47651965499 D1 readback vis dar nepatvirtintas; naujo po-report snapshot sync run nerasta. Issue #145 open, recovery_confirmed nepatvirtintas.
+- **Work-log:** main darbo žurnalas papildytas šiuo ciklu; commit `5f3c119cb736e94ef717286f13df5acb79d11c63`. Dėl šio naujo main commit PR #342 palyginimas po work-log atnaujinimo yra `5 ahead / 1 behind`; PR šaka šiame cikle neatnaujinta, kad nebūtų daromas nepatvirtintas PR pakeitimas. Dabartinis PR head lieka `9b8e1f477ac077aaf249a216eae5e0af83919744`.
+- **Saugumas:** jokio merge, workflow dispatch, production D1 write, Worker deploy, DNS, secrets, repository settings/permissions, ARO Vet ar viešo turinio pakeitimo. Straipsnis lieka juodraštis. Aktyvus darbo laikas NEMATUOTAS.
+- **Kitas veiksmas:** žmogaus PR #342 review; atskirai tirti Daily-suite schedule event nepristatymą; po atskiro leidimo ir saugaus PR review tikrinti Control Center D1 snapshot sync/readback. Issue #145 neuždaryti iki pilno recovery patvirtinimo.
