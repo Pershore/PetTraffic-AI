@@ -406,36 +406,60 @@ export function extractPublicPageEvidence(html, path, status = 200) {
 }
 
 
-const CONTENT_REVIEW_TEXT_LIMIT = 1150;
+const CONTENT_REVIEW_TEXT_LIMIT = 1300;
 
 function cleanContentReviewText(html) {
- return String(html||"").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
-  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ")
-  .replace(/<br\b[^>]*>/gi," ").replace(/<\/(?:p|li|h[1-6]|div|section)>/gi," ")
+ return String(html||"").replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi," ")
+  .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi," ")
+  .replace(/<br\\b[^>]*>/gi," ").replace(/<\\/(?:p|li|h[1-6]|div|section|blockquote)>/gi," ")
   .replace(/<[^>]+>/g," ").replace(/&nbsp;/gi," ").replace(/&amp;/gi,"&")
   .replace(/&lt;/gi,"<").replace(/&gt;/gi,">").replace(/&quot;/gi,'"')
-  .replace(/&#39;/gi,"'").replace(/\s+/g," ").trim();
+  .replace(/&#39;/gi,"'").replace(/\\s+/g," ").trim();
 }
 
-export function extractContentReviewEvidence(html) {
+export function extractContentReviewEvidence(html, path = "") {
  const raw=String(html||"");
- const main=(raw.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)||[])[1]||raw;
- const body=main.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi," ")
-  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi," ");
- const text=cleanContentReviewText(body);
- const headings=[...body.matchAll(/<h[1-3]\b[^>]*>([\s\S]*?)<\/h[1-3]>/gi)]
-  .map(match=>cleanContentReviewText(match[1])).filter(Boolean);
- const sourceLinks=[...body.matchAll(/<a\b[^>]*href=["'](https?:\/\/[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)]
-  .map(match=>{
-   const label=cleanContentReviewText(match[2]);
-   let host="";
-   try { host=new URL(match[1]).hostname; } catch {}
-   return label&&host&&host!==new URL(SITE).hostname ? label+" ("+host+")" : "";
-  }).filter(Boolean).slice(0,4);
- const sections=headings.join(" · ").slice(0,260);
- const references=sourceLinks.length ? sourceLinks.join("; ").slice(0,330) : "Nerasta išorinių šaltinių nuorodų.";
- return ["Įžanga: "+text.slice(0,300),"Skyriai: "+sections,
-  "Išoriniai šaltiniai: "+references,"Pabaiga: "+text.slice(-140)].join("\n").slice(0,CONTENT_REVIEW_TEXT_LIMIT);
+ const main=(raw.match(/<main\\b[^>]*>([\\s\\S]*?)<\\/main>/i)||[])[1]||raw;
+ const body=main.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi," ")
+  .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi," ");
+ const headings=[...body.matchAll(/<h[1-3]\\b[^>]*>([\\s\\S]*?)<\\/h[1-3]>/gi)]
+  .map(match=>cleanContentReviewText(match[1])).filter(Boolean).slice(0,5);
+ const paragraphs=[...body.matchAll(/<(?:p|li|blockquote)\\b[^>]*>([\\s\\S]*?)<\\/(?:p|li|blockquote)>/gi)]
+  .map(match=>cleanContentReviewText(match[1])).filter(text=>text.length>=35);
+ const medicalTerms=/veterinar|simptom|požym|skub|nedels|šlap|viduri|vėm|krauj|apsinuod|gydym|vaist|temperat|dehidrat|neėd|neger|skausm|kvėp|dus|pavoj|rizik|traukul|negal|apžiūr|kliniko|pagalb/gi;
+ const ranked=paragraphs.map((text,index)=>({text,index,score:[...text.matchAll(medicalTerms)].length}))
+  .sort((a,b)=>b.score-a.score||a.index-b.index);
+ let selected=ranked.filter(item=>item.score>0).slice(0,3);
+ if(!selected.length&&paragraphs.length) {
+  const indexes=[0,Math.floor((paragraphs.length-1)/2),paragraphs.length-1];
+  selected=[...new Set(indexes)].map(index=>({text:paragraphs[index],index})).filter(item=>item.text);
+ }
+ selected.sort((a,b)=>a.index-b.index);
+ const excerpts=selected.map(item=>item.text.slice(0,165)).join(" | ").slice(0,450);
+ const seen=new Set();
+ const sources=[];
+ for(const match of body.matchAll(/<a\\b[^>]*href\\s*=\\s*(["'])(https?:\\/\\/[^"']+)\\1[^>]*>([\\s\\S]*?)<\\/a>/gi)) {
+  try {
+   const url=new URL(match[2]);
+   if(!["http:","https:"].includes(url.protocol)||url.hostname===new URL(SITE).hostname) continue;
+   const href=match[2];
+   if(seen.has(href)) continue;
+   seen.add(href);
+   const label=cleanContentReviewText(match[3]).slice(0,45)||url.hostname;
+   sources.push(label+" ("+href.slice(0,130)+")");
+   if(sources.length===2) break;
+  } catch {}
+ }
+ const sourceText=sources.length?sources.join("; "):"Nerasta išorinių šaltinių nuorodų.";
+ const disclaimer=paragraphs.slice(-5).find(text=>/nepakeičia|nepakeis|kreipkitės|skubiai|veterinarijos gydytojo apžiūr/i.test(text))||"";
+ const sections=[
+  path?"Puslapis: "+path:"",
+  headings.length?"Antraštės: "+headings.join(" | ").slice(0,190):"",
+  excerpts?"Turinio ištraukos: "+excerpts:"",
+  "Veterinariniai šaltiniai: "+sourceText.slice(0,330),
+  disclaimer?"Pabaigos perspėjimas: "+disclaimer.slice(0,140):"",
+ ].filter(Boolean);
+ return sections.join("\\n").slice(0,CONTENT_REVIEW_TEXT_LIMIT);
 }
 async function getPublicContent(env) {
  const pages=[]; const fetcher=env.FETCH||fetch;
