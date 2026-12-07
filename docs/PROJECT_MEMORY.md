@@ -12,6 +12,8 @@ Vartotojas konkrečiai leido grąžinti ARO Vet vaistinės reklamas ir prekes į
 
 2026-12-07 viešai patikrinti produktų puslapiai: atšvaitinis antkaklis šunims, kelioninė gertuvė 400 ml, TRIXIE plieno dubenėlis 0,45 l, maisto matavimo šaukštas-svarstyklės šunims ir katėms, šiltas megztinis šuniukams, Advance Cat Sterilized Sensitive. Produktų puslapiai grąžino HTTP 200; kainos ir likučiai kinta, todėl Pet traffic kortelėse jų nerodyti kaip pastovių reikšmių.
 
+PR #351 (https://github.com/Pershore/PetTraffic-AI/pull/351) sukurtas nuo main HEAD `685b863431539064f8664d8cdc4737c4d53efd11`. Galutinio head commit `2bd012408b73533219785374cf9fe43890e86e2c` site-check #1309 PATIKRINTA: 10 HTML puslapių validacija, Python compileall, 36 agent testai ir 172 bendri testai sėkmingi. Cloudflare Pages PR preview deploy sėkmingas (commit `2bd0124`), bet naršyklės teksto peržiūra preview URL nepasiekė. PR dar nesujungtas; production publikavimas LAUKIA merge ir po-merge patikros.
+
 ---
 
 ## Naujausia patikrinta būsena – 2026-12-06 (po PR #345 deploy)
