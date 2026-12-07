@@ -9,10 +9,26 @@ const BLOCKED_ACTIONS = [
   "change_cloudflare_permissions",
   "execute_arbitrary_code",
 ];
+const ALLOWED_EVIDENCE_GAP_CODES = new Set([
+  "source_unavailable", "insufficient_evidence", "search_console_data_missing",
+  "search_volume_not_available", "analytics_data_missing", "analytics_snapshot_missing",
+  "topic_snapshot_missing", "control_center_snapshot_missing", "recommendation_snapshot_missing",
+  "missing_veterinary_citation", "unsupported_veterinary_claim", "technical_seo_issue",
+  "stale_or_mismatched_data", "other",
+]);
 
 function safeStrings(value, limit = 10) {
   return Array.isArray(value)
     ? value.filter(item => typeof item === "string").slice(0, limit).map(item => item.slice(0, 400))
+    : [];
+}
+
+function safeGapCodes(value, limit = 3) {
+  return Array.isArray(value)
+    ? value.filter(item => typeof item === "string").slice(0, limit).map(item => {
+      const code = item.trim().toLowerCase();
+      return ALLOWED_EVIDENCE_GAP_CODES.has(code) ? code : "other";
+    })
     : [];
 }
 
@@ -29,14 +45,23 @@ export function buildControlDecision(report) {
     : {};
   const findings = safeStrings(coordinator.findings);
   const recommendations = safeStrings(coordinator.recommendations, 5);
-  const evidenceGaps = [
-    ...safeStrings(coordinator.evidence_gaps),
+  const gapEntries = [
+    ...safeStrings(coordinator.evidence_gaps).map((gap, index) => ({
+      gap,
+      code: safeGapCodes(coordinator.evidence_gap_codes)[index] || "other",
+    })),
     ...Object.entries(specialists).flatMap(([id, result]) => {
       const gaps = safeStrings(result?.evidence_gaps, 3);
+      const codes = safeGapCodes(result?.evidence_gap_codes, 3);
       const incomplete = typeof result?.status === "string" && !["reviewed", "ok", "complete"].includes(result.status.toLowerCase());
-      return [...gaps.map(gap => `${id}: ${gap}`), ...(incomplete && gaps.length === 0 ? [`${id}: specialist status is ${result.status}`] : [])];
+      return [
+        ...gaps.map((gap, index) => ({ gap: id + ": " + gap, code: codes[index] || "other" })),
+        ...(incomplete && gaps.length === 0 ? [{ gap: id + ": specialist status is " + result.status, code: "other" }] : []),
+      ];
     }),
   ].slice(0, 10);
+  const evidenceGaps = gapEntries.map(item => item.gap);
+  const evidenceGapCodes = gapEntries.map(item => item.code);
   const specialistStatuses = Object.fromEntries(
     Object.entries(specialists).map(([id, result]) => [
       id,
@@ -54,6 +79,7 @@ export function buildControlDecision(report) {
     findings,
     recommendations,
     evidence_gaps: evidenceGaps,
+    evidence_gap_codes: evidenceGapCodes,
     policy: {
       mode: "advisory_read_only",
       allowed: ["read_aggregate_snapshots", "read_public_site", "run_bounded_analysis", "store_project_memory", "create_reviewable_code_pull_request"],
@@ -79,6 +105,7 @@ export async function persistControlDecision(env, decision) {
     specialist_count: decision.specialist_count,
     open_recommendations: decision.recommendations.length,
     evidence_gaps: decision.evidence_gaps.slice(0, 5),
+    evidence_gap_codes: Array.isArray(decision.evidence_gap_codes) ? decision.evidence_gap_codes.slice(0, 5) : [],
     requires_human_approval: true,
   };
 
