@@ -2395,4 +2395,4 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 
 ### 2026-12-07 18:58 LT – Control Core typed evidence codes
 - **PR #349 – PARUOŠTA / CI PATIKRINTA:** head 49bc71563e9b26b42e52be7c75cea806261d63b7; Control Core version 1.1.0; allowlisted evidence_gap_codes aligned one-per-gap, stored in decision JSON and D1 memory. Diagnostics shows model-reported and deterministic text-classified codes separately; raw text excluded.
-- CI: 94 Node, 28 Worker diagnostics Python, 13 snapshot-sync Python, 172 site tests success; Cloudflare validation and Pages preview success; Worker production deploy and D1 sync skipped. Public /health regex summary unchanged. PR DRAFT, not merged.
+- CI: 94 Node, 28 Worker diagnostics Python, 13 snapshot-sync Python, 172 site tests success; Cloudflare validation and Pages preview success; Worker production deploy and D1 sync skipped. Public /health regex summary unchanged. PR DRAFT, not merged. /health source_unavailable:2 / other:2 yra coarse Control Core text classification; specialist diagnostic codes yra atskiras lygmuo, todėl skaičių tiesiogiai nelyginame.
