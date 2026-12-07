@@ -23,6 +23,7 @@ class PriorityUrlTests(unittest.TestCase):
             with self.subTest(url=url):
                 self.assertIn(url, urls)
         self.assertEqual(len(urls), len(set(urls)))
+        self.assertLess(urls.index(required[1]), min(urls.index(url) for url in required[2:]))
         self.assertLessEqual(len(urls), 10)
 
 
