@@ -284,4 +284,20 @@
   } else if (consent !== 'rejected') {
     showConsent();
   }
+
+  // Outbound product and social clicks are measured only after analytics consent.
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element
+      ? event.target.closest('a[data-arovet-outbound]')
+      : null;
+    if (!target || getConsent() !== 'accepted' || !window.petTrafficAnalyticsLoaded) return;
+    if (typeof window.gtag !== 'function') return;
+
+    window.gtag('event', 'arovet_outbound_click', {
+      outbound_type: target.dataset.arovetOutbound || 'product',
+      product_name: target.dataset.arovetProduct || 'unknown',
+      placement: target.dataset.arovetPlacement || 'unknown',
+      link_url: target.href
+    });
+  });
 })();
