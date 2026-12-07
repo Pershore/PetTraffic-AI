@@ -224,7 +224,7 @@ footer small{color:#65736a}
 .article-card[hidden]{display:none!important}
 
 
-/* Clearly disclosed ARO Vet product promotion; mobile-first cards. */
+/* Clearly disclosed product promotion; mobile-first cards. */
 .partner-products{margin-top:58px;padding:34px;border:1px solid var(--line);border-radius:22px;background:#fbfcf8}
 .partner-products .section-heading{margin-bottom:18px}
 .partner-disclosure{margin:0 0 20px;padding:12px 15px;border:1px solid #e4e9df;border-radius:10px;background:#f4f7f1;color:#4f5f52;font-size:13px;line-height:1.6}
