@@ -53,3 +53,12 @@
 - Priežastis PATVIRTINTA kode: fmt naudojo Number(value)||0, todėl null reikšmės atrodė kaip tikri nuliai. CTR taip pat buvo rodomas neteisingu masteliu (saugomas fraction, rodoma tiesiogiai kaip procentas).
 - PR #350 DRAFT/open, head 40a31409fe4fdb73b7c8c081b3abba94efc40dd1: null/undefined/empty → —; explicit 0 išlieka 0; CTR ×100; statusai išversti. Site-check 173 tests success; dashboard regression test passed; Cloudflare Pages preview HTTP 200 ir trūkstamos GA4 metrikos rodomos —. Nėra production deploy / publikavimo.
 - PR #350 preview Worker health CORS ribojamas preview hostui; tai nereiškia production Worker gedimo. Production domeno Worker /health atskirai buvo HTTP 200.
+
+
+## 19:05 LT – pilnas GitHub schedule auditas
+- Penki cron workflow yra active: analytics-connectivity 57 6 * * * UTC; site-check 37 5 * * * UTC; Daily-suite 10 6,8,10,11 * * * UTC; Lighthouse 27 7,9,11,13 * * 1 UTC; weekly-growth-review 30 18 * * 1 UTC.
+- 2026-12-07 iki 17:03Z nėra schedule event analytics-connectivity, site-check, Daily-suite ar Lighthouse. Weekly-growth-review 18:30Z (20:30 LT) dar nebuvo due.
+- Paskutiniai ankstesni schedule: analytics-connectivity #47671272263 (2026-12-06 16:09:17Z; cron 06:57Z), site-check #47662176413 (2026-12-06 14:39:48Z; cron 05:37Z), Daily-suite #47667652647 (2026-12-06 15:33:32Z; cron paskutinis slotas 11:10Z), Lighthouse #46505542604 (2026-11-30 20:23:16Z; cron paskutinis slotas 13:27Z), weekly-growth-review #46609290910 (2026-12-01 08:41:45Z; Monday cron 18:30Z).
+- Ankstesniuose run created_at=run_started_at, todėl runner queue delay neįrodytas; schedule event pats atsirado keliomis valandomis vėliau. Paskutinių schedule actor=Pershore; ta pati tapatybė dabar autentifikuota su repo admin teisėmis.
+- GitHub Status 2026-12-07 rodo All Systems Operational ir „No incidents reported today“. Oficialūs GitHub docs nurodo, kad schedule event gali vėluoti ar būti praleistas esant dideliam Actions apkrovimui; šiuo atveju tai galima, bet nepatvirtinta priežastis. Cron nekeistas, manual dispatch nelaikytas schedule pakaitalu.
+- Kitas numatytas weekly-growth-review slotas: 2026-12-07 18:30Z (20:30 Europe/Vilnius), dar laukiantis sesijos metu.
