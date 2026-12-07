@@ -13,6 +13,7 @@
 
 - **PR #349 – PARUOŠTA, CI PATIKRINTA, ne merge:** typed AI evidence-gap codes; 93 Node + 28 Worker diagnostics Python + 13 snapshot-sync Python testų success; site-check, Cloudflare validation ir Pages preview success; production Worker deploy ir D1 sync skipped. DRAFT/open, 4 commits ahead / 0 behind.
 - **Grafikų diagnostika:** Daily-suite ir Lighthouse workflows active, repo public / not archived / Actions enabled. 2026-12-07 nėra schedule event. Daily-suite cron 10 6,8,10,11 UTC; paskutinis schedule #47667652647 2026-12-06 15:33:32Z. Lighthouse cron 27 7,9,11,13 UTC Mondays; paskutinis #46505542604 2026-11-30 20:23:16Z. created_at=run_started_at ankstesniuose run rodo, kad runner queue delay neįrodytas; GitHub schedule event delivery priežastis nepatvirtinta.
+- **Dashboard / control – PATIKRINTA kaip viešas READ-ONLY puslapis:** abu URL HTTP 200, meta robots noindex,nofollow; puslapio tekstas nurodo, kad komandos tik kopijuojamos, pats puslapis jų nesiunčia, Worker task queue išjungta. Statinis scrape rodo JS „Atnaujinama…“ placeholderius, todėl dinaminis rodiklių šviežumas šiuo būdu NEPATVIRTINTAS. noindex nėra autentifikacija.
 
 ## Kiti veiksmai
 1. Išsiaiškinti other spragų kilmę tik per saugius, privatumo nepažeidžiančius kodus; raw modelio išvesties neatskleisti.
