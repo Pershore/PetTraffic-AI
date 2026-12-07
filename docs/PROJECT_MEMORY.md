@@ -1444,3 +1444,14 @@ GitHub API patvirtino, kad Daily-suite run #44119444026 buvo tikras event=schedu
 - Live Worker health HTTP 200, D1/schema connected, heartbeat site 200. 2026-12-06 AI run completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps / recovery_confirmed=false; Issue #145 open.
 - GA4 no_data (ne nulis); GSC 0 impressions/clicks, sitemap pending, URL inspection 5 prioritetinių URL unknown. Consent opt-in yra įdiegtas; jo įtaka GA4 duomenų nebuvimui dar neįrodyta.
 - Kitas: 2026-12-07 09:27 LT Lighthouse schedule; 13:20 LT vienas AI ciklas ir to paties ciklo specialistų / Control Core / D1 readback. Issue #248 lieka open, dashboard/control READ-ONLY.
+
+
+## 2026-12-07 – AI ciklo specialistų / D1 readback diagnostika
+
+- Worker /health 2026-12-07T16:15:12.970Z HTTP 200; D1 ir Control Core schema connected; site heartbeat 200. AI run_date 2026-12-07: started 11:20:25.572Z, completed 11:21:07.222Z, 5 AI calls, error_code=null, valid report object. Memory present, updated 11:21:06.683Z.
+- Read-only diagnostics #47866998790 / artifact #16081681508 success. Atliktos 7 SELECT užklausos, rows_written=0; visi 4 tos pačios Vilniaus dienos D1 snapshot tipai rasti: analytics/topic iš #47797899519, control-center/recommendation iš #47798094087.
+- Specialistai: analytics needs_evidence / search_console_data_missing; topics reviewed / 0 gaps; technical-seo reviewed / 1 other; content-review needs_evidence / 1 other. Coordinator search_console_data_missing. Control Core needs_evidence / 4 gaps / 1 recommendation; memory readback present. invalid_json statuso nėra, degraded_specialist_count=0, invalid_event_payload_count=0. other priežastis nepatvirtinta, nes raw modelio tekstas neįtraukiamas į privatumo diagnostiką.
+- Daily-suite #47797899519 buvo owner-bridge workflow_dispatch, ne schedule; visi 3 job success. Daily-suite D1 sync #47798026453, Control Center #47798094087 ir jo D1 sync #47798194171 success. 2026-12-07 tikras Daily-suite schedule nerastas. Lighthouse 2026-12-07 schedule taip pat nerastas; paskutinis tikras schedule #46505542604 (2026-11-30).
+- GA4 2026-11-30–12-06 no_data, ne nulis. GSC 2026-11-28–12-04 aggregate 0 impressions/clicks, query/page eilučių nėra, sitemap pending, 5 URL Inspection nepatvirtinti. Connectivity #47671272263 success, bet tai neįrodo GA4 event gavimo.
+- PR #346 DRAFT/open, 12 ahead / 5 behind, diverged, be review; nejungti, kol nėra atskiro savininko review ir konkretaus leidimo. PR #348 dokumentacijos PR DRAFT/open; šio įrašo pakeitimams naujas CI laukia. Issue #145 ir #248 open.
+- Nėra Worker/D1 production pakeitimų, D1 write, DNS, secrets, Cloudflare konfigūracijos, ARO Vet ar viešo turinio pakeitimų. Issue #145 neuždaryti iki recovery_confirmed=true.
