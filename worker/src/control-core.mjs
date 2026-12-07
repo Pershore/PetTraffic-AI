@@ -1,4 +1,4 @@
-export const CONTROL_CORE_VERSION = "1.0.0";
+export const CONTROL_CORE_VERSION = "1.1.0";
 
 const BLOCKED_ACTIONS = [
   "publish_content",
