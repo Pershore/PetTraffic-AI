@@ -1,3 +1,23 @@
+# Naujausia sesijos būsena – 2026-12-07 18:30 LT (po AI ciklo D1 diagnostikos)
+
+- **Main / svetainė – PATIKRINTA:** main HEAD 685b863431539064f8664d8cdc4737c4d53efd11. Site-check #47823471282 (event=push) success: dashboard JS, HTML/links/SEO/sitemap, Python compile, topic-radar ir analytics-history patikros success. Tai nėra schedule įrodymas.
+- **Worker / D1 – PATIKRINTA:** live /health HTTP 200; database ir Control Core schema connected; heartbeat 2026-12-07T16:15:12.970Z, site HTTP 200. PR #345 jau sujungtas; Worker deploy #47682498785 (event=push) success, versija 17ffe948-b133-409f-8ace-0306b7406bc9.
+- **AI ciklas – PATIKRINTA, recovery NEPATVIRTINTAS:** 2026-12-07 run started 11:20:25.572Z (13:20 LT), completed 11:21:07.222Z, 5 AI calls, error_code=null, valid report object. Memory present, updated 11:21:06.683Z. Control Core needs_evidence, 4 gaps, 1 recommendation; recovery_confirmed=false.
+- **D1 read-only diagnostika – PATIKRINTA:** owner command comment #7488706222 → bridge #47866964162 success → diagnostics #47866998790 success; artifact #16081681508. Testai success. Atliktos 7 SELECT užklausos, visų rows_written=0. Tą pačią Vilniaus dieną rasti visi 4 snapshot tipai: analytics/topic iš Daily-suite fallback #47797899519; control-center/recommendation iš Control Center #47798094087. Tai patvirtina duomenų buvimą ir readback, ne AI recovery.
+- **Specialistai:** analytics needs_evidence / search_console_data_missing; topics reviewed, 0 spragų; technical-seo reviewed, 1 other; content-review needs_evidence, 1 other. Coordinator turi search_console_data_missing. Control Core 4 spragos (kodai other ir search_console_data_missing). invalid_json statuso nėra; degraded_specialist_count=0, invalid_event_payload_count=0. Konkreti other priežastis NEPATVIRTINTA, nes privatumo diagnostika nerodo raw modelio teksto.
+- **Daily-suite – NEPATVIRTINTA schedule:** 2026-12-07 tikro event=schedule nėra. Owner-bridge fallback #47797899519 (workflow_dispatch) success; analytics, topic-radar, live-check visi success. Daily-suite D1 sync #47798026453 success; Control Center #47798094087 success; jo D1 sync #47798194171 success. Fallback nėra schedule įrodymas.
+- **Lighthouse – NEPATVIRTINTA schedule:** 2026-12-07 event=schedule nerastas. Paskutinis tikras schedule #46505542604 (2026-11-30 20:23:16Z); patikros metu dar nebuvo praėję 7 dienos, todėl dubliuojantis dispatch neatliktas.
+- **GA4 / GSC:** GA4 2026-11-30–12-06 tuščios eilutės (no_data, ne nulis). GSC 2026-11-28–12-04 aggregate 0 parodymų/paspaudimų, query/page eilučių nėra; sitemap pending, Google download data ir 5 URL Inspection nepatvirtinti. API connectivity #47671272263 (schedule, 2026-12-06) success; API ryšys nereiškia, kad yra GA4 event duomenų.
+- **PR / Issues:** PR #346 DRAFT/open, 12 ahead / 5 behind, diverged, be review; jis keičia owner-authorized workflow kelią, kuris gali inicijuoti D1 write/readback – nejungti be atskiro review ir konkretaus leidimo. PR #348 dokumentacijos PR DRAFT/open, 4 ahead / 1 behind; ankstesni site-check #47798949750 ir Termux bridge #47798949736 success, po šio dokumentų atnaujinimo CI dar laukiama. Issue #145 ir #248 open.
+- **Saugumas:** diagnostika D1 nerašė; nebuvo Worker deploy, D1 write/migration, DNS, Cloudflare konfigūracijos, secrets, permissions, billing, ARO Vet ar viešo turinio pakeitimų. automation-history latest.md/json yra automatiniai – rankiniu būdu nekeisti.
+
+## Kiti veiksmai
+1. Išsiaiškinti other spragų kilmę tik per saugius, privatumo nepažeidžiančius kodus; raw modelio išvesties neatskleisti.
+2. Kitą dieną atskirai tikrinti tikrus Daily-suite ir Lighthouse event=schedule paleidimus.
+3. Toliau tikrinti GA4 event gavimą ir GSC sitemap / URL Inspection; sitemap pakartotinai neteikti.
+4. PR #346 palikti DRAFT, kol bus atskiras savininko review ir konkreti merge autorizacija; Issue #145 neuždaryti, kol recovery_confirmed=true.
+
+
 # Naujausia sesijos būsena – 2026-12-06 vakaras (AI / atminties diagnostika)
 
 - Main bazė: a438408180c544fa54f081a5eea52d8e5ca95e50. Privalomi starto dokumentai perskaityti: AGENTS.md, docs/SESSION_START.md, reports/history/project-state/latest.md/json (automation-history), reports/work-log/README.md, docs/PROJECT_MEMORY.md ir naujausias handover.
