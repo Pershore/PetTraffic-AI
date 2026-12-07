@@ -97,6 +97,7 @@ jobs:
           mkdir -p reports
           declare -a pages=(
             "home|https://pettraffic-ai.pages.dev/"
+            "products|https://pettraffic-ai.pages.dev/rekomenduojamos-prekes.html"
             "cat-emergency|https://pettraffic-ai.pages.dev/articles/kate-negali-pasislapinti-skubi-pagalba.html"
             "cat-diarrhea|https://pettraffic-ai.pages.dev/articles/kate-viduriuoja-ka-daryti.html"
             "dog-diarrhea|https://pettraffic-ai.pages.dev/articles/suo-viduriuoja-ka-daryti.html"
