@@ -42,7 +42,7 @@ Kainos ir likučiai gali pasikeisti; Pet traffic puslapyje jų nekietinti. Faceb
 - Socialinių tinklų įrašai nepublikuoti / nesuplanuoti. Tik patikrintas Facebook profilis susietas iš Pet traffic puslapio.
 - Jokios mokamos paslaugos, affiliate komisinių pažadai ar asmens identifikatoriai.
 - UTM žymos tik bendram nukreipimo šaltiniui.
-- PR #351 merge ir production deploy dar laukia.
+- PR #351 sujungtas, production puslapiai ir sitemap PATIKRINTI HTTP 200. Lighthouse run #37 yra `push` įvykis ir dar vykdomas; suplanuotas Lighthouse `schedule` atskirai nepatvirtintas.
 
 ## Kiti žingsniai
 1. Užbaigti PR #351, išlaikyti visus patikrinimus žalius.
