@@ -232,13 +232,14 @@ def main() -> int:
                 if target_parser and unquote(parsed.fragment) not in target_parser.ids:
                     errors.append(f"{page.relative_to(ROOT)}: missing fragment #{parsed.fragment} in {target.relative_to(ROOT)}")
 
-    # Guard against retired public branding and partner tracking returning.
+    # Keep public branding clean while allowing the explicitly approved, disclosed ARO Vet ads
+    # only on the homepage and the dedicated product landing page.
     forbidden_patterns = {
         r"\bAI\b": "standalone AI label",
-        r"ARO\s*Vet|arovetvaistine": "retired partner name",
         r"data-partner|partner_outbound_click": "retired partner tracking",
         r"aro-vet\.html|gargzdai-augintiniams": "retired partner page",
     }
+    approved_commercial_pages = {"index.html", "rekomenduojamos-prekes.html"}
     for public_file in ROOT.rglob("*"):
         if public_file.is_file() and public_file.suffix.lower() in {".html", ".js", ".css", ".svg", ".xml", ".txt"}:
             try:
@@ -246,9 +247,27 @@ def main() -> int:
             except (OSError, UnicodeError) as exc:
                 errors.append(f"{public_file.relative_to(ROOT)}: cannot inspect public file: {exc}")
                 continue
+            rel_path = public_file.relative_to(ROOT).as_posix()
+            if re.search(r"ARO\\s*Vet|arovetvaistine", content, flags=re.IGNORECASE) and rel_path not in approved_commercial_pages:
+                errors.append(f"{rel_path}: ARO Vet content is allowed only on approved commercial pages")
             for pattern, label in forbidden_patterns.items():
                 if re.search(pattern, content):
-                    errors.append(f"{public_file.relative_to(ROOT)}: contains forbidden {label}")
+                    errors.append(f"{rel_path}: contains forbidden {label}")
+
+    homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+    ad_blocks = re.findall(r'<section class="partner-products".*?</section>', homepage, flags=re.IGNORECASE | re.DOTALL)
+    if len(ad_blocks) != 1:
+        errors.append(f"index.html: expected exactly one disclosed partner products block, found {len(ad_blocks)}")
+    elif not re.search(r"(?i)reklama", ad_blocks[0]):
+        errors.append("index.html: partner products block must be clearly disclosed as advertising")
+
+    product_page = ROOT / "rekomenduojamos-prekes.html"
+    if not product_page.exists():
+        errors.append("Missing site/rekomenduojamos-prekes.html")
+    else:
+        product_text = product_page.read_text(encoding="utf-8")
+        if not re.search(r"(?i)reklama", product_text):
+            errors.append("rekomenduojamos-prekes.html: commercial content must be clearly disclosed as advertising")
 
     sitemap_urls: set[str] = set()
     sitemap_entries: list[str] = []
