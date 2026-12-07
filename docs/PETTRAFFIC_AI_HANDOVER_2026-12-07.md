@@ -4,7 +4,7 @@
 - Main HEAD: 685b863431539064f8664d8cdc4737c4d53efd11.
 - PR #345 sujungtas; Worker production deploy #47682498785 (event=push) success, versija 17ffe948-b133-409f-8ace-0306b7406bc9. Live /health HTTP 200, D1 ir Control Core schema connected.
 - PR #346 DRAFT/open, 12 ahead / 5 behind, diverged, be review. Jis keičia owner-authorized workflow kelią, kuris gali inicijuoti D1 write/readback. Nejungti be atskiro savininko review ir konkretaus merge leidimo.
-- PR #348 yra dokumentacijos DRAFT/open PR; šaka atnaujinama su naujausia main, po sinchronizavimo būtinas naujas CI.
+- PR #348 yra dokumentacijos DRAFT/open PR; šaka atnaujinta su naujausia main per merge commit aa842da291018c629f825654d878c87bd9e07be2; docs-only Cloudflare Pages preview dar vyksta.
 
 ## 2026-12-07 Daily-suite ir D1
 - Tikro Daily-suite event=schedule šiandien nėra.
