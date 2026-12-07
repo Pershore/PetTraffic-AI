@@ -1,3 +1,22 @@
+
+
+## Naujausia patikrinta būsena – 2026-12-07 (Daily-suite owner-bridge catch-up)
+
+- Main HEAD `a438408180c544fa54f081a5eea52d8e5ca95e50`. PR #348 docs-only, DRAFT/open, be merge.
+- Šiandienos Daily-suite `event=schedule` nebuvo po 06:10 UTC sloto ir 60 min. grace. Owner bridge #47797872880 success po tikslaus Issue #145 komentaro #7478747604; fallback Daily-suite #47797899519 `workflow_dispatch` success, gate + analytics/topic-radar/live-check visi success. Tai tik atsarginis rinkimas, ne schedule įrodymas ir neatveria Worker AI vartų.
+- Daily-suite D1 sync #47798026453 success su dviem write/readback patvirtinimais; Control Center #47798094087 success; Control Center D1 sync #47798194171 success su dviem write/readback patvirtinimais. automation-history latest snapshot automatiškai atnaujintas: run_id 47798094087, generated_at 2026-12-07T10:14:25.790370Z. Auto-failai nekeisti rankiniu būdu.
+- Analitika: GA4 2026-11-30–12-06 = no_data (tuščios API eilutės, ne nulis); GSC 2026-11-28–12-04 = 0 impressions/clicks, nėra query/page eilučių, sitemap pending, 5 URL Inspection dar nepatvirtinti. RSS radaras: 29 unikalios nuorodos, 2/7 užklausų be rezultatų; tai ne search volume.
+- Live-check patvirtino 12 URL, sitemap, robots, 404 ir 20 301 redirectų. Firecrawl live patikra: homepage, about, privacy, 4 gidai HTTP 200; favicon/robots/sitemap HTTP 200; nežinomas kelias HTTP 404. Title, description, canonical ir H1 patikrinti; homepage WebSite JSON-LD, gidai Article JSON-LD. Cookie consent HTML yra; mobilus viewport užkraunamas. Homepage OG/Twitter image URL skiriasi – tik pastaba, nekeista. Viešame HTML nerasta ARO Vet ar AI brand žymens.
+- Lighthouse 2026-12-07 schedule nerastas. Paskutinis sėkmingas #46505542604 (2026-11-30T20:23:16Z) dar telpa į 7 dienas, todėl catch-up nedarytas. Jo 10 ataskaitų artefaktas yra istorinis: homepage mobile TBT 347 ms, LCP 1.61 s, CLS 0, Performance 91; kiti mobile gidai TBT 0 ms, CLS 0, Performance 96–98. Naujo audito nėra, regresija nepatvirtinta.
+- Worker /health 200, D1/schema connected, heartbeat site 200. AI run tebėra 2026-12-06 completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps / recovery_confirmed=false. 2026-12-07 13:20 LT ciklas dar laukiamas; Issue #145 paliktas open.
+- Jokio main tiesioginio pakeitimo, PR merge, Worker deploy, production content, DNS, secrets, permissions, billing ar ARO Vet pakeitimo.
+
+### Kiti veiksmai
+1. Po 2026-12-07 13:20 LT patikrinti vienintelį tos dienos AI run, visų specialistų evidence, Control Core, D1 memory_updated_at ir to paties ciklo readback; nekartoti dienos ciklo.
+2. Toliau tirti GA4 no_data ir GSC sitemap / URL Inspection tik per autentifikuotus sėkmingus workflow.
+3. Lighthouse schedule nebuvimą registruoti; nedispatchinti, kol paskutinis sėkmingas auditas dar patenka į 7 dienų langą.
+4. PR #348 palikti DRAFT/open; jokio merge be žmogaus review.
+
 # Naujausia sesijos būsena – 2026-12-06 vakaras (AI / atminties diagnostika)
 
 - Main bazė: a438408180c544fa54f081a5eea52d8e5ca95e50. Privalomi starto dokumentai perskaityti: AGENTS.md, docs/SESSION_START.md, reports/history/project-state/latest.md/json (automation-history), reports/work-log/README.md, docs/PROJECT_MEMORY.md ir naujausias handover.
