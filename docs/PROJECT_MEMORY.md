@@ -1485,3 +1485,10 @@ GitHub API patvirtino, kad Daily-suite run #44119444026 buvo tikras event=schedu
 ## 2026-12-07 – GA4 consent gate patikra
 - site/assets/site.js naudoja GA4 ID G-19VR75D8BG ir įkelia gtag.js tik kai localStorage raktas pettraffic_analytics_consent yra accepted. Jei pasirinkimas rejected arba dar nepadarytas, GA4 neįjungiamas.
 - Tai gali paaiškinti GA4 no_data, bet tikras sutikimų procentas ir GA4 event gavimas nepatvirtinti. Sutikimo mechanizmo nekeisti be atskiro leidimo; no_data nelaikyti nuliu.
+
+
+## 2026-12-07 – GitHub schedule event audit
+- Five scheduled workflows are active: analytics-connectivity (06:57 UTC), site-check (05:37 UTC), daily-suite (06:10/08:10/10:10/11:10 UTC), lighthouse Monday (07:27/09:27/11:27/13:27 UTC), weekly-growth-review Monday (18:30 UTC).
+- By 17:03Z on 2026-12-07 no schedule event existed for the four workflows whose slots had passed; weekly-growth-review slot was still upcoming at 18:30Z.
+- Prior schedule runs were created at their runner start times, but the run creation itself was 4–14 hours after configured cron slots. This points to schedule-event delivery delay, not runner queue delay; exact cause remains unconfirmed. Last actor was Pershore and same GitHub identity remains authenticated/admin.
+- GitHub Status reported all systems operational and no Dec 7 incidents; GitHub docs note possible schedule delays/dropped events under high Actions load. Cron unchanged; no manual dispatch used as schedule substitute.
