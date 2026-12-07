@@ -2,6 +2,13 @@ import { runAgentOrchestration, isAgentScheduledEvent, isAgentCatchUpEvent, shou
 
 const MAX_BODY_BYTES = 32 * 1024;
 const ALLOWED_AGENTS = new Set(["coordinator", "analytics", "topics", "technical-seo", "content-review"]);
+const ALLOWED_EVIDENCE_GAP_CODES = new Set([
+  "source_unavailable", "insufficient_evidence", "search_console_data_missing",
+  "search_volume_not_available", "analytics_data_missing", "analytics_snapshot_missing",
+  "topic_snapshot_missing", "control_center_snapshot_missing", "recommendation_snapshot_missing",
+  "missing_veterinary_citation", "unsupported_veterinary_claim", "technical_seo_issue",
+  "stale_or_mismatched_data", "other",
+]);
 const ALLOWED_TASK_TYPES = new Set([
   "collect_analytics",
   "scan_topics",
@@ -31,6 +38,16 @@ function response(data, status = 200, origin = null) {
 }
 
 function summarizeEvidenceGapCategories(decision) {
+  const gaps = Array.isArray(decision?.evidence_gaps) ? decision.evidence_gaps : [];
+  const typedCodes = Array.isArray(decision?.evidence_gap_codes) ? decision.evidence_gap_codes : [];
+  if (typedCodes.length === gaps.length) {
+    const typedCategories = {};
+    for (const raw of typedCodes) {
+      const code = typeof raw === "string" && ALLOWED_EVIDENCE_GAP_CODES.has(raw) ? raw : "other";
+      typedCategories[code] = (typedCategories[code] || 0) + 1;
+    }
+    return typedCategories;
+  }
   const categories = {
     model_output: 0,
     source_data: 0,
