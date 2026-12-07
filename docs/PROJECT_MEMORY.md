@@ -1480,3 +1480,8 @@ GitHub API patvirtino, kad Daily-suite run #44119444026 buvo tikras event=schedu
 - PR #349 head 49bc71563e9b26b42e52be7c75cea806261d63b7; Control Core version bumped to 1.1.0.
 - Control Core decision and rolling D1 memory now carry one allowlisted code per evidence-gap entry; unknown/missing codes become other. Read-only diagnostics show model-reported codes separately from deterministic text-classified codes; raw model prose remains excluded.
 - CI PATIKRINTA: 94 Node, 28 Worker diagnostics Python, 13 snapshot-sync Python, 172 site tests; Cloudflare validation and Pages preview success. Production Worker deploy and D1 sync skipped. PR remains DRAFT.
+
+
+## 2026-12-07 – GA4 consent gate patikra
+- site/assets/site.js naudoja GA4 ID G-19VR75D8BG ir įkelia gtag.js tik kai localStorage raktas pettraffic_analytics_consent yra accepted. Jei pasirinkimas rejected arba dar nepadarytas, GA4 neįjungiamas.
+- Tai gali paaiškinti GA4 no_data, bet tikras sutikimų procentas ir GA4 event gavimas nepatvirtinti. Sutikimo mechanizmo nekeisti be atskiro leidimo; no_data nelaikyti nuliu.
