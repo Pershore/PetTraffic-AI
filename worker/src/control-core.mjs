@@ -48,7 +48,7 @@ export function buildControlDecision(report) {
   const gapEntries = [
     ...safeStrings(coordinator.evidence_gaps).map((gap, index) => ({
       gap,
-      code: safeGapCodes(coordinator.evidence_gap_codes)[index] || "other",
+      code: safeGapCodes(coordinator.evidence_gap_codes, 10)[index] || "other",
     })),
     ...Object.entries(specialists).flatMap(([id, result]) => {
       const gaps = safeStrings(result?.evidence_gaps, 3);
