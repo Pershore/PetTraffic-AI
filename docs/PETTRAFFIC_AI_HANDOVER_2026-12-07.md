@@ -6,9 +6,8 @@ Atkurti vartotojo aiškiai patvirtintą ARO Vet Vaistinė prekių reklamą Pet t
 ## Dabartinė būsena
 - PR #351: https://github.com/Pershore/PetTraffic-AI/pull/351
 - Branch: `feat/restore-arovet-promotions-20261207`
-- Base: main HEAD `685b863431539064f8664d8cdc4737c4d53efd11`
-- Head: `2bd012408b73533219785374cf9fe43890e86e2c`
-- PR atviras; production dar nepakeista.
+- Merge commit: `8e6006af09c66ff48d72c69e2c1c679cc57f82de`
+- PR #351 sujungtas 2026-12-07; production pakeitimai patikrinti HTTP 200.
 
 ## Pakeitimai
 - Pagrindiniame puslapyje įdėtas vienas aiškiai „Reklama“ pažymėtas blokas su 3 prekių kortelėmis.
@@ -35,19 +34,19 @@ Kainos ir likučiai gali pasikeisti; Pet traffic puslapyje jų nekietinti. Faceb
 - `python -m compileall -q agent`: success.
 - `python -m unittest discover -s agent -p 'test_*.py' -v`: 36 tests, success.
 - `python -m unittest discover -s tests -p 'test_*.py' -v`: 172 tests, success.
-- Cloudflare Pages PR preview bot patvirtino successful deploy commit `2bd0124`: https://d3138bb8.pettraffic-ai.pages.dev/.
-- Preview vizualiai nepatikrintas, nes teksto naršyklės įrankis jo nepasiekė. Struktūrinė validacija ir Cloudflare preview deploy patikrinti.
+- Cloudflare Pages PR preview deploy buvo patvirtintas. Po merge production readback 2026-12-07: homepage HTTP 200, `/rekomenduojamos-prekes.html` HTTP 200 (6 kortelės, Facebook nuoroda), sitemap HTTP 200 ir naujas puslapis įtrauktas.
+- Site-check #1314 po merge sėkmingas. IndexNow push run #19 pateikė 8 sitemap URL ir gavo HTTP 200; tai nėra Google indeksavimo įrodymas.
 
 ## Saugumo / publikavimo ribos
 - ARO Vet svetainė, kodas, DNS, paskyros ir infrastruktūra nekeisti.
 - Socialinių tinklų įrašai nepublikuoti / nesuplanuoti. Tik patikrintas Facebook profilis susietas iš Pet traffic puslapio.
 - Jokios mokamos paslaugos, affiliate komisinių pažadai ar asmens identifikatoriai.
 - UTM žymos tik bendram nukreipimo šaltiniui.
-- PR #351 merge ir production deploy dar laukia.
+- PR #351 sujungtas, production puslapiai ir sitemap PATIKRINTI HTTP 200. Lighthouse run #37 yra `push` įvykis ir dar vykdomas; suplanuotas Lighthouse `schedule` atskirai nepatvirtintas.
 
 ## Kiti žingsniai
-1. Užbaigti PR #351, išlaikyti visus patikrinimus žalius.
-2. Po merge patikrinti Cloudflare Pages production deploy, homepage, `/rekomenduojamos-prekes.html`, sitemap ir pagrindinius senus 301.
-3. Patikrinti, kad GA4 `commercial_outbound_click` atsiranda tik po sutikimo; be sutikimo event neturi būti siunčiamas.
-4. Paruošti ARO Vet Facebook įrašą, kuris nukreiptų į Pet traffic gidus. Publikuoti tik po atskiro leidimo.
+1. Stebėti GA4 `commercial_outbound_click` įvykius po lankytojų analitikos sutikimo; be sutikimo event neturi būti siunčiamas.
+2. Tikrinti Search Console indeksavimą – IndexNow pateikimas nėra Google indeksavimo įrodymas.
+3. Ištirti nepatvirtintus schedule ciklus ir 4 AI specialistų evidence gaps; neinterpretuoti `push` kaip `schedule`.
+4. ARO Vet Facebook kryžminės reklamos juodraštis yra `docs/ARO_VET_SOCIAL_CROSS_PROMOTION.md`; publikuoti tik po atskiro leidimo.
 
