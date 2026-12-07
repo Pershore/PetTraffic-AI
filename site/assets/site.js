@@ -293,7 +293,7 @@
     if (!target || getConsent() !== 'accepted' || !window.petTrafficAnalyticsLoaded) return;
     if (typeof window.gtag !== 'function') return;
 
-    window.gtag('event', 'arovet_outbound_click', {
+    window.gtag('event', 'commercial_outbound_click', {
       outbound_type: target.dataset.arovetOutbound || 'product',
       product_name: target.dataset.arovetProduct || 'unknown',
       placement: target.dataset.arovetPlacement || 'unknown',
