@@ -41,7 +41,7 @@ class AroVetPromotionTests(unittest.TestCase):
         script = (ROOT / "assets" / "site.js").read_text(encoding="utf-8")
         self.assertIn("getConsent() !== 'accepted'", script)
         self.assertIn("window.petTrafficAnalyticsLoaded", script)
-        self.assertIn("arovet_outbound_click", script)
+        self.assertIn("commercial_outbound_click", script)
 
     def test_emergency_guides_do_not_contain_commercial_links(self):
         for name in (
