@@ -1,9 +1,9 @@
 # PetTraffic AI – paskutinė patikrinta projekto būsena
 
-- Atnaujinta: 2026-12-07T18:20:05.251704+00:00
+- Atnaujinta: 2026-12-07T19:05:22.048006+00:00
 - Būsena: **REIKIA DĖMESIO**
-- GitHub run: 47889354087
-- Šaltinio commit: 5549d7126d48e58a4e7a1664d0ed5c906256dc2f
+- GitHub run: 47898214776
+- Šaltinio commit: 79edff8b21de94ab6b520094389a65967d8cc0b0
 
 ## Paskutinis patikrintas etapas
 
@@ -11,24 +11,23 @@ Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataska
 
 ## Kitas veiksmas
 
-Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas (warning). Suplanuotas ciklas nuo 2026-12-07 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-06T15:33:32Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.
+Spręsti pirmą aptiktą problemą: Lighthouse auditas (warning). Suplanuotas ciklas nuo 2026-12-07 07:27 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-11-30T20:23:16Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.
 
 ## Patvirtinti procesai
 
-- Centrinės API sinchronizavimas: Paskutinis paleidimas sėkmingas.
+- GA4, temų radaras ir svetainės stebėjimas: Paskutinis paleidimas sėkmingas.
 - Centrinis valdymo centras: Paskutinis paleidimas sėkmingas.
 - Debesijos read-only užduočių vykdytojas: Paskutinis debesijos užduoties vykdymas sėkmingas.
 - Cloudflare Worker + D1: Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 5 min.
 
 ## Problemos
 
-- **GA4, temų radaras ir svetainės stebėjimas** (warning): Suplanuotas ciklas nuo 2026-12-07 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-06T15:33:32Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia. – https://github.com/Pershore/PetTraffic-AI/actions/runs/47797899519
 - **Lighthouse auditas** (warning): Suplanuotas ciklas nuo 2026-12-07 07:27 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-11-30T20:23:16Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia. – https://github.com/Pershore/PetTraffic-AI/actions/runs/47888544358
 - **AI agentai + control-core atmintis** (warning): AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4. – https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health
 
 ## Laukiančios patikros
 
-- Nėra.
+- Centrinės API sinchronizavimas: Vyksta (in_progress).
 
 ## AI agentų ir atminties patikra
 
