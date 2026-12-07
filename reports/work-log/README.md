@@ -2391,3 +2391,8 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Klaida PATVIRTINTA:** live JS dashboard rodė 0 GA4 active users/sessions/pageviews; analytics-history tuščią GA4 rezultatą teisingai saugo kaip ga4_status=no_data, metrikas None. site/control/control.js fmt funkcija su Number(value)||0 null pavertė nuliu. CTR taip pat rodytas neteisingu masteliu, nes saugomas fraction.
 - **Pataisa PARUOŠTA / CI PATIKRINTA:** PR #350, head 40a31409fe4fdb73b7c8c081b3abba94efc40dd1. Trūkstamos reikšmės rodomos —, explicit 0 išlieka 0, CTR ×100, GA4/GSC statusai išversti. Dashboard regression test passed; site-check 173 tests success; Cloudflare Pages PR preview HTTP 200, GA4 missing metrics preview rodo —.
 - **Saugumas:** PR paliktas DRAFT. Production Pages deploy / publikavimas neatliktas; Worker, D1, DNS, Cloudflare production config, secrets, analytics settings, ARO Vet nepakeisti.
+
+
+### 2026-12-07 18:58 LT – Control Core typed evidence codes
+- **PR #349 – PARUOŠTA / CI PATIKRINTA:** head 49bc71563e9b26b42e52be7c75cea806261d63b7; Control Core version 1.1.0; allowlisted evidence_gap_codes aligned one-per-gap, stored in decision JSON and D1 memory. Diagnostics shows model-reported and deterministic text-classified codes separately; raw text excluded.
+- CI: 94 Node, 28 Worker diagnostics Python, 13 snapshot-sync Python, 172 site tests success; Cloudflare validation and Pages preview success; Worker production deploy and D1 sync skipped. Public /health regex summary unchanged. PR DRAFT, not merged.
