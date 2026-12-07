@@ -59,6 +59,35 @@ test("specialist evidence gaps cannot be hidden by an empty coordinator response
   assert.ok(decision.evidence_gaps.some(gap => gap.includes("GA4 snapshot missing")));
 });
 
+test("control core preserves bounded typed evidence gap codes aligned with gap entries", () => {
+  const decision = buildControlDecision({
+    date_utc: "2026-11-13",
+    coordinator: {
+      evidence_gaps: ["Coordinator evidence gap"],
+      evidence_gap_codes: ["search_console_data_missing"],
+    },
+    specialists: {
+      analytics: {
+        status: "needs_evidence",
+        evidence_gaps: ["Analytics evidence gap"],
+        evidence_gap_codes: ["analytics_data_missing"],
+      },
+      "technical-seo": {
+        status: "needs_evidence",
+        evidence_gaps: ["Technical evidence gap"],
+        evidence_gap_codes: ["untrusted_model_code"],
+      },
+      topics: { status: "reviewed", evidence_gaps: [] },
+    },
+  });
+  assert.deepEqual(decision.evidence_gap_codes, [
+    "search_console_data_missing",
+    "analytics_data_missing",
+    "other",
+  ]);
+  assert.equal(decision.evidence_gap_codes.length, decision.evidence_gaps.length);
+});
+
 test("control core rejects invalid dates and malformed persistence payloads", async () => {
   const decision = buildControlDecision({ date_utc: "not-a-date", coordinator: {} });
   await assert.rejects(() => persistControlDecision({ DB: { prepare() { throw new Error("should_not_prepare"); } } }, decision), /run_date_invalid/);
