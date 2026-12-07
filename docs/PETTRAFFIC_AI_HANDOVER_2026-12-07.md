@@ -45,8 +45,8 @@ Kainos ir likučiai gali pasikeisti; Pet traffic puslapyje jų nekietinti. Faceb
 - PR #351 sujungtas, production puslapiai ir sitemap PATIKRINTI HTTP 200. Lighthouse run #37 yra `push` įvykis ir dar vykdomas; suplanuotas Lighthouse `schedule` atskirai nepatvirtintas.
 
 ## Kiti žingsniai
-1. Užbaigti PR #351, išlaikyti visus patikrinimus žalius.
-2. Po merge patikrinti Cloudflare Pages production deploy, homepage, `/rekomenduojamos-prekes.html`, sitemap ir pagrindinius senus 301.
-3. Patikrinti, kad GA4 `commercial_outbound_click` atsiranda tik po sutikimo; be sutikimo event neturi būti siunčiamas.
-4. Paruošti ARO Vet Facebook įrašą, kuris nukreiptų į Pet traffic gidus. Publikuoti tik po atskiro leidimo.
+1. Stebėti GA4 `commercial_outbound_click` įvykius po lankytojų analitikos sutikimo; be sutikimo event neturi būti siunčiamas.
+2. Tikrinti Search Console indeksavimą – IndexNow pateikimas nėra Google indeksavimo įrodymas.
+3. Ištirti nepatvirtintus schedule ciklus ir 4 AI specialistų evidence gaps; neinterpretuoti `push` kaip `schedule`.
+4. ARO Vet Facebook kryžminės reklamos juodraštis yra `docs/ARO_VET_SOCIAL_CROSS_PROMOTION.md`; publikuoti tik po atskiro leidimo.
 
