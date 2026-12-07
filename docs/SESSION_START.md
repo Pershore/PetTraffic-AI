@@ -2,7 +2,7 @@
 
 - Vartotojas aiškiai leido grąžinti ARO Vet vaistinės prekių reklamas į Pet traffic ir kurti nukreipimus lankytojams į ARO Vet; leidimas taikomas Pet traffic turiniui, ne ARO Vet svetainės ar paskyrų administravimui.
 - Darbo šaka: `feat/restore-arovet-promotions-20261207` (nuo dabartinės main).
-- Numatyta: aiškiai pažymėtas reklamos blokas homepage, atskiras `/rekomenduojamos-prekes.html` puslapis, 6 viešų produktų kortelės, kategorijų nuorodos, patikrintas Facebook profilis, UTM source žymos ir consent-gated GA4 outbound event.
+- Numatyta: aiškiai pažymėtas reklamos blokas homepage, atskiras `/rekomenduojamos-prekes.html` puslapis, 6 viešų produktų kortelės, tiesioginė nuoroda į patikrintą parduotuvės pradžios puslapį, patikrintas Facebook profilis, UTM source žymos ir consent-gated GA4 outbound event.
 - Reklama nededama į skubios pagalbos straipsnius. Kainos ir likučiai svetainėje nekietinami; vartotojai nukreipiami į aktualų ARO Vet produkto puslapį.
 - Patikrintas Facebook profilis: https://www.facebook.com/Arovet.vaistine/. Instagram paskyra nepatvirtinta – jos nenurodyti.
 - ARO Vet svetainės, kodo, DNS, paskyrų ir infrastruktūros nekeisti. Socialinių įrašų nepublikuoti be atskiro leidimo.
