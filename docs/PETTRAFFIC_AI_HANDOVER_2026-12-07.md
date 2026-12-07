@@ -12,7 +12,7 @@ Atkurti vartotojo aiškiai patvirtintą ARO Vet Vaistinė prekių reklamą Pet t
 
 ## Pakeitimai
 - Pagrindiniame puslapyje įdėtas vienas aiškiai „Reklama“ pažymėtas blokas su 3 prekių kortelėmis.
-- Sukurtas `/rekomenduojamos-prekes.html` su 6 kortelėmis, šunų / kačių kategorijų nuorodomis ir patikrintu ARO Vet Facebook profiliu.
+- Sukurtas `/rekomenduojamos-prekes.html` su 6 kortelėmis, tiesiogine nuoroda į patikrintą ARO Vet parduotuvės pradžios puslapį ir patikrintu Facebook profiliu.
 - Tiesioginės ARO Vet produktų nuorodos naudoja bendrus UTM šaltinio / kampanijos parametrus; kainos ir likučiai nerodomi, nes kinta.
 - GA4 `commercial_outbound_click` įvykis siunčiamas tik po aiškaus analitikos sutikimo.
 - Atnaujinti privatumo paaiškinimas, „Apie“ puslapis, sitemap, validatorius, testai ir projekto taisyklės / atmintis.
