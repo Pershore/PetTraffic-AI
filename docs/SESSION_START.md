@@ -6,7 +6,9 @@
 - Reklama nededama į skubios pagalbos straipsnius. Kainos ir likučiai svetainėje nekietinami; vartotojai nukreipiami į aktualų ARO Vet produkto puslapį.
 - Patikrintas Facebook profilis: https://www.facebook.com/Arovet.vaistine/. Instagram paskyra nepatvirtinta – jos nenurodyti.
 - ARO Vet svetainės, kodo, DNS, paskyrų ir infrastruktūros nekeisti. Socialinių įrašų nepublikuoti be atskiro leidimo.
-- PR / CI / production publikavimo būsena bus įrašyta po realių GitHub Actions ir gyvo puslapio patikrų. automation-history `latest.md/json` rankiniu būdu nekeisti.
+- PR #351 atidarytas: https://github.com/Pershore/PetTraffic-AI/pull/351. Galutinio head commit `2bd012408b73533219785374cf9fe43890e86e2c` site-check run #1309 PASSED: `validate_site.py` patvirtino 10 HTML puslapių, `compileall` sėkmingas, agent testai 36/36, bendri testai 172/172. Ankstesni PR bandymai #1306–#1308 aptiko ir padėjo ištaisyti politikos / žymėjimo neatitiktis; galutinis #1309 žalias.
+- Cloudflare Pages PR preview commit `2bd0124` paskelbtas sėkmingai: https://d3138bb8.pettraffic-ai.pages.dev/ ir šakos peržiūra https://feat-restore-arovet-promotio.pettraffic-ai.pages.dev/. Tekstinis naršyklės įrankis preview neatidarė, todėl vizualinė peržiūra NEPATVIRTINTA; struktūrinė patikra ir Cloudflare deploy PATIKRINTA.
+- PR #351 dar atviras; produkcija nepakeista. Po merge būtina patikrinti production deploy ir gyvą `/` bei `/rekomenduojamos-prekes.html`. automation-history `latest.md/json` rankiniu būdu nekeisti.
 
 ---
 
