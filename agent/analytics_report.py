@@ -230,10 +230,18 @@ def priority_urls(site_url: str) -> list[str]:
         try:
             root = ET.parse(sitemap).getroot()
             ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-            article_urls = [
+            sitemap_urls = [
                 node.text.strip() for node in root.findall("sm:url/sm:loc", ns)
-                if node.text and "/articles/" in node.text
+                if node.text and node.text.strip()
             ]
+            # Keep the homepage, promoted product landing page and core guides
+            # in the small daily URL Inspection sample.
+            product_urls = [
+                url for url in sitemap_urls
+                if url.rstrip("/").endswith("/rekomenduojamos-prekes.html")
+            ]
+            article_urls = [url for url in sitemap_urls if "/articles/" in url]
+            urls.extend(product_urls)
             urls.extend(article_urls)
         except (ET.ParseError, OSError):
             pass

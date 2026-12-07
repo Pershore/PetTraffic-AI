@@ -3,7 +3,28 @@ import json
 from unittest.mock import Mock, patch
 
 
-from agent.analytics_report import aggregate_search_intents, api_post, channel_breakdown_status, metric_totals, gsc_metric
+from agent.analytics_report import aggregate_search_intents, api_post, channel_breakdown_status, metric_totals, gsc_metric, priority_urls
+
+
+
+
+class PriorityUrlTests(unittest.TestCase):
+    def test_includes_product_landing_page_and_core_guides_from_sitemap(self):
+        urls = priority_urls("https://pettraffic-ai.pages.dev/")
+        required = [
+            "https://pettraffic-ai.pages.dev/",
+            "https://pettraffic-ai.pages.dev/rekomenduojamos-prekes.html",
+            "https://pettraffic-ai.pages.dev/articles/kada-kreiptis-i-veterinara.html",
+            "https://pettraffic-ai.pages.dev/articles/kate-negali-pasislapinti-skubi-pagalba.html",
+            "https://pettraffic-ai.pages.dev/articles/kate-viduriuoja-ka-daryti.html",
+            "https://pettraffic-ai.pages.dev/articles/suo-viduriuoja-ka-daryti.html",
+        ]
+        for url in required:
+            with self.subTest(url=url):
+                self.assertIn(url, urls)
+        self.assertEqual(len(urls), len(set(urls)))
+        self.assertLess(urls.index(required[1]), min(urls.index(url) for url in required[2:]))
+        self.assertLessEqual(len(urls), 10)
 
 
 class SearchIntentPrivacyTests(unittest.TestCase):
