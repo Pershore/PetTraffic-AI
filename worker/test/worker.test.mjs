@@ -167,6 +167,43 @@ test("health endpoint reports control-core persistence without exposing decision
   assert.doesNotMatch(JSON.stringify(body), /Review sitemap|GA4 unavailable|Topic snapshot missing|incomplete JSON|attacker/);
 });
 
+test("health endpoint prefers typed evidence gap codes when present", async () => {
+  const coreRun = {
+    run_date: "2026-11-13",
+    status: "needs_evidence",
+    core_version: "1.0.0",
+    created_at: "2026-11-13T08:21:00.000Z",
+    decision_json: JSON.stringify({
+      recommendations: [],
+      evidence_gaps: ["private source text", "private citation text"],
+      evidence_gap_codes: ["source_unavailable", "missing_veterinary_citation"],
+      specialist_statuses: { analytics: "needs_evidence" },
+    }),
+  };
+  const coreEnv = {
+    ...env,
+    DB: {
+      prepare(sql) {
+        return {
+          first: async () => {
+            if (sql.includes("SELECT run_date, status, core_version")) return coreRun;
+            if (sql.includes("WHERE memory_key = 'latest_control_decision'")) return { updated_at: "2026-11-13T08:21:00.000Z" };
+            return null;
+          },
+        };
+      },
+    },
+  };
+  const response = await worker.fetch(new Request("https://api.example/health"), coreEnv);
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.deepEqual(body.control_core.evidence_gap_categories, {
+    source_unavailable: 1,
+    missing_veterinary_citation: 1,
+  });
+  assert.doesNotMatch(JSON.stringify(body), /private source text|private citation text/);
+});
+
 test("health endpoint reports malformed persisted decision JSON without failing the whole health response", async () => {
   const coreRun = {
     run_date: "2026-11-13",
