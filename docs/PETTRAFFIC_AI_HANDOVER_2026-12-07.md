@@ -1,4 +1,4 @@
-# Pet traffic – perdavimas 2026-12-07 (atnaujinta 18:51 LT)
+# Pet traffic – perdavimas 2026-12-07 (atnaujinta 18:58 LT)
 
 ## Pagrindinė būsena
 - Main HEAD: 685b863431539064f8664d8cdc4737c4d53efd11.
@@ -40,8 +40,8 @@
 
 
 ## 18:45 LT – papildoma diagnostika
-- PR #349 DRAFT/open, head 32a0f1a59353b12b687a4a5d3698c3e3218719f8. Įdiegtas tik PR šakoje typed evidence-gap enum; diagnostics atskirai išsaugo model-reported codes ir text-classified codes, ne raw model text.
-- CI PATIKRINTA: 93 Node, 28 Worker diagnostics Python, 13 snapshot-sync Python testų; site-check, Cloudflare validation ir Cloudflare Pages preview success. Production Worker deploy ir production sync skipped.
+- PR #349 DRAFT/open, head 49bc71563e9b26b42e52be7c75cea806261d63b7. Typed evidence-gap enum perduodamas į Control Core decision ir D1 memory; Control Core version 1.1.0. Diagnostics atskirai išsaugo model-reported codes ir text-classified codes, ne raw model text; public /health regex klasifikacija palikta atskira.
+- CI PATIKRINTA: 94 Node, 28 Worker diagnostics Python, 13 snapshot-sync Python ir 172 site testai; site-check, Cloudflare validation ir Cloudflare Pages preview success. Production Worker deploy ir production sync skipped.
 - Daily-suite/Lighthouse workflows active; repository public, not archived, Actions not disabled. 2026-12-07 schedule events absent. Last Daily-suite schedule #47667652647 at 2026-12-06T15:33:32Z; last Lighthouse schedule #46505542604 at 2026-11-30T20:23:16Z. Prior scheduled runs have created_at equal run_started_at, so runner queue delay is not evidenced. Last scheduled runs show actor=Pershore; the same GitHub identity is currently authenticated with repository admin access, so actor deprovisioning is not supported by the evidence. GitHub documents high-load schedule delays/dropped events, but that remains a possible—not confirmed—cause. Cron unchanged.
 - Current live health at 2026-12-07T16:30:12.982Z: HTTP 200, D1/control_core connected; AI run 5 calls completed, memory present, Control Core needs_evidence / 4 gaps / recovery_confirmed=false.
 
