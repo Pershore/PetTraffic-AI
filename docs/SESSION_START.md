@@ -1,3 +1,15 @@
+# Naujausia sesijos būsena – 2026-12-07: ARO Vet reklamos atkūrimas
+
+- Vartotojas aiškiai leido grąžinti ARO Vet vaistinės prekių reklamas į Pet traffic ir kurti nukreipimus lankytojams į ARO Vet; leidimas taikomas Pet traffic turiniui, ne ARO Vet svetainės ar paskyrų administravimui.
+- Darbo šaka: `feat/restore-arovet-promotions-20261207` (nuo dabartinės main).
+- Numatyta: aiškiai pažymėtas reklamos blokas homepage, atskiras `/rekomenduojamos-prekes.html` puslapis, 6 viešų produktų kortelės, kategorijų nuorodos, patikrintas Facebook profilis, UTM source žymos ir consent-gated GA4 outbound event.
+- Reklama nededama į skubios pagalbos straipsnius. Kainos ir likučiai svetainėje nekietinami; vartotojai nukreipiami į aktualų ARO Vet produkto puslapį.
+- Patikrintas Facebook profilis: https://www.facebook.com/Arovet.vaistine/. Instagram paskyra nepatvirtinta – jos nenurodyti.
+- ARO Vet svetainės, kodo, DNS, paskyrų ir infrastruktūros nekeisti. Socialinių įrašų nepublikuoti be atskiro leidimo.
+- PR / CI / production publikavimo būsena bus įrašyta po realių GitHub Actions ir gyvo puslapio patikrų. automation-history `latest.md/json` rankiniu būdu nekeisti.
+
+---
+
 # Naujausia sesijos būsena – 2026-12-06 (po PR #345 diegimo ir PR #346 peržiūros)
 
 - **Main / PR #345 – ATLIKTA, Worker PATIKRINTA:** PR #345 squash merge commit `98797b8c865b2590de5a2b153b8c062f8502e05e`; main HEAD po automatinio work-log commit `233d89c0f7184cb3fbd31d575a9e99e6b42b440a`. Worker production deploy run #47682498785 (`event=push`) success; versija `17ffe948-b133-409f-8ace-0306b7406bc9`; D1 migracijų nebuvo („No migrations to apply“). Gyvas /health HTTP 200, D1 ir Control Core schema connected, heartbeat site 200.
