@@ -34,8 +34,8 @@ Kainos ir likučiai gali pasikeisti; Pet traffic puslapyje jų nekietinti. Faceb
 - `python -m compileall -q agent`: success.
 - `python -m unittest discover -s agent -p 'test_*.py' -v`: 36 tests, success.
 - `python -m unittest discover -s tests -p 'test_*.py' -v`: 172 tests, success.
-- Cloudflare Pages PR preview bot patvirtino successful deploy commit `2bd0124`: https://d3138bb8.pettraffic-ai.pages.dev/.
-- Preview vizualiai nepatikrintas, nes teksto naršyklės įrankis jo nepasiekė. Struktūrinė validacija ir Cloudflare preview deploy patikrinti.
+- Cloudflare Pages PR preview deploy buvo patvirtintas. Po merge production readback 2026-12-07: homepage HTTP 200, `/rekomenduojamos-prekes.html` HTTP 200 (6 kortelės, Facebook nuoroda), sitemap HTTP 200 ir naujas puslapis įtrauktas.
+- Site-check #1314 po merge sėkmingas. IndexNow push run #19 pateikė 8 sitemap URL ir gavo HTTP 200; tai nėra Google indeksavimo įrodymas.
 
 ## Saugumo / publikavimo ribos
 - ARO Vet svetainė, kodas, DNS, paskyros ir infrastruktūra nekeisti.
