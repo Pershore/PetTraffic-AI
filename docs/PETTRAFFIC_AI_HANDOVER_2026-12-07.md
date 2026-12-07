@@ -6,9 +6,8 @@ Atkurti vartotojo aiškiai patvirtintą ARO Vet Vaistinė prekių reklamą Pet t
 ## Dabartinė būsena
 - PR #351: https://github.com/Pershore/PetTraffic-AI/pull/351
 - Branch: `feat/restore-arovet-promotions-20261207`
-- Base: main HEAD `685b863431539064f8664d8cdc4737c4d53efd11`
-- Head: `2bd012408b73533219785374cf9fe43890e86e2c`
-- PR atviras; production dar nepakeista.
+- Merge commit: `8e6006af09c66ff48d72c69e2c1c679cc57f82de`
+- PR #351 sujungtas 2026-12-07; production pakeitimai patikrinti HTTP 200.
 
 ## Pakeitimai
 - Pagrindiniame puslapyje įdėtas vienas aiškiai „Reklama“ pažymėtas blokas su 3 prekių kortelėmis.
