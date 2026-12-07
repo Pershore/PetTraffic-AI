@@ -27,6 +27,7 @@
 - Main site-check #47823471282 (event=push) success; patikrinti dashboard JS, HTML/links/SEO/sitemap, Python compile, topic-radar ir analytics-history testai. Push nėra schedule įrodymas.
 
 ## Saugumas
+- Dashboard ir /control gyvai pasiekiami HTTP 200, abu turi noindex,nofollow; puslapio tekstas patvirtina tik kopijuojamas komandas ir išjungtą Worker task queue. Statinis scrape nerodo dinaminio JS duomenų užpildymo, todėl rodiklių šviežumas NEPATVIRTINTAS; noindex nėra autentifikacija.
 - D1 diagnostika tik skaitė; jokio D1 write/migration, Worker deploy, DNS, Cloudflare config, secrets, permissions, billing, ARO Vet ar viešo turinio pakeitimo šiame audite neatlikta.
 - Dashboard ir /control lieka vieši READ-ONLY; noindex nėra autentifikacija. Issue #248 open.
 - automation-history reports/history/project-state/latest.md/json automatiškai generuojami; rankiniu būdu nekeisti.
