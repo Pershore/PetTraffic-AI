@@ -16,6 +16,13 @@ API = "https://api.cloudflare.com/client/v4"
 DATABASE_NAME = "pettraffic-control"
 SPECIALISTS = ("analytics", "topics", "technical-seo", "content-review")
 EVENT_KINDS = ("analytics_snapshot", "topic_snapshot", "control_center_snapshot", "recommendation_snapshot")
+MODEL_GAP_CODES = frozenset({
+    "source_unavailable", "insufficient_evidence", "search_console_data_missing",
+    "search_volume_not_available", "analytics_data_missing", "analytics_snapshot_missing",
+    "topic_snapshot_missing", "control_center_snapshot_missing", "recommendation_snapshot_missing",
+    "missing_veterinary_citation", "unsupported_veterinary_claim", "technical_seo_issue",
+    "stale_or_mismatched_data", "other",
+})
 
 
 def classify_gap(value: object) -> str:
@@ -62,6 +69,19 @@ def _codes(value: object) -> list[str]:
     return sorted({classify_gap(item) for item in value if isinstance(item, str)})
 
 
+def _reported_gap_codes(value: object) -> list[str]:
+    """Keep only the model's bounded enum labels; never return model prose."""
+    if not isinstance(value, list):
+        return []
+    codes = set()
+    for item in value:
+        if not isinstance(item, str) or not item.strip():
+            continue
+        code = item.strip().lower()
+        codes.add(code if code in MODEL_GAP_CODES else "unrecognized_model_gap_code")
+    return sorted(codes)
+
+
 def _safe_error(value: object) -> str | None:
     return re.sub(r"[^A-Za-z0-9_.-]", "_", str(value))[:80] if value is not None else None
 
@@ -80,6 +100,7 @@ def build_diagnostics(run_date, agent_run, control_run, memory_row, event_rows, 
             specialist_summary[specialist_id] = {
                 "status": "missing", "evidence_gap_count": 0,
                 "evidence_gap_codes": ["specialist_report_missing"],
+                "model_reported_evidence_gap_codes": [],
             }
             continue
         gaps = item.get("evidence_gaps") if isinstance(item.get("evidence_gaps"), list) else []
@@ -90,6 +111,7 @@ def build_diagnostics(run_date, agent_run, control_run, memory_row, event_rows, 
             "status": str(item.get("status") or "unknown")[:40],
             "evidence_gap_count": len(gaps),
             "evidence_gap_codes": codes,
+            "model_reported_evidence_gap_codes": _reported_gap_codes(item.get("evidence_gap_codes")),
         }
 
     coordinator = report.get("coordinator") if isinstance(report, dict) else {}
@@ -182,11 +204,11 @@ def render_markdown(data):
         "",
         "## Specialist outcomes",
         "",
-        "| Specialist | Status | Gap count | Diagnostic codes |",
-        "|---|---|---:|---|",
+        "| Specialist | Status | Gap count | Text-classified codes | Model-reported codes |",
+        "|---|---|---:|---|---|",
     ]
     for key, item in data["specialists"].items():
-        lines.append(f"| {key} | {item['status']} | {item['evidence_gap_count']} | {', '.join(item['evidence_gap_codes']) or 'none'} |")
+        lines.append(f"| {key} | {item['status']} | {item['evidence_gap_count']} | {', '.join(item['evidence_gap_codes']) or 'none'} | {', '.join(item['model_reported_evidence_gap_codes']) or 'none'} |")
     lines.extend(["", "## Source snapshots on run date", "", "| Source | Count | Latest UTC | Run ID |", "|---|---:|---|---|"])
     for kind, item in data["source_events"].items():
         lines.append(f"| {kind} | {item['count_on_run_date']} | {item['latest_created_at'] or 'none'} | {item['latest_run_id'] or 'none'} |")
