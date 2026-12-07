@@ -24,6 +24,7 @@
 - Daily-suite 2026-12-07 tikras schedule nerastas; fallback #47797899519 nėra schedule.
 - Lighthouse 2026-12-07 schedule nerastas; paskutinis tikras schedule #46505542604 (2026-11-30T20:23:16Z). Patikros metu dar nebuvo praėję 7 dienos, todėl dubliuojantis dispatch neatliktas. Tiksli GitHub scheduler priežastis nepatvirtinta.
 - GA4 2026-11-30–12-06: API tuščios eilutės (no_data, ne nulis). GSC 2026-11-28–12-04: 0 parodymų/paspaudimų, query/page eilučių nėra; sitemap pending, Google download data ir 5 URL Inspection nepatvirtinti. Connectivity #47671272263 (event=schedule) success, bet tai neįrodo GA4 event gavimo.
+- GA4 svetainės kodas turi griežtą opt-in: GA4 ID G-19VR75D8BG ir gtag.js įkeliami tik kai localStorage raktas pettraffic_analytics_consent yra accepted; atsisakius arba dar nepasirinkus, analitika neįjungiama. Tai gali paaiškinti no_data, bet sutikimų dalis nepatvirtinta. Consent režimo nekeisti be atskiro leidimo.
 - Temų radaras: 29 unikalios RSS nuorodos, 2/7 temų be rezultatų; tai nėra search volume.
 - Main site-check #47823471282 (event=push) success; patikrinti dashboard JS, HTML/links/SEO/sitemap, Python compile, topic-radar ir analytics-history testai. Push nėra schedule įrodymas.
 
