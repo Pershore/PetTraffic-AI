@@ -2398,3 +2398,10 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - CI: 94 Node, 28 Worker diagnostics Python, 13 snapshot-sync Python, 172 site tests success; Cloudflare validation and Pages preview success; Worker production deploy and D1 sync skipped. Public /health regex summary unchanged. PR DRAFT, not merged. /health source_unavailable:2 / other:2 yra coarse Control Core text classification; specialist diagnostic codes yra atskiras lygmuo, todėl skaičių tiesiogiai nelyginame.
 
 - **Final live health:** 2026-12-07T17:00:13.256Z HTTP 200; D1/control_core connected; production core_version 1.0.0; 5 AI calls completed, error_code=null, memory present, needs_evidence / 4 gaps / recovery_confirmed=false. PR #349 core_version 1.1.0 remains unmerged and undeployed.
+
+
+### 2026-12-07 19:05 LT – pilnas schedule event auditas
+- Penki cron workflow active: analytics-connectivity 06:57Z, site-check 05:37Z, Daily-suite 06:10/08:10/10:10/11:10Z, Lighthouse pirmadienį 07:27/09:27/11:27/13:27Z, weekly-growth-review pirmadienį 18:30Z.
+- Iki 17:03Z šiandien schedule event nebuvo keturiems jau suėjusiems workflow; weekly-growth-review dar nebuvo due (18:30Z / 20:30 LT).
+- Paskutiniai ankstesni schedule run buvo su created_at=run_started_at, bet patys run atsirado 4–14 val. po cron laiko. Runner queue delay neįrodytas; tikėtinas schedule event delivery delay/drop, tačiau root cause nepatvirtinta. Actor=Pershore, tapatybė aktyvi/authenticated.
+- GitHub Status 2026-12-07: All Systems Operational, incidentų šiandien nėra. GitHub docs patvirtina galimus schedule delay/drop per didelę Actions apkrovą; tai tik galima priežastis. Cron nekeistas, manual dispatch nelaikytas schedule pakaitalu.
