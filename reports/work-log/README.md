@@ -2385,3 +2385,9 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Saugumas:** PR #349 tik kodas ir testai. Jokio Worker deploy, D1 write/migration, DNS, Cloudflare production config, secrets, permissions, ARO Vet, viešo turinio ar billing pakeitimų. Issue #145 ir #248 open.
 
 Aktyvaus darbo trukmė: NEMATUOTA.
+
+
+### 2026-12-07 18:51 LT – dashboard analytics null / CTR pataisa
+- **Klaida PATVIRTINTA:** live JS dashboard rodė 0 GA4 active users/sessions/pageviews; analytics-history tuščią GA4 rezultatą teisingai saugo kaip ga4_status=no_data, metrikas None. site/control/control.js fmt funkcija su Number(value)||0 null pavertė nuliu. CTR taip pat rodytas neteisingu masteliu, nes saugomas fraction.
+- **Pataisa PARUOŠTA / CI PATIKRINTA:** PR #350, head 40a31409fe4fdb73b7c8c081b3abba94efc40dd1. Trūkstamos reikšmės rodomos —, explicit 0 išlieka 0, CTR ×100, GA4/GSC statusai išversti. Dashboard regression test passed; site-check 173 tests success; Cloudflare Pages PR preview HTTP 200, GA4 missing metrics preview rodo —.
+- **Saugumas:** PR paliktas DRAFT. Production Pages deploy / publikavimas neatliktas; Worker, D1, DNS, Cloudflare production config, secrets, analytics settings, ARO Vet nepakeisti.
