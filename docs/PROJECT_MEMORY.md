@@ -1462,3 +1462,9 @@ GitHub API patvirtino, kad Daily-suite run #44119444026 buvo tikras event=schedu
 - CI PATIKRINTA: Node 93/93, Worker diagnostics Python 28/28, snapshot-sync Python 13/13, site-check success, Cloudflare validation success, Pages preview success. Worker production deploy ir production sync skipped. PR paliktas DRAFT.
 - 2026-12-07 schedule diagnostika: Daily-suite ir Lighthouse workflow aktyvūs, repo public, nearchivuotas, Actions enabled; šiandien nėra event=schedule. Daily-suite paskutinis schedule #47667652647 (2026-12-06 15:33:32Z), Lighthouse #46505542604 (2026-11-30 20:23:16Z). Ankstesni run created_at=run_started_at, runner queue delay neįrodytas. Scheduler event delivery root cause nepatvirtinta; cron nekeistas.
 - Live Worker /health 2026-12-07T16:30:12.982Z HTTP 200, D1/control_core connected; 2026-12-07 AI cycle 5 calls, completed, error_code=null, memory present, Control Core needs_evidence / 4 gaps / recovery_confirmed=false. Issue #145 remains open.
+
+
+## 2026-12-07 – Dashboard / control read-only patikra
+- Vieši \`/dashboard/\` ir \`/control/\` puslapiai HTTP 200; abu meta robots \`noindex,nofollow\`.
+- Puslapio tekstas nurodo, kad komandų kanalas tik kopijuoja tekstą, pats puslapis komandų nesiunčia, Worker task queue išjungta.
+- Statinis scrape rodo JS „Atnaujinama…“ placeholderius, todėl dinaminis rodiklių šviežumas šiuo metodu nepatvirtintas. \`noindex\` nėra autentifikacija.
