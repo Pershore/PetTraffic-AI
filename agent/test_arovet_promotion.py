@@ -28,7 +28,7 @@ class AroVetPromotionTests(unittest.TestCase):
         for path in ("index.html", "rekomenduojamos-prekes.html"):
             content = (ROOT / path).read_text(encoding="utf-8")
             links = re.findall(
-                r'<a\b[^>]*data-arovet-outbound="(?:product|category|store)"[^>]*>',
+                r'<a\b[^>]*data-commercial-outbound="(?:product|category|store)"[^>]*>',
                 content,
                 flags=re.IGNORECASE,
             )
