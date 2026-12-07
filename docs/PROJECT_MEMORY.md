@@ -1474,3 +1474,9 @@ GitHub API patvirtino, kad Daily-suite run #44119444026 buvo tikras event=schedu
 - Viešo dashboard JS kode fmt konvertavo null į 0 per Number(value)||0, todėl GA4 no_data buvo rodomas kaip 0 aktyvių naudotojų / sesijų / peržiūrų. agent/analytics_history.py ir testai teisingai išsaugojo None, todėl klaida buvo tik atvaizdavime.
 - CTR istorijoje saugomas fraction (procento dalis), bet dashboard rodė jį tiesiogiai su %; PR #350 pataiso į ×100, trūkstami skaičiai rodomi —, explicit 0 lieka 0, no_data aiškiai išverstas.
 - PR #350 CI: site-check 173 tests success, dashboard regression test passed, Cloudflare Pages preview HTTP 200; preview rodo GA4 missing metrics kaip —. PR DRAFT, production nepublikuota.
+
+
+## 2026-12-07 18:58 LT – typed evidence codes propagated through Control Core
+- PR #349 head 49bc71563e9b26b42e52be7c75cea806261d63b7; Control Core version bumped to 1.1.0.
+- Control Core decision and rolling D1 memory now carry one allowlisted code per evidence-gap entry; unknown/missing codes become other. Read-only diagnostics show model-reported codes separately from deterministic text-classified codes; raw model prose remains excluded.
+- CI PATIKRINTA: 94 Node, 28 Worker diagnostics Python, 13 snapshot-sync Python, 172 site tests; Cloudflare validation and Pages preview success. Production Worker deploy and D1 sync skipped. PR remains DRAFT.
