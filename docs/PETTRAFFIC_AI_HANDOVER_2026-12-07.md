@@ -37,6 +37,18 @@ Kainos ir likučiai gali pasikeisti; Pet traffic puslapyje jų nekietinti. Faceb
 - Cloudflare Pages PR preview deploy buvo patvirtintas. Po merge production readback 2026-12-07: homepage HTTP 200, `/rekomenduojamos-prekes.html` HTTP 200 (6 kortelės, Facebook nuoroda), sitemap HTTP 200 ir naujas puslapis įtrauktas.
 - Site-check #1314 po merge sėkmingas. IndexNow push run #19 pateikė 8 sitemap URL ir gavo HTTP 200; tai nėra Google indeksavimo įrodymas.
 
+
+## 2026-12-07 – stebėsenos plėtra po ARO Vet prekių puslapio paskelbimo
+
+- PR #353 sujungtas į main: a1d6604c344c4aaa9489048513218d4afcdccd7e. Jis įtraukia /rekomenduojamos-prekes.html į GSC URL Inspection prioritetų sąrašą (po homepage, prieš pagrindinius straipsnius) ir į Lighthouse mobile/desktop puslapių sąrašą.
+- PR šakos commit 354f8cbf3200598f0443cf225c98315aafe8c59f Git tree sutampa su merge commit medžiu. Nepriklausoma patikra: python agent/validate_site.py sėkmė (10 HTML); python -m compileall -q agent sėkmė; agent testai 38/38; bendrieji testai 173/173. Cloudflare Pages merge check #146914500772 success.
+- Production readback: homepage HTTP 200, /rekomenduojamos-prekes.html HTTP 200 su 6 kortelėmis, sitemap HTTP 200 ir produkto URL įtrauktas.
+- PR #353 merge įvyko po 2026-12-07 Daily-suite schedule #47898034449, todėl tame schedule prekių URL dar nebuvo tikrinamas. Kitas tikras dienos schedule turi patvirtinti naują GSC URL Inspection įtraukimą; GA4 2026-11-30–12-06 no_data, GSC 2026-11-28–12-04 0 impressions/clicks ir sitemap pending.
+- Naujausia Lighthouse #47888544358 event=push, success, ne schedule; joje buvo 5 puslapiai / 10 device auditų, prekių puslapio nebuvo. PR #353 įtraukė jį į būsimas patikras. Lighthouse cron 27 7,9,11,13 * * 1; 2026-12-07 tikras scheduled run nepatvirtintas, kitas savaitinis langas 2026-12-14.
+- Read-only Worker diagnostics #47898388979: 7 SELECT užklausos, rows_written=0, memory present; analytics needs_evidence/search_console_data_missing, topics reviewed / 0 gaps, technical-seo reviewed / 1 other, content-review needs_evidence / 1 other, Control Core needs_evidence / 4 gaps. Raw model output privatumo filtruotas, other priežastys nepatvirtintos. Issue #145 paliktas open.
+- Po merge GitHub Actions push site-check run nebuvo matomas patikroje. Savininko /pettraffic-run-site-check komentaras #7493813502 įrašytas į Issue #145, bet atitinkamas bridge run dar nepatvirtintas; laikyti NEPATVIRTINTA. PR testai atlikti nepriklausomai ant identiško Git tree.
+- Toliau: po kito tikro Daily-suite schedule patikrinti produkto URL Inspection rezultatą; po kito Lighthouse schedule patikrinti produkto puslapio mobile/desktop rodiklius; GA4 click events laukti tik po sutikimo ir realaus lankytojų aktyvumo; tęsti AI specialistų įrodymų spragų diagnostiką. Socialinių įrašų nepublikuoti be atskiro leidimo.
+
 ## Saugumo / publikavimo ribos
 - ARO Vet svetainė, kodas, DNS, paskyros ir infrastruktūra nekeisti.
 - Socialinių tinklų įrašai nepublikuoti / nesuplanuoti. Tik patikrintas Facebook profilis susietas iš Pet traffic puslapio.
