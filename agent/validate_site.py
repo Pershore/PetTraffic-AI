@@ -248,7 +248,7 @@ def main() -> int:
                 errors.append(f"{public_file.relative_to(ROOT)}: cannot inspect public file: {exc}")
                 continue
             rel_path = public_file.relative_to(ROOT).as_posix()
-            if re.search(r"ARO\\s*Vet|arovetvaistine", content, flags=re.IGNORECASE) and rel_path not in approved_commercial_pages:
+            if re.search(r"ARO\s*Vet|arovetvaistine", content, flags=re.IGNORECASE) and rel_path not in approved_commercial_pages:
                 errors.append(f"{rel_path}: ARO Vet content is allowed only on approved commercial pages")
             for pattern, label in forbidden_patterns.items():
                 if re.search(pattern, content):
