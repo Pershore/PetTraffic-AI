@@ -1,10 +1,10 @@
-# Pet traffic – perdavimas 2026-12-07 (atnaujinta 18:30 LT)
+# Pet traffic – perdavimas 2026-12-07 (atnaujinta 18:45 LT)
 
 ## Pagrindinė būsena
 - Main HEAD: 685b863431539064f8664d8cdc4737c4d53efd11.
 - PR #345 sujungtas; Worker production deploy #47682498785 (event=push) success, versija 17ffe948-b133-409f-8ace-0306b7406bc9. Live /health HTTP 200, D1 ir Control Core schema connected.
 - PR #346 DRAFT/open, 12 ahead / 5 behind, diverged, be review. Jis keičia owner-authorized workflow kelią, kuris gali inicijuoti D1 write/readback. Nejungti be atskiro savininko review ir konkretaus merge leidimo.
-- PR #348 yra dokumentacijos DRAFT/open PR; šis atnaujinimas tęsiamas jo šakoje. Po atnaujinimo naujos CI patikros laukia.
+- PR #348 yra dokumentacijos DRAFT/open PR; šaka atnaujinama su naujausia main, po sinchronizavimo būtinas naujas CI.
 
 ## 2026-12-07 Daily-suite ir D1
 - Tikro Daily-suite event=schedule šiandien nėra.
@@ -36,3 +36,10 @@
 2. Kitą Vilniaus dieną tikrinti tikrus Daily-suite ir Lighthouse event=schedule paleidimus; jų nepakeisti push ar fallback.
 3. Tęsti GA4 event ingestion ir GSC sitemap / URL Inspection diagnostiką; sitemap pakartotinai neteikti.
 4. PR #346 palikti DRAFT iki atskiro savininko review ir konkretaus merge leidimo; Issue #145 neuždaryti, kol recovery_confirmed=true.
+
+
+## 18:45 LT – papildoma diagnostika
+- PR #349 DRAFT/open, head 32a0f1a59353b12b687a4a5d3698c3e3218719f8. Įdiegtas tik PR šakoje typed evidence-gap enum; diagnostics atskirai išsaugo model-reported codes ir text-classified codes, ne raw model text.
+- CI PATIKRINTA: 93 Node, 28 Worker diagnostics Python, 13 snapshot-sync Python testų; site-check, Cloudflare validation ir Cloudflare Pages preview success. Production Worker deploy ir production sync skipped.
+- Daily-suite/Lighthouse workflows active; repository public, not archived, Actions not disabled. 2026-12-07 schedule events absent. Last Daily-suite schedule #47667652647 at 2026-12-06T15:33:32Z; last Lighthouse schedule #46505542604 at 2026-11-30T20:23:16Z. Prior scheduled runs have created_at equal run_started_at, so runner queue delay is not evidenced. GitHub scheduler event delivery cause remains unconfirmed; cron unchanged.
+- Current live health at 2026-12-07T16:30:12.982Z: HTTP 200, D1/control_core connected; AI run 5 calls completed, memory present, Control Core needs_evidence / 4 gaps / recovery_confirmed=false.

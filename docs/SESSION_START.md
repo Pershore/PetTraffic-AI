@@ -1,4 +1,4 @@
-# Naujausia sesijos būsena – 2026-12-07 18:30 LT (po AI ciklo D1 diagnostikos)
+# Naujausia sesijos būsena – 2026-12-07 18:45 LT (po typed evidence-gap PR CI)
 
 - **Main / svetainė – PATIKRINTA:** main HEAD 685b863431539064f8664d8cdc4737c4d53efd11. Site-check #47823471282 (event=push) success: dashboard JS, HTML/links/SEO/sitemap, Python compile, topic-radar ir analytics-history patikros success. Tai nėra schedule įrodymas.
 - **Worker / D1 – PATIKRINTA:** live /health HTTP 200; database ir Control Core schema connected; heartbeat 2026-12-07T16:15:12.970Z, site HTTP 200. PR #345 jau sujungtas; Worker deploy #47682498785 (event=push) success, versija 17ffe948-b133-409f-8ace-0306b7406bc9.
@@ -8,8 +8,11 @@
 - **Daily-suite – NEPATVIRTINTA schedule:** 2026-12-07 tikro event=schedule nėra. Owner-bridge fallback #47797899519 (workflow_dispatch) success; analytics, topic-radar, live-check visi success. Daily-suite D1 sync #47798026453 success; Control Center #47798094087 success; jo D1 sync #47798194171 success. Fallback nėra schedule įrodymas.
 - **Lighthouse – NEPATVIRTINTA schedule:** 2026-12-07 event=schedule nerastas. Paskutinis tikras schedule #46505542604 (2026-11-30 20:23:16Z); patikros metu dar nebuvo praėję 7 dienos, todėl dubliuojantis dispatch neatliktas.
 - **GA4 / GSC:** GA4 2026-11-30–12-06 tuščios eilutės (no_data, ne nulis). GSC 2026-11-28–12-04 aggregate 0 parodymų/paspaudimų, query/page eilučių nėra; sitemap pending, Google download data ir 5 URL Inspection nepatvirtinti. API connectivity #47671272263 (schedule, 2026-12-06) success; API ryšys nereiškia, kad yra GA4 event duomenų.
-- **PR / Issues:** PR #346 DRAFT/open, 12 ahead / 5 behind, diverged, be review; jis keičia owner-authorized workflow kelią, kuris gali inicijuoti D1 write/readback – nejungti be atskiro review ir konkretaus leidimo. PR #348 dokumentacijos PR DRAFT/open, šaka dar nesinchronizuota su naujausia main; ankstesni site-check #47798949750 ir Termux bridge #47798949736 success, po naujausių docs-only commitų atskiro CI vykdymo nėra. Issue #145 ir #248 open.
+- **PR / Issues:** PR #346 DRAFT/open, 12 ahead / 5 behind, diverged, be review; jis keičia owner-authorized workflow kelią, kuris gali inicijuoti D1 write/readback – nejungti be atskiro review ir konkretaus leidimo. PR #348 dokumentacijos PR DRAFT/open; šaka sinchronizuojama su main merge commit, po jo reikalingas naujas docs-only CI. Issue #145 ir #248 open.
 - **Saugumas:** diagnostika D1 nerašė; nebuvo Worker deploy, D1 write/migration, DNS, Cloudflare konfigūracijos, secrets, permissions, billing, ARO Vet ar viešo turinio pakeitimų. automation-history latest.md/json yra automatiniai – rankiniu būdu nekeisti.
+
+- **PR #349 – PARUOŠTA, CI PATIKRINTA, ne merge:** typed AI evidence-gap codes; 93 Node + 28 Worker diagnostics Python + 13 snapshot-sync Python testų success; site-check, Cloudflare validation ir Pages preview success; production Worker deploy ir D1 sync skipped. DRAFT/open, 4 commits ahead / 0 behind.
+- **Grafikų diagnostika:** Daily-suite ir Lighthouse workflows active, repo public / not archived / Actions enabled. 2026-12-07 nėra schedule event. Daily-suite cron 10 6,8,10,11 UTC; paskutinis schedule #47667652647 2026-12-06 15:33:32Z. Lighthouse cron 27 7,9,11,13 UTC Mondays; paskutinis #46505542604 2026-11-30 20:23:16Z. created_at=run_started_at ankstesniuose run rodo, kad runner queue delay neįrodytas; GitHub schedule event delivery priežastis nepatvirtinta.
 
 ## Kiti veiksmai
 1. Išsiaiškinti other spragų kilmę tik per saugius, privatumo nepažeidžiančius kodus; raw modelio išvesties neatskleisti.
