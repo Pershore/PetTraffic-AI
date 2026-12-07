@@ -1,3 +1,21 @@
+## Naujausias sprendimas – 2026-12-07: ARO Vet reklamos atkūrimas
+
+Vartotojas konkrečiai leido grąžinti ARO Vet vaistinės reklamas ir prekes į Pet traffic bei įgyvendinti priemones lankytojams nukreipti į abi svetaines. Leidimas apima Pet traffic pusėje aiškiai pažymėtus reklamos blokus, ARO Vet viešų produktų aprašymus / nuotraukas / tiesiogines prekių nuorodas ir patikrintus socialinių kanalų saitus. Pet traffic išlieka nepriklausomas prekės ženklas; ARO Vet logotipo ir svetainės dizaino kopijuoti negalima. ARO Vet svetainės, kodo, DNS, paskyrų ar infrastruktūros keisti negalima.
+
+Įgyvendinimo ribos:
+- Reklamą rodyti tik pagrindiniame puslapyje ir atskirame rekomenduojamų prekių puslapyje; nedėti į skubios pagalbos straipsnius.
+- Visur aiškiai žymėti „Reklama“; nekurti gydomojo poveikio, veterinarinio patvirtinimo ar nepatvirtintos partnerystės teiginių.
+- Kainų ir likučių nekietinti svetainėje, jei nėra patikimos automatinės atnaujinimo sistemos; nukreipti į ARO Vet puslapį, kuriame rodoma aktuali informacija.
+- Išorinių paspaudimų GA4 įvykius siųsti tik po lankytojo analitikos sutikimo; UTM žymos turi būti bendros, be asmens identifikatorių.
+- Patvirtintas socialinis profilis: Facebook https://www.facebook.com/Arovet.vaistine/. Instagram paskyra nepatvirtinta, todėl jos nuorodos neišgalvoti.
+- Socialinių įrašų ARO Vet ar Pet traffic paskyrose nepublikuoti be atskiro leidimo; šis sprendimas leidžia reklamos turinį Pet traffic svetainėje, ne administruoti ARO Vet paskyras.
+
+2026-12-07 viešai patikrinti produktų puslapiai: atšvaitinis antkaklis šunims, kelioninė gertuvė 400 ml, TRIXIE plieno dubenėlis 0,45 l, maisto matavimo šaukštas-svarstyklės šunims ir katėms, šiltas megztinis šuniukams, Advance Cat Sterilized Sensitive. Produktų puslapiai grąžino HTTP 200; kainos ir likučiai kinta, todėl Pet traffic kortelėse jų nerodyti kaip pastovių reikšmių.
+
+PR #351 (https://github.com/Pershore/PetTraffic-AI/pull/351) sukurtas nuo main HEAD `685b863431539064f8664d8cdc4737c4d53efd11`. Galutinio head commit `2bd012408b73533219785374cf9fe43890e86e2c` site-check #1309 PATIKRINTA: 10 HTML puslapių validacija, Python compileall, 36 agent testai ir 172 bendri testai sėkmingi. Cloudflare Pages PR preview deploy sėkmingas (commit `2bd0124`), bet naršyklės teksto peržiūra preview URL nepasiekė. PR dar nesujungtas; production publikavimas LAUKIA merge ir po-merge patikros.
+
+---
+
 ## Naujausia patikrinta būsena – 2026-12-06 (po PR #345 deploy)
 
 - Main HEAD: `233d89c0f7184cb3fbd31d575a9e99e6b42b440a`; PR #345 sujungtas, Worker deploy #47682498785 success, versija `17ffe948-b133-409f-8ace-0306b7406bc9`, D1 migracijų nebuvo. Live /health HTTP 200, D1/schema ir heartbeat connected.

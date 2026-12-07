@@ -2327,3 +2327,16 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Kitas veiksmas:** kitą dieną tikrinti tikrą `event=schedule` ir Lighthouse schedule. Diagnostikos artefakte atskirai ištraukti specialistų raw statusus / model output parse kategorijas, kad būtų galima patvirtinti ar atmesti content-review invalid JSON pasikartojimą. Issue #145 uždaryti tik kai cron, Control Center/D1, AI/memory ir `recovery_confirmed=true` kriterijai visi įvykdyti.
 
 Aktyvaus darbo trukmė: NEMATUOTA.
+
+
+## 2026-12-07 – ARO Vet reklamos atkūrimas (PR #351)
+
+- **Leidimas:** vartotojas aiškiai paprašė grąžinti ARO Vet vaistinės prekes / reklamas į Pet traffic ir nukreipti lankytojus abiem kryptimis. Leidimas įgyvendintas tik Pet traffic pusėje; ARO Vet svetainė, paskyros, DNS ir infrastruktūra neliesti.
+- **Pakeitimai:** homepage reklamos blokas su 3 kortelėmis; `/rekomenduojamos-prekes.html` su 6 patikrintomis prekėmis, tiesiogine nuoroda į patikrintą parduotuvės pradžios puslapį ir patikrintu Facebook profiliu; sitemap, reklamos atskleidimas, privatumo paaiškinimas, consent-gated GA4 paspaudimų įvykis `commercial_outbound_click`, bendros UTM žymos; validatorius ir regresiniai testai atnaujinti.
+- **Turinio saugikliai:** kainos / likučiai nekietinami; nėra affiliate komisinių teiginių; reklama neįdėta į skubios pagalbos straipsnius; ARO Vet logotipas nenaudojamas; socialiniai įrašai nepublikuoti. Instagram paskyra nepatvirtinta.
+- **PR:** #351, šaka `feat/restore-arovet-promotions-20261207`, bazė main HEAD `685b863431539064f8664d8cdc4737c4d53efd11`. PR URL: https://github.com/Pershore/PetTraffic-AI/pull/351.
+- **PATIKRINTA:** PR site-check run #1309 success; `python agent/validate_site.py` – 10 HTML puslapių; `python -m compileall -q agent` – success; agent testai 36/36; bendri testai 172/172. Ankstesni bandymai #1306–#1308 buvo nesėkmingi dėl nustatytų politikos / HTML žymėjimo neatitikčių; jos ištaisytos galutiniame head.
+- **Cloudflare preview:** bot komentaras patvirtino sėkmingą preview deploy commit `2bd0124`: https://d3138bb8.pettraffic-ai.pages.dev/. Web teksto peržiūros įrankis šio preview neatidarė, todėl vizualinė patikra NEPATVIRTINTA.
+- **Būsena:** PR atviras, production nepakeista. Po merge būtina patikrinti Pages production deploy, homepage, prekių puslapį, sitemap ir GA4 paspaudimų įvykį tik po sutikimo.
+- **Kitas žingsnis:** užbaigti PR #351 su patvirtintais testais; po merge atlikti production readback. ARO Vet Facebook įrašo, kuris nukreiptų lankytojus atgal į Pet traffic, juodraštis paruošiamas, bet publikavimui reikės atskiro leidimo.
+
