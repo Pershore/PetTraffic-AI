@@ -412,6 +412,230 @@
         }
       ],
       "privacy": "Aggregate category scores and Core Web Vitals only; no full audit payloads."
+    },
+    {
+      "run_id": "47916603064",
+      "generated_at": "2026-12-07T20:56:20.993020+00:00",
+      "page_count": 12,
+      "pages": [
+        {
+          "page": "cat-diarrhea",
+          "device": "desktop",
+          "path": "/articles/kate-viduriuoja-ka-daryti",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 399.731,
+            "lcp_ms": 568.383,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 399.731
+          }
+        },
+        {
+          "page": "cat-diarrhea",
+          "device": "mobile",
+          "path": "/articles/kate-viduriuoja-ka-daryti",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 1183.102,
+            "lcp_ms": 2095.528,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 1183.102
+          }
+        },
+        {
+          "page": "cat-emergency",
+          "device": "desktop",
+          "path": "/articles/kate-negali-pasislapinti-skubi-pagalba",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 426.606,
+            "lcp_ms": 669.347,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 426.606
+          }
+        },
+        {
+          "page": "cat-emergency",
+          "device": "mobile",
+          "path": "/articles/kate-negali-pasislapinti-skubi-pagalba",
+          "scores": {
+            "performance": 98,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 1171.548,
+            "lcp_ms": 2385.499,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 1171.548
+          }
+        },
+        {
+          "page": "dog-diarrhea",
+          "device": "desktop",
+          "path": "/articles/suo-viduriuoja-ka-daryti",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 400.205,
+            "lcp_ms": 569.231,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 400.205
+          }
+        },
+        {
+          "page": "dog-diarrhea",
+          "device": "mobile",
+          "path": "/articles/suo-viduriuoja-ka-daryti",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 1149.545,
+            "lcp_ms": 1920.112,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 1149.545
+          }
+        },
+        {
+          "page": "home",
+          "device": "desktop",
+          "path": "/",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 350.799,
+            "lcp_ms": 504.954,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 350.799
+          }
+        },
+        {
+          "page": "home",
+          "device": "mobile",
+          "path": "/",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 1226.738,
+            "lcp_ms": 1772.325,
+            "tbt_ms": 64.487,
+            "cls": 0,
+            "speed_index_ms": 1252.995
+          }
+        },
+        {
+          "page": "products",
+          "device": "desktop",
+          "path": "/rekomenduojamos-prekes",
+          "scores": {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 445.188,
+            "lcp_ms": 1322.629,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 500.581
+          }
+        },
+        {
+          "page": "products",
+          "device": "mobile",
+          "path": "/rekomenduojamos-prekes",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 1429.293,
+            "lcp_ms": 1429.293,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 1429.293
+          }
+        },
+        {
+          "page": "vet-visit",
+          "device": "desktop",
+          "path": "/articles/kada-kreiptis-i-veterinara",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 500.965,
+            "lcp_ms": 563.091,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 500.965
+          }
+        },
+        {
+          "page": "vet-visit",
+          "device": "mobile",
+          "path": "/articles/kada-kreiptis-i-veterinara",
+          "scores": {
+            "performance": 99,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 100
+          },
+          "vitals": {
+            "fcp_ms": 1167.777,
+            "lcp_ms": 1931.722,
+            "tbt_ms": 0,
+            "cls": 0,
+            "speed_index_ms": 1167.777
+          }
+        }
+      ],
+      "privacy": "Aggregate category scores and Core Web Vitals only; no full audit payloads."
     }
   ]
 }
