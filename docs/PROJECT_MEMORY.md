@@ -1468,3 +1468,9 @@ GitHub API patvirtino, kad Daily-suite run #44119444026 buvo tikras event=schedu
 - Vieši \`/dashboard/\` ir \`/control/\` puslapiai HTTP 200; abu meta robots \`noindex,nofollow\`.
 - Puslapio tekstas nurodo, kad komandų kanalas tik kopijuoja tekstą, pats puslapis komandų nesiunčia, Worker task queue išjungta.
 - Statinis scrape rodo JS „Atnaujinama…“ placeholderius, todėl dinaminis rodiklių šviežumas šiuo metodu nepatvirtintas. \`noindex\` nėra autentifikacija.
+
+
+## 2026-12-07 18:51 LT – dashboard analytics null handling
+- Viešo dashboard JS kode fmt konvertavo null į 0 per Number(value)||0, todėl GA4 no_data buvo rodomas kaip 0 aktyvių naudotojų / sesijų / peržiūrų. agent/analytics_history.py ir testai teisingai išsaugojo None, todėl klaida buvo tik atvaizdavime.
+- CTR istorijoje saugomas fraction (procento dalis), bet dashboard rodė jį tiesiogiai su %; PR #350 pataiso į ×100, trūkstami skaičiai rodomi —, explicit 0 lieka 0, no_data aiškiai išverstas.
+- PR #350 CI: site-check 173 tests success, dashboard regression test passed, Cloudflare Pages preview HTTP 200; preview rodo GA4 missing metrics kaip —. PR DRAFT, production nepublikuota.
