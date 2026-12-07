@@ -1,6 +1,6 @@
 # Naujausia sesijos būsena – 2026-12-07: ARO Vet reklamos atkūrimas
 
-- Vartotojas konkrečiai leido grąžinti ARO Vet vaistinės reklamas ir prekes Pet traffic svetainėje bei paruošti kryžminę auditorijų pritraukimo kryptį. Leidimas taikomas Pet traffic turiniui; ARO Vet svetainės, kodo, DNS, paskyrų ir infrastruktūros nekeisti.
+- Vartotojas aiškiai leido grąžinti ARO Vet vaistinės prekių reklamas į Pet traffic ir paruošti kryžminę auditorijų pritraukimo kryptį. Leidimas taikomas Pet traffic turiniui; ARO Vet svetainės, kodo, DNS, paskyrų ir infrastruktūros nekeisti.
 - PR #351 sujungtas 2026-12-07. Merge commit: `8e6006af09c66ff48d72c69e2c1c679cc57f82de`.
 - **Production PATIKRINTA 2026-12-07:** homepage HTTP 200 su reklamos bloku; `/rekomenduojamos-prekes.html` HTTP 200 su 6 prekių kortelėmis ir Facebook nuoroda; sitemap HTTP 200 ir naujas puslapis įtrauktas.
 - **Testai PATIKRINTA:** PR site-check #1313 ir po-merge site-check #1314 success; 10 HTML puslapių validacija, Python compileall, 36 agent testai ir 172 bendrieji testai sėkmingi.
