@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "project": "PetTraffic AI",
-  "generated_at": "2026-12-07T18:15:55.730985+00:00",
-  "run_id": "47888544722",
-  "source_commit": "8e6006af09c66ff48d72c69e2c1c679cc57f82de",
+  "generated_at": "2026-12-07T18:20:05.251704+00:00",
+  "run_id": "47889354087",
+  "source_commit": "5549d7126d48e58a4e7a1664d0ed5c906256dc2f",
   "overall_status": "needs_attention",
   "last_verified_stage": "Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataskaitoje.",
   "next_action": "Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas (warning). Suplanuotas ciklas nuo 2026-12-07 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-06T15:33:32Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
@@ -12,15 +12,15 @@
       "name": "Centrinės API sinchronizavimas",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/47798194171",
-      "created_at": "2026-12-07T10:14:53Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/47888786384",
+      "created_at": "2026-12-07T18:17:04Z"
     },
     {
       "name": "Centrinis valdymo centras",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/47822724270",
-      "created_at": "2026-12-07T12:41:50Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/47888544722",
+      "created_at": "2026-12-07T18:15:49Z"
     },
     {
       "name": "Debesijos read-only užduočių vykdytojas",
@@ -32,7 +32,7 @@
     {
       "name": "Cloudflare Worker + D1",
       "state": "success",
-      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 0 min.",
+      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 5 min.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }

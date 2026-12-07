@@ -1,9 +1,9 @@
 # PetTraffic AI – paskutinė patikrinta projekto būsena
 
-- Atnaujinta: 2026-12-07T18:15:55.730985+00:00
+- Atnaujinta: 2026-12-07T18:20:05.251704+00:00
 - Būsena: **REIKIA DĖMESIO**
-- GitHub run: 47888544722
-- Šaltinio commit: 8e6006af09c66ff48d72c69e2c1c679cc57f82de
+- GitHub run: 47889354087
+- Šaltinio commit: 5549d7126d48e58a4e7a1664d0ed5c906256dc2f
 
 ## Paskutinis patikrintas etapas
 
@@ -18,7 +18,7 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - Centrinės API sinchronizavimas: Paskutinis paleidimas sėkmingas.
 - Centrinis valdymo centras: Paskutinis paleidimas sėkmingas.
 - Debesijos read-only užduočių vykdytojas: Paskutinis debesijos užduoties vykdymas sėkmingas.
-- Cloudflare Worker + D1: Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 0 min.
+- Cloudflare Worker + D1: Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 5 min.
 
 ## Problemos
 
