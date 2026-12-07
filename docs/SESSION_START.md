@@ -1,14 +1,17 @@
 # Naujausia sesijos būsena – 2026-12-07: ARO Vet reklamos atkūrimas
 
-- Vartotojas aiškiai leido grąžinti ARO Vet vaistinės prekių reklamas į Pet traffic ir kurti nukreipimus lankytojams į ARO Vet; leidimas taikomas Pet traffic turiniui, ne ARO Vet svetainės ar paskyrų administravimui.
-- Darbo šaka: `feat/restore-arovet-promotions-20261207` (nuo dabartinės main).
-- Numatyta: aiškiai pažymėtas reklamos blokas homepage, atskiras `/rekomenduojamos-prekes.html` puslapis, 6 viešų produktų kortelės, tiesioginė nuoroda į patikrintą parduotuvės pradžios puslapį, patikrintas Facebook profilis, UTM source žymos ir consent-gated GA4 outbound event.
-- Reklama nededama į skubios pagalbos straipsnius. Kainos ir likučiai svetainėje nekietinami; vartotojai nukreipiami į aktualų ARO Vet produkto puslapį.
-- Patikrintas Facebook profilis: https://www.facebook.com/Arovet.vaistine/. Instagram paskyra nepatvirtinta – jos nenurodyti.
-- ARO Vet svetainės, kodo, DNS, paskyrų ir infrastruktūros nekeisti. Socialinių įrašų nepublikuoti be atskiro leidimo.
-- PR #351 atidarytas: https://github.com/Pershore/PetTraffic-AI/pull/351. Galutinio head commit `2bd012408b73533219785374cf9fe43890e86e2c` site-check run #1309 PASSED: `validate_site.py` patvirtino 10 HTML puslapių, `compileall` sėkmingas, agent testai 36/36, bendri testai 172/172. Ankstesni PR bandymai #1306–#1308 aptiko ir padėjo ištaisyti politikos / žymėjimo neatitiktis; galutinis #1309 žalias.
-- Cloudflare Pages PR preview commit `2bd0124` paskelbtas sėkmingai: https://d3138bb8.pettraffic-ai.pages.dev/ ir šakos peržiūra https://feat-restore-arovet-promotio.pettraffic-ai.pages.dev/. Tekstinis naršyklės įrankis preview neatidarė, todėl vizualinė peržiūra NEPATVIRTINTA; struktūrinė patikra ir Cloudflare deploy PATIKRINTA.
-- PR #351 dar atviras; produkcija nepakeista. Po merge būtina patikrinti production deploy ir gyvą `/` bei `/rekomenduojamos-prekes.html`. automation-history `latest.md/json` rankiniu būdu nekeisti.
+- Vartotojas konkrečiai leido grąžinti ARO Vet vaistinės reklamas ir prekes Pet traffic svetainėje bei paruošti kryžminę auditorijų pritraukimo kryptį. Leidimas taikomas Pet traffic turiniui; ARO Vet svetainės, kodo, DNS, paskyrų ir infrastruktūros nekeisti.
+- PR #351 sujungtas 2026-12-07. Merge commit: `8e6006af09c66ff48d72c69e2c1c679cc57f82de`.
+- **Production PATIKRINTA 2026-12-07:** homepage HTTP 200 su reklamos bloku; `/rekomenduojamos-prekes.html` HTTP 200 su 6 prekių kortelėmis ir Facebook nuoroda; sitemap HTTP 200 ir naujas puslapis įtrauktas.
+- **Testai PATIKRINTA:** PR site-check #1313 ir po-merge site-check #1314 success; 10 HTML puslapių validacija, Python compileall, 36 agent testai ir 172 bendrieji testai sėkmingi.
+- **SEO platinimas PATIKRINTA:** IndexNow push run #19 sėkmingai pateikė 8 sitemap URL ir gavo HTTP 200. Tai nėra Google indeksavimo patvirtinimas.
+- **Automatizacijų įvykių atskyrimas:** Central Control Center #430 buvo `push` / read-only ir atnaujino `automation-history/latest.md/json`. Lighthouse #37 yra `push` įvykis, dar vykdomas; nelaikyti jo `schedule` įrodymu. 2026-12-07 suplanuotas Lighthouse ciklas nepatvirtintas.
+- **Kitos atviros spragos:** GA4 `no_data`; dienos GA4 / temų / site-check schedule ciklai nepatvirtinti; AI specialistų įrodymų spragos – 4. Tai atskira nuo ARO Vet reklamos diegimo.
+- GA4 `commercial_outbound_click` įvykis siunčiamas tik po lankytojo analitikos sutikimo. Realūs paspaudimų / konversijų duomenys dar turi susikaupti.
+- Socialinės kryžminės reklamos juodraščiai: `docs/ARO_VET_SOCIAL_CROSS_PROMOTION.md`. Nieko nepaskelbta ar nesuplanuota; ARO Vet Facebook įrašui, kuris nukreiptų į Pet traffic gidus, reikia atskiro leidimo. Instagram profilis nepatvirtintas.
+- ARO Vet kainos ir likučiai nekietinami Pet traffic puslapyje; kortelės nukreipia į aktualius parduotuvės puslapius. Reklama nededama į skubios pagalbos straipsnius.
+- `automation-history` `latest.md/json` rankiniu būdu nekeisti; naujausią būseną generuoja kontrolės workflow.
+
 
 ---
 
