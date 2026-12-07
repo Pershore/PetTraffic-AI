@@ -1,3 +1,34 @@
+
+
+## Naujausia patikrinta būsena – 2026-12-07 (Daily-suite owner-bridge catch-up)
+
+- Main HEAD `a438408180c544fa54f081a5eea52d8e5ca95e50`. PR #348 docs-only, DRAFT/open, be merge.
+- Šiandienos Daily-suite `event=schedule` nebuvo po 06:10 UTC sloto ir 60 min. grace. Owner bridge #47797872880 success po tikslaus Issue #145 komentaro #7478747604; fallback Daily-suite #47797899519 `workflow_dispatch` success, gate + analytics/topic-radar/live-check visi success. Tai tik atsarginis rinkimas, ne schedule įrodymas ir neatveria Worker AI vartų.
+- Daily-suite D1 sync #47798026453 success su dviem write/readback patvirtinimais; Control Center #47798094087 success; Control Center D1 sync #47798194171 success su dviem write/readback patvirtinimais. automation-history latest snapshot automatiškai atnaujintas: run_id 47798094087, generated_at 2026-12-07T10:14:25.790370Z. Auto-failai nekeisti rankiniu būdu.
+- Analitika: GA4 2026-11-30–12-06 = no_data (tuščios API eilutės, ne nulis); GSC 2026-11-28–12-04 = 0 impressions/clicks, nėra query/page eilučių, sitemap pending, 5 URL Inspection dar nepatvirtinti. RSS radaras: 29 unikalios nuorodos, 2/7 užklausų be rezultatų; tai ne search volume.
+- Live-check patvirtino 12 URL, sitemap, robots, 404 ir 20 301 redirectų. Firecrawl live patikra: homepage, about, privacy, 4 gidai HTTP 200; favicon/robots/sitemap HTTP 200; nežinomas kelias HTTP 404. Title, description, canonical ir H1 patikrinti; homepage WebSite JSON-LD, gidai Article JSON-LD. Cookie consent HTML yra; mobilus viewport užkraunamas. Homepage OG/Twitter image URL skiriasi – tik pastaba, nekeista. Viešame HTML nerasta ARO Vet ar AI brand žymens.
+- Lighthouse 2026-12-07 schedule nerastas. Paskutinis sėkmingas #46505542604 (2026-11-30T20:23:16Z) dar telpa į 7 dienas, todėl catch-up nedarytas. Jo 10 ataskaitų artefaktas yra istorinis: homepage mobile TBT 347 ms, LCP 1.61 s, CLS 0, Performance 91; kiti mobile gidai TBT 0 ms, CLS 0, Performance 96–98. Naujo audito nėra, regresija nepatvirtinta.
+- Worker /health 200, D1/schema connected, heartbeat site 200. AI run tebėra 2026-12-06 completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps / recovery_confirmed=false. 2026-12-07 13:20 LT ciklas dar laukiamas; Issue #145 paliktas open.
+- Jokio main tiesioginio pakeitimo, PR merge, Worker deploy, production content, DNS, secrets, permissions, billing ar ARO Vet pakeitimo.
+
+### Kiti veiksmai
+1. Po 2026-12-07 13:20 LT patikrinti vienintelį tos dienos AI run, visų specialistų evidence, Control Core, D1 memory_updated_at ir to paties ciklo readback; nekartoti dienos ciklo.
+2. Toliau tirti GA4 no_data ir GSC sitemap / URL Inspection tik per autentifikuotus sėkmingus workflow.
+3. Lighthouse schedule nebuvimą registruoti; nedispatchinti, kol paskutinis sėkmingas auditas dar patenka į 7 dienų langą.
+4. PR #348 palikti DRAFT/open; jokio merge be žmogaus review.
+
+# Naujausia sesijos būsena – 2026-12-06 vakaras (AI / atminties diagnostika)
+
+- Main bazė: a438408180c544fa54f081a5eea52d8e5ca95e50. Privalomi starto dokumentai perskaityti: AGENTS.md, docs/SESSION_START.md, reports/history/project-state/latest.md/json (automation-history), reports/work-log/README.md, docs/PROJECT_MEMORY.md ir naujausias handover.
+- Gyvas Worker /health 18:30:12Z: HTTP 200, D1/Control Core schema connected, site heartbeat 200. AI 2026-12-06 completed / 5 calls / error_code=null; Control Core needs_evidence / 4 gaps / recovery_confirmed=false; memory present, updated 11:20:30.886Z.
+- Read-only D1 diagnostika #47667805733 / artifact #15995119043: 7 SELECT, rows_written=0; visi keturi tos pačios dienos source snapshot tipai patvirtinti. Specialistai: analytics needs_evidence (search_console_data_missing), topics reviewed su 1 other gap, technical-seo reviewed be spragų, content-review needs_evidence (insufficient_evidence). Koordinatorius pakartojo analytics spragą; 4 gap count sudaro 3 unikalūs kodai.
+- PR #345 content-review evidence fix jau sujungtas ir Worker production deploy #47682498785 success, bet 2026-12-06 AI ciklas buvo prieš deploy. Read-only gyvų 4 gidų ekstrakcijos patikra: visi 200, 31–58 pastraipos, 22–40 medicininių pastraipų, po 2 išorinius šaltinius ir disclaimer. Įvestis pasiekiama; modelio peržiūra dar nepatvirtinta.
+- Analytics: GA4 no_data, ne nulis; Search Console API available ir aggregate 0 impressions/clicks, bet query/page rows tuščios, sitemap pending, Google download nėra, 5 URL Inspection nepatvirtinti. Tai detalių/indeksavimo įrodymų trūkumas, ne įrodytas API auth gedimas. Topics: 2/7 RSS kategorijų be antraščių, tai nėra search volume.
+- PR #346 DRAFT/open, atskiras owner-authorized D1 sync kelias; šiame darbe nekeistas. Issue #145 open. automation-history latest.md/json automatiškai generuojami, rankiniu būdu nekeisti.
+- Jokio antro 2026-12-06 AI ciklo, D1 write, Worker deploy, PR merge, DNS/Cloudflare/secrets/billing, ARO Vet ar viešo turinio pakeitimo.
+- Kitas veiksmas: 2026-12-07 13:20 LT vienintelis AI ciklas; sutikrinti visus specialistų įrodymus, Control Core, evidence_gaps ir to paties ciklo D1/memory readback. Issue #145 neuždaryti, kol recovery_confirmed=true.
+
+---
 ## Naujausia patikrinta būsena – 2026-12-06 (po PR #345 deploy)
 
 - Main HEAD: `233d89c0f7184cb3fbd31d575a9e99e6b42b440a`; PR #345 sujungtas, Worker deploy #47682498785 success, versija `17ffe948-b133-409f-8ace-0306b7406bc9`, D1 migracijų nebuvo. Live /health HTTP 200, D1/schema ir heartbeat connected.
@@ -1413,3 +1444,51 @@ GitHub API patvirtino, kad Daily-suite run #44119444026 buvo tikras event=schedu
 - Live Worker health HTTP 200, D1/schema connected, heartbeat site 200. 2026-12-06 AI run completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps / recovery_confirmed=false; Issue #145 open.
 - GA4 no_data (ne nulis); GSC 0 impressions/clicks, sitemap pending, URL inspection 5 prioritetinių URL unknown. Consent opt-in yra įdiegtas; jo įtaka GA4 duomenų nebuvimui dar neįrodyta.
 - Kitas: 2026-12-07 09:27 LT Lighthouse schedule; 13:20 LT vienas AI ciklas ir to paties ciklo specialistų / Control Core / D1 readback. Issue #248 lieka open, dashboard/control READ-ONLY.
+
+
+## 2026-12-07 – AI ciklo specialistų / D1 readback diagnostika
+
+- Worker /health 2026-12-07T16:15:12.970Z HTTP 200; D1 ir Control Core schema connected; site heartbeat 200. AI run_date 2026-12-07: started 11:20:25.572Z, completed 11:21:07.222Z, 5 AI calls, error_code=null, valid report object. Memory present, updated 11:21:06.683Z.
+- Read-only diagnostics #47866998790 / artifact #16081681508 success. Atliktos 7 SELECT užklausos, rows_written=0; visi 4 tos pačios Vilniaus dienos D1 snapshot tipai rasti: analytics/topic iš #47797899519, control-center/recommendation iš #47798094087.
+- Specialistai: analytics needs_evidence / search_console_data_missing; topics reviewed / 0 gaps; technical-seo reviewed / 1 other; content-review needs_evidence / 1 other. Coordinator search_console_data_missing. Control Core needs_evidence / 4 gaps / 1 recommendation; memory readback present. invalid_json statuso nėra, degraded_specialist_count=0, invalid_event_payload_count=0. other priežastis nepatvirtinta, nes raw modelio tekstas neįtraukiamas į privatumo diagnostiką.
+- Daily-suite #47797899519 buvo owner-bridge workflow_dispatch, ne schedule; visi 3 job success. Daily-suite D1 sync #47798026453, Control Center #47798094087 ir jo D1 sync #47798194171 success. 2026-12-07 tikras Daily-suite schedule nerastas. Lighthouse 2026-12-07 schedule taip pat nerastas; paskutinis tikras schedule #46505542604 (2026-11-30).
+- GA4 2026-11-30–12-06 no_data, ne nulis. GSC 2026-11-28–12-04 aggregate 0 impressions/clicks, query/page eilučių nėra, sitemap pending, 5 URL Inspection nepatvirtinti. Connectivity #47671272263 success, bet tai neįrodo GA4 event gavimo.
+- PR #346 DRAFT/open, 12 ahead / 5 behind, diverged, be review; nejungti, kol nėra atskiro savininko review ir konkretaus leidimo. PR #348 dokumentacijos PR DRAFT/open; šio įrašo pakeitimams naujas CI laukia. Issue #145 ir #248 open.
+- Nėra Worker/D1 production pakeitimų, D1 write, DNS, secrets, Cloudflare konfigūracijos, ARO Vet ar viešo turinio pakeitimų. Issue #145 neuždaryti iki recovery_confirmed=true.
+
+
+## 2026-12-07 18:45 LT – typed AI evidence-gap diagnostics
+- Sukurtas PR #349 (`feat/typed-ai-evidence-gaps-20261207`, head `32a0f1a59353b12b687a4a5d3698c3e3218719f8`) su bounded allowlist `evidence_gap_codes`; parseris normalizuoja neleistinus kodus į `other`. Read-only diagnostics atskirai rodo model-reported kodus ir deterministinę teksto klasifikaciją, be raw model prose.
+- CI PATIKRINTA: Node 93/93, Worker diagnostics Python 28/28, snapshot-sync Python 13/13, site-check success, Cloudflare validation success, Pages preview success. Worker production deploy ir production sync skipped. PR paliktas DRAFT.
+- 2026-12-07 schedule diagnostika: Daily-suite ir Lighthouse workflow aktyvūs, repo public, nearchivuotas, Actions enabled; šiandien nėra event=schedule. Daily-suite paskutinis schedule #47667652647 (2026-12-06 15:33:32Z), Lighthouse #46505542604 (2026-11-30 20:23:16Z). Ankstesni run created_at=run_started_at, runner queue delay neįrodytas. Scheduler event delivery root cause nepatvirtinta; cron nekeistas.
+- Live Worker /health 2026-12-07T16:30:12.982Z HTTP 200, D1/control_core connected; 2026-12-07 AI cycle 5 calls, completed, error_code=null, memory present, Control Core needs_evidence / 4 gaps / recovery_confirmed=false. Issue #145 remains open.
+
+
+## 2026-12-07 – Dashboard / control read-only patikra
+- Vieši \`/dashboard/\` ir \`/control/\` puslapiai HTTP 200; abu meta robots \`noindex,nofollow\`.
+- Puslapio tekstas nurodo, kad komandų kanalas tik kopijuoja tekstą, pats puslapis komandų nesiunčia, Worker task queue išjungta.
+- Statinis scrape rodo JS „Atnaujinama…“ placeholderius, todėl dinaminis rodiklių šviežumas šiuo metodu nepatvirtintas. \`noindex\` nėra autentifikacija.
+
+
+## 2026-12-07 18:51 LT – dashboard analytics null handling
+- Viešo dashboard JS kode fmt konvertavo null į 0 per Number(value)||0, todėl GA4 no_data buvo rodomas kaip 0 aktyvių naudotojų / sesijų / peržiūrų. agent/analytics_history.py ir testai teisingai išsaugojo None, todėl klaida buvo tik atvaizdavime.
+- CTR istorijoje saugomas fraction (procento dalis), bet dashboard rodė jį tiesiogiai su %; PR #350 pataiso į ×100, trūkstami skaičiai rodomi —, explicit 0 lieka 0, no_data aiškiai išverstas.
+- PR #350 CI: site-check 173 tests success, dashboard regression test passed, Cloudflare Pages preview HTTP 200; preview rodo GA4 missing metrics kaip —. PR DRAFT, production nepublikuota.
+
+
+## 2026-12-07 18:58 LT – typed evidence codes propagated through Control Core
+- PR #349 head 49bc71563e9b26b42e52be7c75cea806261d63b7; Control Core version bumped to 1.1.0.
+- Control Core decision and rolling D1 memory now carry one allowlisted code per evidence-gap entry; unknown/missing codes become other. Read-only diagnostics show model-reported codes separately from deterministic text-classified codes; raw model prose remains excluded.
+- CI PATIKRINTA: 94 Node, 28 Worker diagnostics Python, 13 snapshot-sync Python, 172 site tests; Cloudflare validation and Pages preview success. Production Worker deploy and D1 sync skipped. PR remains DRAFT.
+
+
+## 2026-12-07 – GA4 consent gate patikra
+- site/assets/site.js naudoja GA4 ID G-19VR75D8BG ir įkelia gtag.js tik kai localStorage raktas pettraffic_analytics_consent yra accepted. Jei pasirinkimas rejected arba dar nepadarytas, GA4 neįjungiamas.
+- Tai gali paaiškinti GA4 no_data, bet tikras sutikimų procentas ir GA4 event gavimas nepatvirtinti. Sutikimo mechanizmo nekeisti be atskiro leidimo; no_data nelaikyti nuliu.
+
+
+## 2026-12-07 – GitHub schedule event audit
+- Five scheduled workflows are active: analytics-connectivity (06:57 UTC), site-check (05:37 UTC), daily-suite (06:10/08:10/10:10/11:10 UTC), lighthouse Monday (07:27/09:27/11:27/13:27 UTC), weekly-growth-review Monday (18:30 UTC).
+- By 17:03Z on 2026-12-07 no schedule event existed for the four workflows whose slots had passed; weekly-growth-review slot was still upcoming at 18:30Z.
+- Prior schedule runs were created at their runner start times, but the run creation itself was 4–14 hours after configured cron slots. This points to schedule-event delivery delay, not runner queue delay; exact cause remains unconfirmed. Last actor was Pershore and same GitHub identity remains authenticated/admin.
+- GitHub Status reported all systems operational and no Dec 7 incidents; GitHub docs note possible schedule delays/dropped events under high Actions load. Cron unchanged; no manual dispatch used as schedule substitute.
