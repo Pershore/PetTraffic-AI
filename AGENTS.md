@@ -5,7 +5,7 @@ Build Pet traffic into a useful, trustworthy Lithuanian pet-care information web
 
 ## Non-negotiable project identity
 - Public brand is exactly **Pet traffic**. Never use "Pet traffic AI" as the public brand.
-- ARO Vet, pharmacy sections, product cards, affiliate links, advertising blocks, and ARO Vet-specific tracking must never appear in Pet traffic. Do not add ARO Vet names, products, images, pharmacy content, direct links, ads, affiliate references or third-party tracking. Do not change the ARO Vet website, code, DNS, accounts or infrastructure.
+- ARO Vet Vaistinė is an explicitly user-authorized promoted product source for Pet traffic. Its current public product names, descriptions, product images, direct product links and verified social profile links may appear only in clearly disclosed advertising blocks and the dedicated product landing page. Keep Pet traffic an independent brand; do not copy the ARO Vet logo, website design or unrelated brand assets. Verify product relevance and current details; do not make treatment claims. Do not place ads in urgent/emergency health guidance. Outbound click analytics must run only after Pet traffic analytics consent; use aggregate event data and non-personal UTM source tags. Do not claim affiliate commissions or a formal partnership unless separately confirmed. Never change the ARO Vet website, code, DNS, accounts or infrastructure.
 - Keep the visual identity warm, clean, editorial, friendly, mobile-first, and original.
 - The current content strategy is deliberately focused on four core guides:
   - articles/kada-kreiptis-i-veterinara.html
