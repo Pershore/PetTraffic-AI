@@ -16,6 +16,8 @@
 - **Dashboard / control – PATIKRINTA kaip viešas READ-ONLY puslapis:** abu URL HTTP 200, meta robots noindex,nofollow; puslapio tekstas nurodo, kad komandos tik kopijuojamos, pats puslapis jų nesiunčia, Worker task queue išjungta. Statinis scrape rodo JS „Atnaujinama…“ placeholderius, todėl dinaminis rodiklių šviežumas šiuo būdu NEPATVIRTINTAS. noindex nėra autentifikacija.
 - **PR #350 – PARUOŠTA, CI PATIKRINTA, ne merge:** dashboard null→0 klaida pataisyta PR šakoje; null/undefined/empty rodomi —, explicit 0 išlieka 0, CTR dauginamas iš 100, GA4 no_data rodomas „Duomenų nėra“. Site-check 173 tests success; dashboard regression test passed; Cloudflare Pages PR preview HTTP 200 ir vizualiai rodo trūkstamus GA4 skaičius kaip —. PR DRAFT/open, production nepublikuota.
 
+- **Pilnas GitHub schedule auditas – NEPATVIRTINTA:** penki workflow su cron yra active. 2026-12-07 iki 17:03Z nerasta schedule event keturiems jau suėjusiesiems: analytics-connectivity 06:57Z, site-check 05:37Z, Daily-suite 06:10/08:10/10:10/11:10Z, Lighthouse pirmadienį 07:27/09:27/11:27/13:27Z. Weekly-growth-review 18:30Z (20:30 LT) dar nebuvo suėjęs. Paskutiniai ankstesni schedule run buvo su created_at=run_started_at, bet atsirado 4–14 val. po cron laiko; runner queue vėlavimas neįrodytas. GitHub Status 2026-12-07: All Systems Operational, incidentų šiandien nėra; oficialūs docs vis tiek įspėja apie galimus schedule delay/drop per didelę apkrovą. Tiksli priežastis nepatvirtinta, cron nekeistas.
+
 ## Kiti veiksmai
 1. Išsiaiškinti other spragų kilmę tik per saugius, privatumo nepažeidžiančius kodus; raw modelio išvesties neatskleisti.
 2. Kitą dieną atskirai tikrinti tikrus Daily-suite ir Lighthouse event=schedule paleidimus.
