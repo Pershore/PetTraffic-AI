@@ -1,4 +1,4 @@
-# Pet traffic – perdavimas 2026-12-07 (atnaujinta 18:45 LT)
+# Pet traffic – perdavimas 2026-12-07 (atnaujinta 18:51 LT)
 
 ## Pagrindinė būsena
 - Main HEAD: 685b863431539064f8664d8cdc4737c4d53efd11.
@@ -44,3 +44,10 @@
 - CI PATIKRINTA: 93 Node, 28 Worker diagnostics Python, 13 snapshot-sync Python testų; site-check, Cloudflare validation ir Cloudflare Pages preview success. Production Worker deploy ir production sync skipped.
 - Daily-suite/Lighthouse workflows active; repository public, not archived, Actions not disabled. 2026-12-07 schedule events absent. Last Daily-suite schedule #47667652647 at 2026-12-06T15:33:32Z; last Lighthouse schedule #46505542604 at 2026-11-30T20:23:16Z. Prior scheduled runs have created_at equal run_started_at, so runner queue delay is not evidenced. Last scheduled runs show actor=Pershore; the same GitHub identity is currently authenticated with repository admin access, so actor deprovisioning is not supported by the evidence. GitHub documents high-load schedule delays/dropped events, but that remains a possible—not confirmed—cause. Cron unchanged.
 - Current live health at 2026-12-07T16:30:12.982Z: HTTP 200, D1/control_core connected; AI run 5 calls completed, memory present, Control Core needs_evidence / 4 gaps / recovery_confirmed=false.
+
+
+## 18:51 LT – dashboard analytics atvaizdavimo klaida
+- Gyvas /dashboard/ JS renderis rodė 0 aktyvių naudotojų, 0 sesijų ir 0 peržiūrų, nors analytics-history tuščią GA4 rezultatą saugo kaip ga4_status=no_data ir metrikas None.
+- Priežastis PATVIRTINTA kode: fmt naudojo Number(value)||0, todėl null reikšmės atrodė kaip tikri nuliai. CTR taip pat buvo rodomas neteisingu masteliu (saugomas fraction, rodoma tiesiogiai kaip procentas).
+- PR #350 DRAFT/open, head 40a31409fe4fdb73b7c8c081b3abba94efc40dd1: null/undefined/empty → —; explicit 0 išlieka 0; CTR ×100; statusai išversti. Site-check 173 tests success; dashboard regression test passed; Cloudflare Pages preview HTTP 200 ir trūkstamos GA4 metrikos rodomos —. Nėra production deploy / publikavimo.
+- PR #350 preview Worker health CORS ribojamas preview hostui; tai nereiškia production Worker gedimo. Production domeno Worker /health atskirai buvo HTTP 200.
