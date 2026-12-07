@@ -17,6 +17,7 @@
 - Memory present, updated 11:21:06.683Z; last_run_date=2026-12-07, last_status=needs_evidence.
 - Specialistai: analytics needs_evidence / search_console_data_missing; topics reviewed, 0 gaps; technical-seo reviewed, 1 other; content-review needs_evidence, 1 other. Coordinator search_console_data_missing. Control Core needs_evidence, 4 gaps, 1 recommendation, recovery_confirmed=false.
 - degraded_specialist_count=0, invalid_event_payload_count=0; invalid_json statuso nėra. Todėl ankstesnė content-review_model_output_invalid_json hipotezė nepatvirtinta. Konkreti other priežastis nepatvirtinta, nes privatumo diagnostika sąmoningai neįtraukia raw modelio teksto, promptų ar šaltinių.
+- /health evidence_gap_categories yra grubi regex klasifikacija pagal Control Core assembled evidence_gaps tekstą (source_unavailable: 2, other: 2); diagnostikos artefakto specialistų kodai klasifikuojami atskirai ir nėra tiesiogiai palyginami. PR #349 išsaugo model-reported kodus atskirai Control Core decision/memory; viešo /health regex laukas sąmoningai nekeičiamas.
 - Issue #145 lieka open; šiandien antro AI ciklo nevykdyti.
 
 ## Automatizacijos ir analitika
