@@ -222,3 +222,38 @@ footer small{color:#65736a}
 
 /* The author display:flex rule must not override the HTML hidden attribute. */
 .article-card[hidden]{display:none!important}
+
+
+/* Clearly disclosed ARO Vet product promotion; mobile-first cards. */
+.partner-products{margin-top:58px;padding:34px;border:1px solid var(--line);border-radius:22px;background:#fbfcf8}
+.partner-products .section-heading{margin-bottom:18px}
+.partner-disclosure{margin:0 0 20px;padding:12px 15px;border:1px solid #e4e9df;border-radius:10px;background:#f4f7f1;color:#4f5f52;font-size:13px;line-height:1.6}
+.partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.partner-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:16px;border:1px solid var(--line);border-radius:15px;background:#fff;box-shadow:0 5px 20px rgba(38,55,47,.045)}
+.partner-product-image{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:10px;margin:0 0 14px;background:#fff}
+.partner-category{margin:0 0 7px;color:#526b55;font-size:10px;font-weight:850;letter-spacing:1px}
+.partner-card h2,.partner-card h3{margin:0 0 9px;color:var(--ink);font-size:17px;line-height:1.35}
+.partner-card p:not(.partner-category){margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.6}
+.partner-card>a{display:inline-flex;align-items:center;margin-top:auto;padding:9px 12px;border-radius:8px;background:var(--green);color:#fff;font-size:12px;font-weight:800;text-decoration:none}
+.partner-card>a:hover{background:var(--green-dark);text-decoration:none}
+.partner-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}
+.partner-actions .button-primary{margin:0}
+.partner-text-link,.partner-category-links a,.partner-social a{color:var(--green-dark);font-weight:800;text-underline-offset:4px}
+.partner-footnote{margin:18px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+.partner-page{max-width:1120px}
+.partner-page>h1{margin-bottom:12px}
+.partner-page>.partner-disclosure{max-width:900px;margin-top:18px}
+.partner-page .partner-grid{margin-top:24px}
+.partner-category-links,.partner-social{margin-top:42px;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fbfcf8}
+.partner-category-links h2,.partner-social h2{margin:0 0 12px;font-size:21px}
+.partner-social p{color:var(--muted)}
+.partner-social a{display:inline-block}
+@media(max-width:900px){.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .partner-products{margin-top:42px;padding:18px;border-radius:17px}
+ .partner-grid{grid-template-columns:1fr}
+ .partner-card{padding:14px}
+ .partner-card h2,.partner-card h3{font-size:17px}
+ .partner-actions{align-items:flex-start;flex-direction:column}
+ .partner-category-links,.partner-social{padding:17px}
+}
