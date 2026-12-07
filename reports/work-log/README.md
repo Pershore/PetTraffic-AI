@@ -16,6 +16,21 @@ Paskirtis: fiksuoti atliktus darbus, jų trukmę, patikrinimus ir sprendimus, ka
 
 ## Darbo įrašai
 
+
+### 2026-12-07 – Daily-suite fallback, D1 readback, live SEO ir Lighthouse patikra
+
+- Main HEAD `a438408180c544fa54f081a5eea52d8e5ca95e50`; PR #348 docs-only, DRAFT/open. Pakeitimai atliekami tik PR šakoje.
+- Daily-suite šiandienos `event=schedule` nerastas po 06:10 UTC + 60 min. grace. Pridėtas vienas tikslus owner komentaras #145 `/pettraffic-run-daily-suite` (ID 7478747604). Bridge #47797872880 success; fallback run #47797899519 `workflow_dispatch` success: schedule gate, analytics, topic-radar, live-check visi success. Fallback nėra schedule įrodymas ir neatveria Worker AI vartų.
+- Artefaktai: GA4 2026-11-30–12-06 no_data (ne nulis); GSC 2026-11-28–12-04 0 impressions/clicks, be query/page eilučių; sitemap pending. Topic radar 29 unikalios nuorodos, 2/7 RSS užklausų be rezultatų – ne paieškų apimtys.
+- Live-check: 12 vidinių URL, sitemap, robots, 404 ir 20 senų URL 301 redirectų success. Papildomai homepage, about, privacy ir 4 pagrindiniai gidai HTTP 200; favicon.svg, robots.txt, sitemap.xml HTTP 200; nežinomas kelias HTTP 404. Title/description/canonical/H1 patikrinti, homepage WebSite JSON-LD ir straipsnių Article JSON-LD; cookie dialogas yra; mobile viewport atsako. OG/Twitter image skirtumas pažymėtas, nekeistas.
+- Daily-suite D1 sync #47798026453 success su 2 write/readback patvirtinimais. Control Center #47798094087 success; D1 sync #47798194171 success su 2 write/readback patvirtinimais. automation-history latest snapshot auto-generated, run_id 47798094087; latest.md/json nekeisti rankiniu būdu.
+- Lighthouse 2026-12-07 schedule nerastas. Paskutinis sėkmingas #46505542604 2026-11-30T20:23:16Z dar patenka į 7 d. langą, todėl nedispatchintas. 10 HTML/JSON ataskaitų istorinis matavimas: homepage mobile Performance 91, LCP 1.61 s, TBT 347 ms, CLS 0; kiti mobile gidai 96–98, TBT 0, CLS 0; desktop 99–100. Naujo matavimo nėra, kodo nekeisti.
+- Worker /health HTTP 200, D1/schema connected, heartbeat site 200. AI run 2026-12-06 completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps / recovery_confirmed=false. 2026-12-07 ciklas dar WAITING iki 13:20 LT.
+- Saugumas: jokio tiesioginio main pakeitimo, merge, Worker deploy, production content, DNS, secrets, permissions, billing ar ARO Vet pakeitimo.
+
+Aktyvaus darbo trukmė: NEMATUOTA.
+
+
 ### 2026-12-06 – tęstinė priežiūra: PR #345 deploy, AI evidence, schedule ir PR #346 review
 
 - **Privalomas startas PATIKRINTA:** perskaityti AGENTS.md, SESSION_START.md, automation-history latest.md/json, work-log, PROJECT_MEMORY.md ir 2026-12-06 handover. automation-history snapshot yra automatiškai generuojamas; rankiniu būdu nekeistas.
