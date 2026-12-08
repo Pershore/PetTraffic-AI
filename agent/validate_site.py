@@ -237,6 +237,7 @@ def main() -> int:
         r"Pet\s+traffic\s+AI": "forbidden public brand label",
         r"ARO\s*Vet|arovetvaistine": "forbidden ARO Vet content",
         r"data-commercial-outbound|commercial_outbound_click": "commercial outbound tracking",
+        r"affiliate": "affiliate content",
         r"data-partner|partner_outbound_click": "retired partner tracking",
         r"aro-vet\.html|gargzdai-augintiniams": "retired partner page",
     }
