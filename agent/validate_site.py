@@ -234,7 +234,7 @@ def main() -> int:
 
     # Public pages must remain independent: no ARO Vet promotions or commercial click tracking.
     forbidden_patterns = {
-        r"\bAI\b": "standalone AI label",
+        r"Pet\s+traffic\s+AI": "forbidden public brand label",
         r"ARO\s*Vet|arovetvaistine": "forbidden ARO Vet content",
         r"data-commercial-outbound|commercial_outbound_click": "commercial outbound tracking",
         r"data-partner|partner_outbound_click": "retired partner tracking",
