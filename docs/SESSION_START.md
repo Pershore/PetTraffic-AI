@@ -1,3 +1,17 @@
+# Naujausia sesijos būsena – 2026-12-08: pašalinti nebeleidžiamą komercinį turinį
+
+- Vartotojo naujausias aiškus nurodymas draudžia ARO Vet reklamą, produktus, korteles, nuorodas, logotipus ir komercinį sekimą viešame Pet traffic projekte. 2026-12-07 leidimas reklamai laikomas atšauktu / pasenusiu.
+- 2026-12-08 live homepage patikroje aptiktos 3 ARO Vet reklamos kortelės; /rekomenduojamos-prekes.html turėjo 6 korteles ir Facebook nuorodą. Tai yra neatitiktis, o ne priimtina būsena.
+- Paruoštas branch fix/remove-commercial-arovet-content-20261208 su homepage/nav pašalinimu, landing page pašalinimu, sitemap valymu, senos nuorodos 301 į homepage, outbound commercial tracking pašalinimu, validator ir regresijos testų atnaujinimu.
+- PR #354 atidarytas DRAFT/open. CI #48035386759 site-check success (validator, compileall, 174 testai), #48035386691 Termux bridge success, #48035386704 Control Center success. Šie įrodymai galioja dabartiniam branch head prieš šį docs atnaujinimą; po šio commit reikia pakartotinio CI. Production nepakeista. Neteigti, kad reklama jau pašalinta iš gyvos svetainės.
+- Šiandien Daily-suite event=schedule nerastas po 60 min. grace. Patikrinta, kad .github/workflows/dispatch-daily-suite.yml aktyvus. Owner bridge komentaras #7513065262 pridėtas; bridge #48033385885 ir Daily-suite fallback #48033411274 dar buvo in_progress tikrinimo metu. workflow_dispatch nėra schedule įrodymas ir neatveria Worker AI vartų.
+- Weekly growth review #48000486826 schedule success su artefaktu; Control Center #48000525603 workflow_run success; Worker diagnostics #48000626261 success. Lighthouse #47916603064 schedule success 2026-12-07 su 9 MB artefaktu; šios savaitės auditas atliktas.
+- Worker /health 2026-12-08T09:45:12Z HTTP 200, D1/schema connected, heartbeat site 200. AI ciklas paskutinis 2026-12-07 completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps. 2026-12-08 13:20 LT ciklas dar laukia.
+- Main HEAD f84a3e6d5f45903092cdcbb115f96a4181b7e317; atviri PR #350, #349, #348, #346 ir kiti. Nė vienas nebuvo sujungtas šioje sesijoje.
+- Kitas veiksmas: užbaigti ir patikrinti owner-bridge → Daily-suite 3 jobs / artifacts / automation-history → D1 sync readback; tada PR su branding fix CI. Po 13:20 LT patikrinti tik vieną šiandienos AI ciklą.
+
+---
+
 # Naujausia sesijos būsena – 2026-12-07: ARO Vet reklamos atkūrimas
 
 - Vartotojas aiškiai leido grąžinti ARO Vet vaistinės prekių reklamas į Pet traffic ir paruošti kryžminę auditorijų pritraukimo kryptį. Leidimas taikomas Pet traffic turiniui; ARO Vet svetainės, kodo, DNS, paskyrų ir infrastruktūros nekeisti.
