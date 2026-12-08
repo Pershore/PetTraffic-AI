@@ -285,19 +285,4 @@
     showConsent();
   }
 
-  // Outbound product and social clicks are measured only after analytics consent.
-  document.addEventListener('click', (event) => {
-    const target = event.target instanceof Element
-      ? event.target.closest('a[data-commercial-outbound]')
-      : null;
-    if (!target || getConsent() !== 'accepted' || !window.petTrafficAnalyticsLoaded) return;
-    if (typeof window.gtag !== 'function') return;
-
-    window.gtag('event', 'commercial_outbound_click', {
-      outbound_type: target.dataset.commercialOutbound || 'product',
-      product_name: target.dataset.commercialItem || 'unknown',
-      placement: target.dataset.commercialPlacement || 'unknown',
-      link_url: target.href
-    });
-  });
 })();
