@@ -16,6 +16,18 @@ Paskirtis: fiksuoti atliktus darbus, jų trukmę, patikrinimus ir sprendimus, ka
 
 ## Darbo įrašai
 
+### 2026-12-08 – schedule catch-up ir viešo komercinio turinio neatitiktis
+
+- Privalomas startas PATIKRINTA: perskaityti AGENTS.md, SESSION_START.md, PROJECT_MEMORY.md, work-log ir automation-history project-state/latest.md.
+- Main HEAD f84a3e6d5f45903092cdcbb115f96a4181b7e317. Atviri PR sąraše #350, #349, #348, #346 ir kt.; nebuvo merge.
+- Daily-suite event=schedule 2026-12-08 nerastas po 60 min. grace. Patikrinta, kad dispatch-daily-suite.yml aktyvus. Šiandienos workflow_dispatch iki komandos nebuvo; pridėtas vienas tikslus owner komentaras #7513065262. Bridge #48033385885 ir fallback Daily-suite #48033411274 pradėti; tikrinimo metu dar vykdomi. Rankinis fallback nėra schedule įrodymas.
+- Weekly growth review #48000486826 event=schedule success, artefaktas pettraffic-weekly-growth-review; Control Center #48000525603 workflow_run success su pettraffic-control-center artefaktu; Worker diagnostics #48000626261 success.
+- Lighthouse #47916603064 event=schedule 2026-12-07 success, artefaktas lighthouse-reports (9,024,636 bytes); 7 d. lango auditas yra, todėl šiandien naujo audito nedubliuoti.
+- Gyvas homepage HTTP 200, tačiau matomas ARO Vet reklamos blokas su 3 kortelėmis; /rekomenduojamos-prekes.html viešas su 6 kortelėmis ir Facebook nuoroda. Tai prieštarauja naujausiam vartotojo nurodymui. Worker /health HTTP 200, D1/schema connected, heartbeat site 200; AI paskutinis ciklas 2026-12-07 completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps.
+- Paruoštas branch fix/remove-commercial-arovet-content-20261208: pašalintas homepage promo blokas / navigacijos nuoroda, landing page, sitemap URL; legacy URL 301 į homepage; išimtas komercinių paspaudimų tracking; validator pakeistas į draudimo taisyklę, pridėti branding regresijos testai. Production nekeista. PR/CI dar laukia.
+- Būsena: PATIKRINTA – vieša neatitiktis; PARUOŠTA – branch pakeitimai; LAUKIA – bridge, D1 readback, PR CI, 13:20 AI ciklas. Aktyvaus darbo trukmė NEMATUOTA.
+
+
 ### 2026-12-06 – tęstinė priežiūra: PR #345 deploy, AI evidence, schedule ir PR #346 review
 
 - **Privalomas startas PATIKRINTA:** perskaityti AGENTS.md, SESSION_START.md, automation-history latest.md/json, work-log, PROJECT_MEMORY.md ir 2026-12-06 handover. automation-history snapshot yra automatiškai generuojamas; rankiniu būdu nekeistas.
