@@ -15,6 +15,7 @@
 - Atviri PR: #350, #349, #348, #346, #312 ir kiti. PR #312 performance branch 2 ahead / 188 behind; per senas saugiam merge ar greičio pagerėjimo teiginiui.
 - Issue #145 lieka open: Daily-suite schedule nepatvirtintas ir Control Core recovery false.
 - Kitas veiksmas: kitą ciklą patikrinti tikrą Daily-suite schedule, po jo Control Center workflow_run ir D1 snapshot sync; tęsti GA4/GSC ir 4 evidence gaps diagnostiką.
+- Po istorijos įrašo push-trigger site-check #48062574506 baigėsi success (21 s); tai patvirtina dokumentų commit CI, bet nėra cron įrodymas.
 - Saugumas: šiame cikle nebuvo kodo/PR/merge/production/Worker/D1 write/DNS/secrets/Cloudflare/ARO Vet/viešo turinio pakeitimų. Tik issue bridge komentarai ir SELECT-only diagnostika. Aktyvaus darbo trukmė NEMATUOTA.
 
 ---
