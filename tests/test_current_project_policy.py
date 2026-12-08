@@ -21,7 +21,7 @@ class CurrentProjectPolicyTests(unittest.TestCase):
     def test_public_site_contains_no_aro_vet_or_commercial_tracking(self):
         site_root = ROOT / "site"
         brand = re.compile(r"aro\s*vet|arovetvaistine", re.IGNORECASE)
-        tracking = re.compile(r"data-commercial-outbound|commercial_outbound_click", re.IGNORECASE)
+        tracking = re.compile(r"data-commercial-outbound|commercial_outbound_click|affiliate", re.IGNORECASE)
         affiliate = re.compile(r"affiliate", re.IGNORECASE)
         for path in site_root.rglob("*"):
             if not path.is_file() or path.suffix.lower() not in {
