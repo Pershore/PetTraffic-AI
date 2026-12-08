@@ -9,7 +9,7 @@ class PublicBrandingPolicyTests(unittest.TestCase):
         for path in ROOT.rglob("*"):
             if path.is_file() and path.suffix.lower() in {".html", ".js", ".css", ".svg", ".xml", ".txt"}:
                 content = path.read_text(encoding="utf-8")
-                self.assertNotRegex(content, r"(?i)ARO\\s*Vet|arovetvaistine", str(path))
+                self.assertNotRegex(content, r"(?i)ARO\s*Vet|arovetvaistine", str(path))
 
     def test_homepage_has_no_commercial_landing_page_link_or_tracking(self):
         content = (ROOT / "index.html").read_text(encoding="utf-8")
