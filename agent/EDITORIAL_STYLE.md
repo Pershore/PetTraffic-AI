@@ -22,14 +22,9 @@ Pet traffic – nepriklausoma lietuviška informacinė svetainė šunų ir kači
 - Remtis patikimais veterinariniais ar mokslo šaltiniais; pateikti nuorodas ir datą, kai svarbu.
 
 ## Produktai ir komercinis turinys
-- ARO Vet Vaistinė yra vartotojo aiškiai patvirtintas prioritetinis prekių šaltinis Pet traffic reklamos skiltyje.
-- Naudoti tik viešai pateiktus, aktualius prekių pavadinimus, aprašymus, nuotraukas ir tiesiogines nuorodas; kainas bei likučius rodyti tik tada, kai jie ką tik patikrinti.
-- Reklamą aiškiai žymėti žodžiu „Reklama“. Pet traffic išlieka nepriklausomas informacinis projektas; reklama negali keisti sveikatos patarimų ar skubių perspėjimų.
-- Nenaudoti ARO Vet logotipo, nekopijuoti svetainės dizaino ir nekurti nepatvirtintų gydymo, veterinarinio patvirtinimo ar partnerystės teiginių.
-- Produktų nuorodose naudoti tiesioginį produkto puslapį; UTM parametrai gali nurodyti tik bendrą šaltinį / kampaniją, be lankytojo identifikatorių.
-- Išorinių paspaudimų GA4 įvykius siųsti tik po aiškaus analitikos sutikimo; be sutikimo joks papildomas analitikos įvykis nesiunčiamas.
-- ARO Vet socialinių kanalų nuorodas įtraukti tik tada, kai profilis patikimai identifikuotas. Socialinių įrašų neskelbti be atskiro konkretaus leidimo.
-- Nekeisti pačios ARO Vet svetainės, kodo, DNS, paskyrų ar infrastruktūros.
+- Viešame Pet traffic projekte draudžiama bet kokia ARO Vet reklama, produktai, kortelės, nuorodos, logotipai, produktų vaizdai ar komercinis paspaudimų sekimas.
+- Ankstesnis leidimas reklamai laikomas atšauktu; nekartoti ir negrąžinti istorinių reklamos elementų.
+- Monetizacijos ar kitų komercinių partnerių turinio nekeisti ir nepublikuoti be atskiro konkretaus vartotojo sprendimo.
 
 ## Patikimumas
 - Niekada nekurti fiktyvių atsiliepimų, ekspertų peržiūrų, statistikos ar šaltinių.
