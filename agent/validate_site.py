@@ -234,11 +234,11 @@ def main() -> int:
 
     # Public pages must remain independent: no ARO Vet promotions or commercial click tracking.
     forbidden_patterns = {
-        r"\\bAI\\b": "standalone AI label",
-        r"ARO\\s*Vet|arovetvaistine": "forbidden ARO Vet content",
+        r"\bAI\b": "standalone AI label",
+        r"ARO\s*Vet|arovetvaistine": "forbidden ARO Vet content",
         r"data-commercial-outbound|commercial_outbound_click": "commercial outbound tracking",
         r"data-partner|partner_outbound_click": "retired partner tracking",
-        r"aro-vet\\.html|gargzdai-augintiniams": "retired partner page",
+        r"aro-vet\.html|gargzdai-augintiniams": "retired partner page",
     }
     for public_file in ROOT.rglob("*"):
         if public_file.is_file() and public_file.suffix.lower() in {".html", ".js", ".css", ".svg", ".xml", ".txt"}:
