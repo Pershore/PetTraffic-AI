@@ -24,7 +24,7 @@ class LighthouseTargetTests(unittest.TestCase):
         end = content.index("\n          )", start)
         target_block = content[start:end]
         pairs = re.findall(
-            r'^\s*"([^|]+)\|(https://pettraffic-ai\.pages\.dev/[^"]+)"\s*$',
+            r'^\s*"([^|]+)\|(https://pettraffic-ai\.pages\.dev/[^"]*)"\s*$',
             target_block,
             flags=re.MULTILINE,
         )
