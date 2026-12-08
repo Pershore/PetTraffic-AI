@@ -1,3 +1,9 @@
+## 2026-12-08 sprendimas – Pet traffic be komercinės ARO Vet reklamos
+
+Šis aiškus vartotojo nurodymas panaikina ankstesnį 2026-12-07 reklamos leidimą: Pet traffic viešame projekte negali būti ARO Vet reklamos, produktų, kortelių, nuorodų, logotipų ar su jais susijusio paspaudimų sekimo. Ankstesnė SESSION_START / PROJECT_MEMORY informacija apie leidimą laikoma pasenusia ir negaliojančia nuo šio sprendimo.
+
+2026-12-08 gyvos svetainės patikra parodė, kad homepage vis dar viešai pateikė tris ARO Vet reklamos korteles, o /rekomenduojamos-prekes.html – šešias korteles ir Facebook nuorodą. Paruoštas atskiras PR branch fix/remove-commercial-arovet-content-20261208: pašalintas homepage reklamos blokas ir navigacijos nuoroda, panaikintas komercinis landing page, pašalintas sitemap įrašas, senas URL nukreipiamas į informacinį homepage, pašalintas komercinių paspaudimų GA4 sekimas. Static validator ir regresijos testai pakeisti taip, kad viešuose failuose draustų ARO Vet tekstą / domeną ir komercinį tracking. Production nekeista; kol PR nepatikrintas ir nesujungtas, gyva svetainė tebėra neatitinkanti dabartinės politikos.
+
 ## Naujausias sprendimas – 2026-12-07: ARO Vet reklamos atkūrimas
 
 Vartotojas konkrečiai leido grąžinti ARO Vet vaistinės reklamas ir prekes į Pet traffic bei įgyvendinti priemones lankytojams nukreipti į abi svetaines. Leidimas apima Pet traffic pusėje aiškiai pažymėtus reklamos blokus, ARO Vet viešų produktų aprašymus / nuotraukas / tiesiogines prekių nuorodas ir patikrintus socialinių kanalų saitus. Pet traffic išlieka nepriklausomas prekės ženklas; ARO Vet logotipo ir svetainės dizaino kopijuoti negalima. ARO Vet svetainės, kodo, DNS, paskyrų ar infrastruktūros keisti negalima.
