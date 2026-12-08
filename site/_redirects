@@ -23,3 +23,7 @@
 # Keep /dashboard/ as the stable public URL while serving the existing live Control Center.
 /dashboard /control/ 200
 /dashboard/ /control/ 200
+
+# Retired commercial landing page; redirect the old URL to the informational homepage.
+/rekomenduojamos-prekes.html / 301
+/rekomenduojamos-prekes / 301
