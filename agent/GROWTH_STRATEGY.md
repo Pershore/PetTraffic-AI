@@ -23,7 +23,7 @@ Auginti tikrą Lietuvos šunų ir kačių šeimininkų organinį srautą, jų pa
 4. **Techninė kokybė.** Stebėti canonical, sitemap, 301, alt tekstus, struktūrinius duomenis, mobiliąją versiją ir našumą.
 5. **Platinimas.** Rengti socialinių įrašų ar vaizdo scenarijus tik kaip juodraščius. Nieko automatiškai neskelbti ir nesiųsti be atskiro leidimo.
 6. **Naujas turinys.** Naują puslapį svarstyti tik tada, kai Search Console, skaitytojų klausimai ir pirminiai veterinariniai šaltiniai rodo aiškią spragą. Pirmiausia patikrinti, ar klausimo jau neatsako vienas iš keturių gidų.
-7. **Komercinis srautas.** Vartotojas aiškiai leido ARO Vet vaistinės prekių reklamas Pet traffic svetainėje. Naudoti aiškiai pažymėtas reklamos korteles, tiesiogines prekių nuorodas, kategorijų nuorodas ir patikrintus socialinius profilius. Kainas bei likučius rodyti tik tada, kai jie patikrinti; reklama negali būti rodoma kaip gydymo patarimas. Išorinių paspaudimų rezultatus matuoti tik per consent-gated GA4 įvykius ir bendrus UTM šaltinio parametrus.
+7. **Komercinis turinys.** Viešame Pet traffic projekte draudžiama ARO Vet reklama, produktai, kortelės, nuorodos, logotipai ir su tuo susijęs sekimas. Ankstesnis reklamos leidimas atšauktas. Kitų komercinių veiksmų automatiškai nevykdyti.
 
 ## Kaip vertinti paieškos temas
 
@@ -63,7 +63,7 @@ Jei ataskaita neprieinama, žymėti „duomenų nėra“ ir nespėlioti.
 ## Apsaugos taisyklės
 
 - Viešas prekės ženklas tik „Pet traffic“.
-- ARO Vet Vaistinė yra patvirtintas reklamuojamų prekių šaltinis, tačiau reklama turi būti aiškiai pažymėta ir atskirta nuo veterinarinės informacijos. Nenaudoti affiliate sekimo ar komisinių teiginių be atskiro leidimo.
+- ARO Vet reklama ir komerciniai elementai viešame projekte draudžiami.
 - Nenaudoti botų, netikrų apsilankymų, paspaudimų, atsiliepimų ar ekspertų patvirtinimų.
 - Nenaudoti svetimų nuotraukų ar tekstų be aiškių teisių.
 - Nepublikuoti automatiškai sveikatos turinio be redakcinės ir faktų patikros.
