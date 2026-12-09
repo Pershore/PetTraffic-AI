@@ -2400,3 +2400,14 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Koregavimas:** Control Center post-cycle reportas jau yra, todėl ankstesnis įrašas „LAUKIA reporto“ pakeičiamas į „ATLIKTA reportas / LAUKIA detalių D1 laukų“. Daily-suite schedule vis dar nerastas. Issue #145 lieka open.
 - **content-review JSON:** agreguota būsena nepatvirtina nei content-review_model_output_invalid_json, nei jos nebuvimo; reikia diagnostikos artefakto saugaus error-code lauko.
 - **Laiko apskaita:** aktyvaus darbo trukmė NEMATUOTA.
+
+
+#### 2026-12-09 14:50 LT – Worker diagnostikos galutinis rezultatas
+
+- **Worker AI ciklas PATIKRINTA:** diagnostikos artefaktas #16285631453 iš run #48305568443 success. run_date=2026-12-09; started_at=2026-12-09T11:20:25.487Z (13:20:25 LT); completed_at=11:20:35.319Z; status=completed; ai_calls=5; error_code=null; report_json_status=valid_object. Tai atitinka griežtus dienos ciklo kriterijus.
+- **D1 atmintis PATIKRINTA:** memory.present=true; last_run_date=2026-12-09; last_status=needs_evidence; updated_at=11:20:34.901Z. Control Core present=true, status=needs_evidence, decision_json_status=valid_object, 2 evidence gaps, 1 recommendation; recovery_confirmed lieka false.
+- **Specialistai:** analytics needs_evidence (1 search_console_data_missing); topics reviewed (0 gaps); technical-seo reviewed (0); content-review reviewed (0). degraded_specialist_count=0; invalid_event_payload_count=0.
+- **JSON klaida:** šiame cikle content-review model output invalid JSON klaidos požymių diagnostikoje nėra: content-review reviewed, 0 gaps, bendras report valid_object, degraded specialist count 0. Diagnostika nerodo raw model output ar atskiro istorinio error code, todėl galima teigti „šiame cikle neužfiksuota“, ne „klaida niekada nepasikartoja“.
+- **Worker /health ir D1:** Control Center #48305362446 nurodo Worker API/D1 success ir heartbeat site success prieš 3 min. Diagnostikos artefaktas patvirtina D1 skaitytus AI/memory įrašus. Atskiras schema status laukas nepateiktas.
+- **Schedule:** Daily-suite 2026-12-09 event=schedule vis dar nėra. Fallback #48283825545 sėkmingas, bet tai workflow_dispatch. Issue #145 paliekamas open, nes cron neatsistatė ir recovery_confirmed=false.
+- **Koregavimas:** ankstesnis LAUKIA detalių diagnostikos įrašas užbaigtas; galutinis Worker AI ciklo statusas PATIKRINTA. Kodo ir produkcijos pakeitimų nėra.
