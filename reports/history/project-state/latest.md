@@ -62,3 +62,14 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - Read-only agent diagnostics komentaras #7551521412; bridge #48305543333 priėmė, diagnostics #48305568443 dar laukia (queued).
 - Daily-suite 2026-12-09 event=schedule vis dar nėra; paskutinis schedule #48126602289 (2026-12-08 18:08:22Z). Šiandienos fallback #48283825545 nėra cron įrodymas.
 - Kita: perskaityti #48305568443 artefaktą; patikrinti tikslius D1/AI/memory laukus ir content-review parse klaidos kodą. Issue #145 palikti open iki cron + pilno recovery patvirtinimo.
+
+
+## 2026-12-09 14:50 LT – Worker AI diagnostika PATIKRINTA
+
+- Read-only diagnostics #48305568443 success; artefaktas #16285631453.
+- Worker AI: run_date=2026-12-09; started_at=2026-12-09T11:20:25.487Z (13:20:25 LT); status=completed; ai_calls=5; error_code=null; report_json_status=valid_object. **PATIKRINTA**.
+- D1 memory: present=true; last_run_date=2026-12-09; last_status=needs_evidence; updated_at=2026-12-09T11:20:34.901Z. Control Core present=true, needs_evidence, 2 evidence gaps, 1 recommendation; recovery_confirmed=false.
+- Specialistai: analytics needs_evidence (search_console_data_missing); topics reviewed; technical-seo reviewed; content-review reviewed, 0 gaps. degraded_specialist_count=0; invalid_event_payload_count=0. content-review_model_output_invalid_json šiame cikle neužfiksuota; raw model output neįtraukiamas į diagnostiką.
+- Control Center #48305362446 success; Worker API/D1 ir heartbeat success pagal agreguotą reportą. Atskiras D1 schema status ir heartbeat timestamp artefakte nepateikti.
+- Daily-suite 2026-12-09 event=schedule vis dar nėra; fallback #48283825545 yra workflow_dispatch. Issue #145 lieka open, nes cron nepatvirtintas ir recovery_confirmed=false.
+- Kitas veiksmas: spręsti Daily-suite schedule pristatymą ir GA4/GSC įrodymų trūkumą; nekeisti saugumo vartų ar produkcijos be leidimo.
