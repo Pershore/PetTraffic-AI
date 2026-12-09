@@ -1,3 +1,15 @@
+# Naujausia sesijos būsena – 2026-12-09: gyvos svetainės privatumo tekstų pataisa
+
+- Naujausia main HEAD: c1b77b9b573c6feefd8c97edbbe2bfb77d36584f.
+- Live homepage, 4 pagrindiniai gidai, about, privacy, robots, sitemap – HTTP 200; neegzistuojantis kelias – 404. Favicon, OG metaduomenys, mobile viewport ir pagrindinės nuorodos patikrintos.
+- Rasta neatitiktis: about vis dar kalbėjo apie galimą reklamą ir prekių korteles; privacy vis dar aprašė komercinių išorinių paspaudimų sekimą. Dabartinis site.js tokių įvykių nesiunčia; GA4 paleidžiamas tik po sutikimo.
+- Branch fix/public-privacy-policy-no-commercial-copy-20261209 paruoštas: about/privacy tekstai suderinami su nekomercine politika, privatumo data atnaujinama, pridėtas regresijos testas. Laukia PR CI ir Cloudflare preview.
+- 2026-12-09 Daily-suite event=schedule nerastas. Vienas owner bridge komentaras #7548359477 pridėtas; bridge #48283795271 in_progress, guard success, dispatch žingsnis vyksta. Fallback nėra schedule įrodymas.
+- Worker /health 200, D1/schema connected, heartbeat 200; AI run paskutinis 2026-12-08 completed/5 calls/error_code null, Control Core needs_evidence/4 gaps. Šiandienos 13:20 LT ciklas laukia.
+- Pirmas neužbaigtas veiksmas: patikrinti bridge #48283795271, Daily-suite fallback run, 3 job'us, artefaktus ir D1 sync/readback; po to užbaigti about/privacy PR CI/preview. Nekeisti automatinio automation-history snapshot rankiniu būdu.
+
+---
+
 # Naujausia sesijos būsena – 2026-12-08: pašalinti nebeleidžiamą komercinį turinį
 
 - Vartotojo naujausias aiškus nurodymas draudžia ARO Vet reklamą, produktus, korteles, nuorodas, logotipus ir komercinį sekimą viešame Pet traffic projekte. 2026-12-07 leidimas reklamai laikomas atšauktu / pasenusiu.
