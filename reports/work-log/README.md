@@ -2390,3 +2390,13 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Pakeitimai / saugumas:** jokio kodo, PR, merge, production, Worker/D1 write, DNS, secrets, Cloudflare konfigūracijos, ARO Vet ar viešo turinio pakeitimo. Vienas tikslus savininko bridge komentaras #145; jokių mokamų paslaugų.
 - **Kitas veiksmas:** sulaukti #48305362446 pabaigos ir perskaityti jo Control Center artefaktą; patikrinti Worker /health, D1/schema, heartbeat, šiandienos `agent_orchestration`, specialistų evidence ir memory. Issue #145 palikti open, kol cron, po-schedule CC/D1 ir `recovery_confirmed=true` visi patvirtinti.
 - **Laiko apskaita:** įrankių vykdymo laikas atskirai nesumuotas; aktyvaus darbo trukmė NEMATUOTA.
+
+
+#### 2026-12-09 14:49 LT – post-cycle ataskaitos papildymas
+
+- **ATLIKTA:** Control Center #48305362446 baigėsi success; artefaktas #16285900994 perskaitytas. Reportas sukurtas 2026-12-09T12:48:19Z (14:48:19 LT), po 13:20 ciklo. Worker API/D1 ir heartbeat nurodyti success; Control Core / AI atminties santrauka: warning, AI ciklas ir atminties įrašymas baigti, 1 rekomendacija, 2 evidence gaps; recovery_confirmed=false.
+- **Apribojimas:** Control Center artefaktas nepateikia konkrečių agent_orchestration.run_date, started_at, status, ai_calls, error_code, memory_status, D1 schema ir heartbeat timestamp laukų; todėl AI ciklo PATIKRINTA kriterijai vien šiuo artefaktu neįrodyti. „Baigti“ nereiškia patvirtintų 5/5 kvietimų.
+- **ATLIKTA – papildoma read-only diagnostika:** prie issue #145 pridėtas /pettraffic-run-agent-diagnostics komentaras ID 7551521412; secure bridge #48305543333 priėmė komandą ir dispatch'ino Worker agent diagnostics #48305568443. Patikros pabaigoje diagnostics run buvo queued; laukia D1 detalių artefakto.
+- **Koregavimas:** Control Center post-cycle reportas jau yra, todėl ankstesnis įrašas „LAUKIA reporto“ pakeičiamas į „ATLIKTA reportas / LAUKIA detalių D1 laukų“. Daily-suite schedule vis dar nerastas. Issue #145 lieka open.
+- **content-review JSON:** agreguota būsena nepatvirtina nei content-review_model_output_invalid_json, nei jos nebuvimo; reikia diagnostikos artefakto saugaus error-code lauko.
+- **Laiko apskaita:** aktyvaus darbo trukmė NEMATUOTA.
