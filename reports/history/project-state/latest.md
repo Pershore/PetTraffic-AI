@@ -51,3 +51,14 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-09 14:49 LT – post-cycle papildoma patikra
+
+- Control Center #48305362446: **success**, artefaktas #16285900994, sukurtas 14:48:19 LT po 13:20 AI lango.
+- Worker API/D1 ir heartbeat: **success** pagal agreguotą reportą.
+- AI agentai + Control Core: **warning**; ciklas ir atminties įrašymas baigti, rekomendacijų 1, evidence gaps 2; recovery_confirmed=false.
+- Artefakte nėra tikslių agent_orchestration.run_date/started_at/status/ai_calls/error_code, memory_status, schema ir heartbeat timestamp laukų. Todėl Worker AI ciklas pagal griežtus kriterijus lieka **NEPATVIRTINTAS**, nors agreguota ataskaita sako, kad ciklas baigtas.
+- Read-only agent diagnostics komentaras #7551521412; bridge #48305543333 priėmė, diagnostics #48305568443 dar laukia (queued).
+- Daily-suite 2026-12-09 event=schedule vis dar nėra; paskutinis schedule #48126602289 (2026-12-08 18:08:22Z). Šiandienos fallback #48283825545 nėra cron įrodymas.
+- Kita: perskaityti #48305568443 artefaktą; patikrinti tikslius D1/AI/memory laukus ir content-review parse klaidos kodą. Issue #145 palikti open iki cron + pilno recovery patvirtinimo.
