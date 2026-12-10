@@ -62,3 +62,14 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **LAUKIA:** šiandienos Worker AI `run_date/status/ai_calls/error_code`, D1 memory, schema, heartbeat, Control Core ir evidence laukai bus tikrinami tik iš post-cycle artefakto. Ankstesnis reportas #48524317667 yra prieš 13:20 ir negali patvirtinti šios dienos AI ciklo. 2026-12-09 content-review `reviewed`, 0 gaps, valid JSON; šiandienos klaidos būsena dar nepatvirtinta.
 - **Saugumas:** jokio kodo/PR/merge/production/Worker/D1 write/DNS/secrets/ARO Vet pakeitimo. Issue #145 lieka open; `recovery_confirmed=false` arba nepatvirtinta.
 - **Kitas žingsnis:** užbaigti #48550710917 artefakto peržiūrą; Daily-suite cron vertinti tik pagal `event=schedule`.
+
+
+## 2026-12-10 14:57 LT – post-cycle Worker AI patvirtinimas
+
+- **PATIKRINTA:** Control Center #48550710917 `workflow_dispatch` success; artefaktas #16408044311 sukurtas 14:55:55 LT. Worker API/D1 success, heartbeat site success prieš 10 min.; AI ciklas ir atminties įrašymas baigti; 1 recommendation, 3 evidence gaps; `recovery_confirmed=false`.
+- **Worker AI PATIKRINTA:** diagnostikos artefaktas #16406478250, run #48550911335 success. `run_date=2026-12-10`, `started_at=13:20:24.474 LT`, `status=completed`, `ai_calls=5`, `error_code=null`, JSON `valid_object`, memory `present=true`, last_run_date šiandien.
+- **Control Core:** present, `needs_evidence`, 3 gaps (`insufficient_evidence`, `search_console_data_missing`), 1 recommendation. Analytics trūksta GSC evidence; topics ir technical-seo reviewed; content-review `needs_evidence` su `insufficient_evidence` (ne JSON klaida).
+- **JSON klaida:** `content-review_model_output_invalid_json` šiandien saugioje diagnostikoje neužfiksuota; bendras JSON validus, degraded specialist count 0, invalid event payload count 0. Raw output nerenkamas.
+- **Schema:** atskiro schema status lauko artefakte nėra – atskira schema sveikata NEPATVIRTINTA; D1 ryšys ir tos pačios dienos įrašų skaitymas patvirtinti. Worker/heartbeat reportas success.
+- **NEVEIKIA:** 2026-12-10 Daily-suite `event=schedule` nėra; fallback #48524095414 buvo `workflow_dispatch`, 49 s. Issue #145 lieka open, `recovery_confirmed=false`.
+- **Saugumas:** tik read-only diagnostika ir istorijos įrašai; kodo, PR, merge, production, Worker/D1 write, DNS, secrets, ARO Vet ar mokamų paslaugų pakeitimų nėra.
