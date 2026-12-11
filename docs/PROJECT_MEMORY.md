@@ -1,3 +1,11 @@
+## 2026-12-09 patikslinimas – viešų about / privacy tekstų neatitiktis
+
+Gyva produkcijos peržiūra 2026-12-09 (live fetch, HTTP 200) patvirtino, kad homepage ir keturi pagrindiniai gidai veikia, robots.txt ir sitemap.xml grąžina 200, o neegzistuojantis URL grąžina tikrą 404 su noindex. Tačiau about.html vis dar teigė, kad svetainėje gali būti komercinio turinio ir prekių kortelių, o privacy.html vis dar aprašė komercinių išorinių paspaudimų GA4 sekimą. Tai neatitiko 2026-12-08 galiojančio draudimo ir dabartinio site/assets/site.js, kuriame komercinių click įvykių nebėra. Paruoštas PR, kuris suderina šiuos du viešus tekstus su faktine nekomercine svetaine, atnaujina privatumo politikos datą ir prideda regresijos testą. Viešas turinys nepublikuotas – laukiama PR CI ir Cloudflare preview patikros.
+
+2026-12-09 Daily-suite event=schedule iki 10:41 UTC nebuvo; .github/workflows/dispatch-daily-suite.yml patikrintas kaip aktyvus ir saugus owner bridge. Pridėtas vienas tikslus /pettraffic-run-daily-suite komentaras issue #145 (comment ID 7548359477). Bridge run #48283795271 pradėtas ir dar vyksta; jo job dispatch guard sėkmingas, workflow dispatch žingsnis vyksta. Tai atsarginis duomenų surinkimas, ne schedule įrodymas ir savaime neatveria Worker AI vartų.
+
+Worker /health live read-only patikra 2026-12-09 10:42 UTC: ok=true, D1 ir Control Core schema connected, heartbeat site HTTP 200. Naujausias AI run vis dar 2026-12-08, completed, 5 calls, error_code=null; Control Core needs_evidence su 4 gaps. 2026-12-09 ciklas dar LAUKIA 13:20 LT; antro / pakartotinio ciklo nepaleisti.
+
 ## 2026-12-08 sprendimas – Pet traffic be komercinės ARO Vet reklamos
 
 Šis aiškus vartotojo nurodymas panaikina ankstesnį 2026-12-07 reklamos leidimą: Pet traffic viešame projekte negali būti ARO Vet reklamos, produktų, kortelių, nuorodų, logotipų ar su jais susijusio paspaudimų sekimo. Ankstesnė SESSION_START / PROJECT_MEMORY informacija apie leidimą laikoma pasenusia ir negaliojančia nuo šio sprendimo.
