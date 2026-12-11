@@ -60,6 +60,22 @@ class ControlDashboardTests(unittest.TestCase):
         self.assertIn('function latestEvent(file,event){const d=workflowDefinitions.find(x=>x.file===file);return state.runs.find(r=>r.head_branch==="main"&&r.event===event', script)
         self.assertIn('latestMainRuns().filter(r=>r.status==="completed"&&["failure","timed_out","action_required"].includes(r.conclusion))', script)
 
+    def test_dashboard_preserves_missing_analytics_values_and_formats_ctr_as_percent(self):
+        script = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn("const hasMetricValue = value =>", script)
+        self.assertIn("value !== null && value !== undefined", script)
+        self.assertIn(' : "—";', script)
+        self.assertIn("const fmtPercent = value => hasMetricValue(value) ? (Number(value)*100).toFixed(2)+\"%\" : \"—\";", script)
+        self.assertIn("const fmtDecimal = (value,digits=1) =>", script)
+        self.assertIn('no_data:"Duomenų nėra"', script)
+        self.assertIn("fmtPercent(m.search_ctr)", script)
+        self.assertIn("fmtDecimal(m.average_position,1)", script)
+        self.assertNotIn("Number(value)||0", script)
+        self.assertNotIn("Number(m.search_ctr||0)", script)
+        self.assertNotIn("Number(m.average_position||0)", script)
+        self.assertIn("GA4 būsena:", script)
+        self.assertIn("Search Console būsena:", script)
+
     def test_dashboard_uses_newest_analytics_and_topic_snapshots(self):
         script = SCRIPT.read_text(encoding="utf-8")
         self.assertIn("function latestSnapshot(archive)", script)
