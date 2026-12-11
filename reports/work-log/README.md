@@ -2451,3 +2451,13 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Pakeitimai / saugumas:** read-only GitHub audit, vienas tikslus bridge komentaras #145 ir šio žurnalo įrašas. Jokio kodo, PR, merge, production Worker/D1 write, DNS, secrets, Cloudflare konfigūracijos, ARO Vet ar viešo turinio pakeitimo; mokamų paslaugų nenaudota.
 - **Kitas veiksmas:** leisti jau pradėtam bridge #48785384064 užbaigti; perskaityti po 13:20 sukurtą Control Center artefaktą ir, jei trūksta konkrečių agent/D1 laukų, naudoti tik esamą read-only diagnostikos bridge pagal deduplikavimo taisykles. Daily-suite cron vertinti tik pagal `event=schedule`. Issue #145 palikti open, kol schedule, post-schedule Control Center/D1, Worker AI/memory ir `recovery_confirmed=true` visi patvirtinti.
 - **Laiko apskaita:** įrankių vykdymo laikas atskirai nesumuotas; aktyvaus darbo trukmė NEMATUOTA.
+
+
+#### 2026-12-11 14:47 LT – post-cycle Control Center ataskaitos papildymas
+
+- **Control Center – PATIKRINTA:** #48785409287 `workflow_dispatch` success (12:45:45Z–12:46:15Z, 30 s). Artefaktas #16522083674, reportas sugeneruotas 2026-12-11T12:45:54Z (14:45:54 LT), po 13:20. Worker API/D1 success; heartbeat site success (0 min. reporto metu); AI ciklas ir atminties įrašymas nurodyti kaip baigti. Control Core warning: 3 evidence gaps, 1 recommendation; `recovery_confirmed=false`. Daily-suite schedule warning, Lighthouse waiting. Atskiri orchestration laukai šiame CC artefakte nepateikti.
+- **Worker agent diagnostics – LAUKIA:** pridėtas vienas tikslus `/pettraffic-run-agent-diagnostics` komentaras #7620876196. Secure bridge #48785512949 sukurtas, tačiau tikrinimo metu dar `queued`; jokio antro komentaro ar rankinio agentų paleidimo nedaryta.
+- **Worker AI kriterijai – LAUKIA:** vien CC teiginys „ciklas ir atminties įrašymas baigti“ neįrodo šiandienos `run_date`, `started_at > 13:20 LT`, `status=completed`, `ai_calls=5`, `error_code=null`, `memory_status=present`. D1 schema atskiru lauku nepateikta; Worker/D1 ir heartbeat tik agreguotai success. Laukiama read-only diagnostikos artefakto.
+- **content-review JSON – LAUKIA:** šiandienos agent diagnostika dar nebaigta; `content-review_model_output_invalid_json` pasikartojimas nepatvirtintas. CC nurodo 3 bendras evidence gaps, bet nepateikia konkretaus content-review JSON error code.
+- **Papildoma patikra:** site-check po istorijos įrašo #48785457607 `push` success, 18 s. Tai push, ne schedule įrodymas.
+
