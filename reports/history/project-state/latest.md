@@ -51,3 +51,16 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-11 14:45 LT – priežiūros ciklas
+
+- **Privalomas startas PATIKRINTA:** šiame cikle pirmiausia perskaitytas šis failas (`automation-history`, blob SHA `6536fc8784fc2c57da0b6e0499f106fecd307b69`), po to `main/reports/work-log/README.md` (prieš įrašymą blob SHA `131b12b5b4c7ceb82ef342f31873dbf7fbc54f95`). Šakų atskyrimas išlaikytas.
+- **Main / PR PATIKRINTA:** HEAD `5ddf6e985e2b74ebd4c10abf4f5d8a650a284233`. Atviri PR #357, #356, #350, #349, #348, #346, #340, #338, #337, #321, #312, #301, #298, #280, #266, #264. PR #312 senas; greičio naudos neįrodyta.
+- **Daily-suite NEVEIKIA pagal cron įrodymus:** šiandien nėra `event=schedule`; paskutinis schedule #48662717350 (2026-12-10 22:28:27Z–22:29:10Z), success, 43 s. Workflow `daily-suite.yml` yra active. Šiandienos fallback #48765772952 (`workflow_dispatch`) success, 44 s; analytics 35 s, topic-radar 11 s, live-check 18 s. Tai nėra schedule įrodymas.
+- **Kiti procesai PATIKRINTA:** Control Center #48765971027 success, 43 s; jo snapshot sync #48766109597 success, 21 s; Daily-suite snapshot sync #48765913968 success, 17 s. Site-check paskutinis schedule #48649569745 success, 26 s (gruodžio 10 d.). Lyginamojo greičio pagerėjimo neskaičiuota.
+- **Post-cycle Control Center LAUKIA:** 14:45 LT nebuvo sėkmingo CC reporto po 13:20 ir per ankstesnes 60 min. sėkmingo CC run. Issue #145 pasiekiamas; pridėtas tikslus `/pettraffic-run-control-center` komentaras #7620857732. Secure bridge #48785384064 buvo `in_progress`, dispatch žingsnis dar vykdomas; pakartotinis komentaras / dispatch nesiųstas.
+- **Worker AI / D1 / Control Core LAUKIA:** šiandienos post-cycle artefakto nėra, todėl `run_date`, `started_at`, `status`, `ai_calls`, `error_code`, memory, schema, heartbeat, Control Core, evidence gaps ir recommendation count dar nepatvirtinti. `content-review_model_output_invalid_json` pasikartojimas šiandien taip pat nepatvirtintas; raw model output nerinktas.
+- **Saugumas:** tik read-only audit, vienas bridge komentaras ir istorijos įrašai. Jokio kodo/PR/merge, Worker/D1 write, DNS, secrets, Cloudflare, ARO Vet, viešo turinio ar mokamų paslaugų pakeitimo.
+- **Kitas veiksmas:** tęsti jau pradėtą bridge #48785384064; perskaityti jo Control Center ataskaitą ir tik tada spręsti dėl read-only agent diagnostics. Issue #145 palikti open, kol Daily-suite schedule, post-schedule Control Center/D1, Worker AI/memory ir `recovery_confirmed=true` bus patvirtinti.
+- **Laiko apskaita:** aktyvaus darbo trukmė NEMATUOTA.
