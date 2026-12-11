@@ -64,3 +64,13 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Saugumas:** tik read-only audit, vienas bridge komentaras ir istorijos įrašai. Jokio kodo/PR/merge, Worker/D1 write, DNS, secrets, Cloudflare, ARO Vet, viešo turinio ar mokamų paslaugų pakeitimo.
 - **Kitas veiksmas:** tęsti jau pradėtą bridge #48785384064; perskaityti jo Control Center ataskaitą ir tik tada spręsti dėl read-only agent diagnostics. Issue #145 palikti open, kol Daily-suite schedule, post-schedule Control Center/D1, Worker AI/memory ir `recovery_confirmed=true` bus patvirtinti.
 - **Laiko apskaita:** aktyvaus darbo trukmė NEMATUOTA.
+
+
+### 2026-12-11 14:47 LT – post-cycle ataskaitos papildymas
+
+- **Control Center PATIKRINTA:** #48785409287 `workflow_dispatch` success, 30 s; artefaktas #16522083674 sugeneruotas 14:45:54 LT, po 13:20. Worker API/D1 success; heartbeat site success. AI ciklas ir atminties įrašymas agreguotai pažymėti baigti; Control Core warning, 3 evidence gaps, 1 recommendation, `recovery_confirmed=false`. Atskiri orchestration / schema laukai šiame artefakte nepateikti.
+- **Worker agent diagnostics LAUKIA:** #145 komentaras #7620876196 su tikslia komanda `/pettraffic-run-agent-diagnostics`; bridge #48785512949 queued. Nedubliuota.
+- **Worker AI griežti kriterijai LAUKIA:** CC agreguotas tekstas neįrodo šiandienos `run_date`, `started_at`, `status`, `ai_calls`, `error_code` ir `memory_status`; reikia read-only D1 diagnostikos. Atskiras D1 schema status taip pat nepateiktas.
+- **JSON klaida LAUKIA / NEPATVIRTINTA:** konkretaus `content-review_model_output_invalid_json` kodo šiame CC artefakte nėra; laukia agent diagnostics, raw model output nerinktas.
+- **Papildoma patikra:** site-check #48785457607 `push` success, 18 s; tai nėra schedule įrodymas.
+- **Kitas veiksmas:** sulaukti jau queued bridge #48785512949 ir perskaityti diagnostikos artefaktą; issue #145 liks open, kol cron, Worker AI/memory ir `recovery_confirmed=true` bus patvirtinti.
