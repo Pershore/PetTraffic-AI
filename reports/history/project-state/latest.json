@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
   "project": "PetTraffic AI",
-  "generated_at": "2026-12-11T23:18:48.125454+00:00",
-  "run_id": "48896735609",
+  "generated_at": "2026-12-12T10:38:20.843391+00:00",
+  "run_id": "48964209219",
   "source_commit": "203a8a41d079ced00d07687fbf4573638dbd9cec",
-  "overall_status": "in_progress",
+  "overall_status": "needs_attention",
   "last_verified_stage": "Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataskaitoje.",
-  "next_action": "Tęsti laukiančių patikrų stebėseną: Centrinės API sinchronizavimas.",
+  "next_action": "Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas (warning). Suplanuotas ciklas nuo 2026-12-12 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-11T23:17:48Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
   "verified_processes": [
     {
-      "name": "GA4, temų radaras ir svetainės stebėjimas",
+      "name": "Centrinės API sinchronizavimas",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/48896615296",
-      "created_at": "2026-12-11T23:17:48Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/48964162107",
+      "created_at": "2026-12-12T10:37:40Z"
     },
     {
       "name": "Centrinis valdymo centras",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/48785409287",
-      "created_at": "2026-12-11T12:45:45Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/48896735609",
+      "created_at": "2026-12-11T23:18:40Z"
     },
     {
       "name": "Debesijos read-only užduočių vykdytojas",
@@ -32,20 +32,21 @@
     {
       "name": "Cloudflare Worker + D1",
       "state": "success",
-      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 3 min.",
+      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 8 min.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }
   ],
-  "problems": [],
-  "pending_checks": [
+  "problems": [
     {
-      "name": "Centrinės API sinchronizavimas",
-      "state": "running",
-      "detail": "Vyksta (in_progress).",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/48896735499",
-      "created_at": "2026-12-11T23:18:40Z"
-    },
+      "name": "GA4, temų radaras ir svetainės stebėjimas",
+      "state": "warning",
+      "detail": "Suplanuotas ciklas nuo 2026-12-12 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-11T23:17:48Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/48964099668",
+      "created_at": "2026-12-12T10:36:58Z"
+    }
+  ],
+  "pending_checks": [
     {
       "name": "Lighthouse auditas",
       "state": "waiting",
@@ -92,6 +93,12 @@
       "priority": "low",
       "title": "Stebėti tuščias temų RSS užklausas",
       "next_action": "Patikrinti, ar tai laikinas Google News RSS rezultatų nebuvimas; nekurti temų paklausos išvadų iš šių skaičių."
+    },
+    {
+      "id": "automation-health",
+      "priority": "high",
+      "title": "Pašalinti automatizacijų būklės problemas",
+      "next_action": "Atidaryti centrinio valdymo GitHub įspėjimą ir taisyti konkretaus proceso klaidą."
     }
   ],
   "safety_boundaries": [
