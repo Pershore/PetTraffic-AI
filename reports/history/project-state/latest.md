@@ -1,53 +1,39 @@
 # PetTraffic AI – paskutinė patikrinta projekto būsena
 
-- Atnaujinta: 2026-12-12T12:45:18.509704+00:00
+- Atnaujinta: 2026-12-12T12:44:00+00:00
 - Būsena: **REIKIA DĖMESIO**
-- GitHub run: 48975799997
+- GitHub run: 48975799997 (Control Center vyksta)
 - Šaltinio commit: 203a8a41d079ced00d07687fbf4573638dbd9cec
 
 ## Paskutinis patikrintas etapas
 
-Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataskaitoje.
-
-## Kitas veiksmas
-
-Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas (warning). Suplanuotas ciklas nuo 2026-12-12 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-11T23:17:48Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.
+2026-12-12 greičio / patikimumo auditas atliktas. Privalomi pradžios dokumentai perskaityti teisingose šakose. Main HEAD ir atviri PR patikrinti. Daily-suite šiandienos schedule nerastas; owner-approved fallback sėkmingas, bet nėra cron įrodymas.
 
 ## Patvirtinti procesai
 
-- Centrinės API sinchronizavimas: Paskutinis paleidimas sėkmingas.
-- Centrinis valdymo centras: Paskutinis paleidimas sėkmingas.
-- Debesijos read-only užduočių vykdytojas: Paskutinis debesijos užduoties vykdymas sėkmingas.
-- Cloudflare Worker + D1: Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 0 min.
+- Daily-suite fallback #48964099668: success, 37 s; analytics, topic-radar ir live-check visi success.
+- Google API connectivity #48903908000: schedule success, 18 s.
+- Site-check paskutinis schedule #48888069997: success, 18 s (2026-12-11).
+- Control Center #48964209219: success, 24 s, bet sukurtas prieš 13:20 LT.
+- Daily-suite paskutinis schedule #48896615296: success, 50 s (2026-12-11).
 
 ## Problemos
 
-- **GA4, temų radaras ir svetainės stebėjimas** (warning): Suplanuotas ciklas nuo 2026-12-12 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-11T23:17:48Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia. – https://github.com/Pershore/PetTraffic-AI/actions/runs/48964099668
-- **AI agentai + control-core atmintis** (warning): AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 5. – https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health
+- **Daily-suite schedule šiandien nepatvirtintas:** 2026-12-12 sąraše nėra Daily-suite event=schedule. Fallback workflow_dispatch nėra cron įrodymas.
+- **Post-cycle Control Center laukia:** Issue #145 komentaras /pettraffic-run-control-center ID 7651808435; secure bridge #48975784017 success; Control Center #48975799997 pradėtas 2026-12-12T12:45:10Z ir patikros metu in_progress, artefakto dar nėra.
+- **Worker AI ciklas ir D1 atmintis šiandien laukia patvirtinimo:** po 13:20 artefakto nėra, todėl run_date/started_at/status/ai_calls/error_code/memory_status ir Control Core rodikliai nepatvirtinti.
+- **content-review JSON:** šios dienos klaidos pasikartojimas nepatvirtintas; reikia saugaus diagnostikos artefakto.
 
-## Laukiančios patikros
+## Kitas veiksmas
 
-- Lighthouse auditas: Workflow atnaujintas 2026-12-08 10:03 UTC po paskutinio suplanuoto laiko; laukiama kito ciklo.
-
-## AI agentų ir atminties patikra
-
-- Būsena: **warning** – AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 5.
-- Patikros šaltinis: https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health
-
-## Rekomendacijos
-
-- **[high] Patikrinti GA4 duomenų prieigą** – Patikrinti GA4 paslaugos paskyros skaitymo prieigą ir API atsakymą.
-- **[medium] Patikrinti Google paieškos matomumą** – Patikrinti URL indeksavimo būseną, sitemap apdorojimą ir ar svarbiausi puslapiai prieinami Googlebot.
-- **[info] Stebėti Google sitemap apdorojimą** – Pakartotinai patikrinti kitame cikle; sitemap pakartotinai neteikti, jei jis jau pateiktas.
-- **[low] Stebėti tuščias temų RSS užklausas** – Patikrinti, ar tai laikinas Google News RSS rezultatų nebuvimas; nekurti temų paklausos išvadų iš šių skaičių.
-- **[high] Pašalinti automatizacijų būklės problemas** – Atidaryti centrinio valdymo GitHub įspėjimą ir taisyti konkretaus proceso klaidą.
+Sulaukti Control Center #48975799997 pabaigos ir perskaityti artefaktą. Jei konkrečių AI/D1 laukų trūksta, naudoti esamą read-only agent diagnostics bridge pagal deduplikavimą. Issue #145 neuždaryti, kol Daily-suite schedule, po-schedule Control Center, Worker AI/D1 atmintis ir recovery_confirmed=true nepatvirtinti.
 
 ## Nekeičiamos saugumo ribos
 
 - ARO Vet svetainės, kodo ir infrastruktūros nekeisti be atskiro leidimo.
 - Svetainės turinio automatiškai nepublikuoti; būtinas vartotojo patvirtinimas.
-- Jokių mokamų API ar paslaugų be atskiro biudžeto patvirtinimo.
-- Nekeisti DNS, Cloudflare teisių ar produkcinės infrastruktūros be atskiro patvirtinimo.
+- Jokių mokamų API ar paslaugų.
+- Nekeisti DNS, Cloudflare teisių, secrets ar produkcinės infrastruktūros.
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
