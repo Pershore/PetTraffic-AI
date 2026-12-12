@@ -2475,3 +2475,12 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Pakeitimai / saugumas:** read-only GitHub audit, vienas tikslus bridge komentaras #145. Jokio kodo, PR, merge, production Worker/D1 write, DNS, secrets, Cloudflare konfigūracijos, ARO Vet, viešo turinio ar mokamų paslaugų pakeitimo. Aktyvaus darbo trukmė NEMATUOTA.
 - **Kitas veiksmas:** leisti #48975799997 užbaigti ir perskaityti jo artefaktą; jei jame trūksta konkrečių orchestration / memory laukų, naudoti tik esamą read-only Worker agent diagnostics bridge pagal deduplikavimo taisykles. Daily-suite cron vertinti tik pagal `event=schedule`. Issue #145 palikti open, kol schedule, po-schedule Control Center/D1, Worker AI/memory ir `recovery_confirmed=true` visi patvirtinti.
 
+
+
+#### 2026-12-12 14:50 LT – post-cycle Control Center artefakto papildymas
+
+- **Control Center – PATIKRINTA:** #48975799997 `workflow_dispatch` success, 25 s (12:45:10Z–12:45:38Z). Artefaktas #16617785756, reportas sugeneruotas 2026-12-12T12:45:18.509Z (14:45:18 LT), po 13:20. Worker API/D1 success; heartbeat site success prieš 0 min.; AI agentų ciklas ir atminties įrašymas apibendrintai „baigti“. Control Core warning: 5 evidence gaps, 1 recommendation; `recovery_confirmed=false`. GA4 `no_data`; GSC dviejuose laikotarpiuose 0 parodymų/paspaudimų; sitemap pending; RSS tuščių temų užklausų 2/7.
+- **Worker AI griežti kriterijai – LAUKIA:** CC artefakte nėra tikslių `agent_orchestration.run_date`, `started_at`, `status`, `ai_calls`, `error_code`, `memory_status` laukų, taip pat atskiro D1 schema status. Todėl vien apibendrintas „baigti“ nepakanka žymėti Worker ciklą PATIKRINTA. D1 ir heartbeat patvirtinti agreguotai.
+- **ATLIKTA – diagnostikos inicijavimas:** prie #145 pridėtas vienas tikslus `/pettraffic-run-agent-diagnostics` komentaras ID 7651820805; secure bridge #48975876329 priėmimo vykdymas tikrinimo metu `in_progress`. Laukiama tik read-only diagnostikos artefakto; papildomų komandų nedubliuoti.
+- **content-review JSON – LAUKIA:** šio CC artefakto agreguota santrauka neatskleidžia konkretaus content-review klaidos kodo. `content-review_model_output_invalid_json` pasikartojimas nepatvirtintas; laukiama saugios diagnostikos.
+- **Koregavimas:** ankstesnis „Control Center laukia“ statusas užbaigtas – reportas sėkmingai sukurtas po 13:20. Worker AI griežtas patvirtinimas ir agentų klaidos patikra lieka LAUKIA. Issue #145 lieka open.
