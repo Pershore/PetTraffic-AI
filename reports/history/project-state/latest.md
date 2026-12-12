@@ -1,33 +1,34 @@
 # PetTraffic AI – paskutinė patikrinta projekto būsena
 
-- Atnaujinta: 2026-12-12T12:50:00+00:00
+- Atnaujinta: 2026-12-12T12:52:00+00:00
 - Būsena: **REIKIA DĖMESIO**
-- GitHub run: 48975799997
+- Control Center run: 48975799997 (success)
 - Control Center artefaktas: 16617785756
+- Worker diagnostics run: 48975890111 (success)
+- Worker diagnostics artefaktas: 16617441569
 - Šaltinio commit: 203a8a41d079ced00d07687fbf4573638dbd9cec
-
-## Paskutinis patikrintas etapas
-
-2026-12-12 greičio / patikimumo auditas ir post-cycle Control Center ataskaita atlikti. Control Center #48975799997 baigėsi success; artefaktas sukurtas 2026-12-12T12:45:18Z (14:45:18 LT), po 13:20 ciklo.
 
 ## Patvirtinti procesai
 
-- Daily-suite fallback #48964099668: success, 37 s; analytics, topic-radar ir live-check job'ai success. Tai workflow_dispatch, ne schedule.
+- Worker AI ciklas **PATIKRINTA**: run_date=2026-12-12; started_at=2026-12-12T11:20:24.310Z (13:20:24 LT); status=completed; ai_calls=5; error_code=null; report_json_status=valid_object.
+- D1 memory **PATIKRINTA**: present=true; last_run_date=2026-12-12; last_status=needs_evidence.
+- Control Center #48975799997: success; reportas 2026-12-12T12:45:18Z (14:45:18 LT), po 13:20; Worker API/D1 success; heartbeat site success prieš 0 min.
 - Google API connectivity #48903908000: schedule success, 18 s.
 - Site-check paskutinis schedule #48888069997: success, 18 s (2026-12-11).
-- Control Center #48975799997: success, 25 s; artefaktas #16617785756.
-- Worker API/D1: success; site heartbeat success prieš 0 min.; AI ciklas ir atminties įrašymas CC santraukoje nurodyti kaip baigti.
+- Daily-suite fallback #48964099668: success, 37 s; analytics, topic-radar, live-check success; tai workflow_dispatch, ne schedule.
 
 ## Problemos
 
 - **Daily-suite schedule šiandien nepatvirtintas:** 2026-12-12 sąraše nėra Daily-suite event=schedule. Naujausias #48896615296 (2026-12-11T23:17:48Z, 50 s). Fallback nėra cron įrodymas.
-- **AI / Control Core:** Control Core warning, 5 evidence gaps, 1 recommendation; `recovery_confirmed=false`. GA4 no_data, GSC dviejuose laikotarpiuose 0 parodymų/paspaudimų, sitemap pending, RSS tuščių temų užklausų 2/7.
-- **Worker AI griežtas patvirtinimas – LAUKIA:** Control Center artefaktas nepateikia konkrečių `run_date`, `started_at`, `status`, `ai_calls`, `error_code`, `memory_status` laukų. D1 schema atskirai taip pat nepatvirtinta.
-- **Read-only agent diagnostics – LAUKIA:** #145 komentaras `/pettraffic-run-agent-diagnostics` ID 7651820805; secure bridge #48975876329 tikrinimo metu in_progress. `content-review_model_output_invalid_json` pasikartojimas dar nepatvirtintas.
+- **Control Core:** present=true, status=needs_evidence, 5 evidence gaps, 1 recommendation; recovery_confirmed=false.
+- **Specialistai:** analytics needs_evidence (1 insufficient_evidence); topics reviewed (1 insufficient_evidence); technical-seo reviewed (1 other); content-review needs_evidence (1 other).
+- **content-review JSON:** šio ciklo diagnostikoje klaida content-review_model_output_invalid_json neužfiksuota; degraded_specialist_count=0, invalid_event_payload_count=0, bendras JSON valid_object. Raw model output nerinktas.
+- **D1 schema:** atskiras schema status laukas diagnostikos artefaktuose nepateiktas, todėl schema atskirai NEPATVIRTINTA.
+- **Duomenų aktualumas:** šiandienos analytics/topic snapshot'ai iš fallback #48964099668; CC/recommendation snapshot'ai iš #48964209219 (iki 13:20), galimas evidence spragų šaltinis.
 
 ## Kitas veiksmas
 
-Sulaukti secure bridge ir diagnostikos vykdymo; perskaityti tikslų AI orchestration / memory / agent error-code artefaktą. Issue #145 neuždaryti, kol Daily-suite schedule, po-schedule Control Center/D1, Worker AI/memory ir `recovery_confirmed=true` nepatvirtinti.
+Atkurti Daily-suite event=schedule; po tikro schedule patikrinti automatinį Control Center / sync-control-api workflow_run ir šviežius snapshot'us. Toliau stebėti Control Core evidence spragas ir patvirtinti D1 schema status, kai bus pateiktas atskiras sveikatos laukas. Issue #145 neuždaryti, kol schedule, post-schedule Control Center/D1, Worker AI/memory ir recovery_confirmed=true nepatvirtinti.
 
 ## Nekeičiamos saugumo ribos
 
