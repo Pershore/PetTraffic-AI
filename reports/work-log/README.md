@@ -2461,3 +2461,25 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **content-review JSON – LAUKIA:** šiandienos agent diagnostika dar nebaigta; `content-review_model_output_invalid_json` pasikartojimas nepatvirtintas. CC nurodo 3 bendras evidence gaps, bet nepateikia konkretaus content-review JSON error code.
 - **Papildoma patikra:** site-check po istorijos įrašo #48785457607 `push` success, 18 s. Tai push, ne schedule įrodymas.
 
+
+
+### 2026-12-12 – kasdienis Pet traffic koordinatoriaus auditas
+
+
+- Main HEAD patikros metu: 203a8a41d079ced00d07687fbf4573638dbd9cec. Privalomas startas: AGENTS.md, SESSION_START.md, PROJECT_MEMORY.md, work-log ir automation-history project-state/latest.md perskaityti iš nurodytų šakų. Paskutinis handover failas rastas 2026-12-08; ankstesni 2026-12-09–11 darbo įrašai yra work-log.
+- Daily-suite: 2026-12-12 po 06:10 UTC + 60 min. grace nebuvo event=schedule. Paskutinis tikras schedule #48896615296 (2026-12-11T23:17:48Z) success; tai ne šiandienos įrodymas. Main bridge workflow patikrintas aktyvus. Pridėtas vienas tikslus owner komentaras #7650057332 (/pettraffic-run-daily-suite). Bridge #48964087263 issue_comment pradėtas; fallback #48964099668 workflow_dispatch success. Tai tik atsarginis duomenų surinkimas, ne schedule įrodymas ir neatveria Worker AI vartų.
+- Daily-suite fallback #48964099668: gate, live-check, topic-radar ir analytics job'ai success; analytics artefaktas pettraffic-analytics-7d (1494 B), topic-radar pettraffic-topic-radar (7433 B). Source-matched sync #48964162107 success; job log patvirtino du privacy-filtered event write ir D1 readback („OK: D1 snapshot write/read verified.“). Bridge workflow tikrinimo metu dar in_progress, jo galutinė būsena laukia. Control Center #48964209219 automatiškai dispatch'intas ir tikrinimo metu queued; nekurti antro dispatch.
+- Control Center: paskutinis prieš šį catch-up #48896735609 workflow_run success, artefaktas pettraffic-control-center. D1 sync #48896735499 workflow_run success. Po fallback laukiama naujo Control Center run #48964209219 ir jo reporto.
+- Worker /health tiesioginė read-only patikra 2026-12-12T10:30:12Z: API ok, database ir Control Core schema connected, heartbeat site HTTP 200. Naujausias AI run vis dar 2026-12-11, completed, 5 calls, error_code null; Control Core needs_evidence, 3 gaps, memory present. 2026-12-12 13:20 LT ciklas šio audito metu dar LAUKIA; nekartoti dienos ciklo.
+- Lighthouse: paskutinis patvirtintas schedule #47916603064 (2026-12-07) success, artefaktas lighthouse-reports 9,024,636 B. Naujesnis #48035755561 (2026-12-08) buvo push, ne schedule. Sėkmingas auditas per paskutines 7 dienas yra, todėl papildomo Lighthouse fallback nedispatchinti.
+- Live production read-only: homepage ir 4 pagrindiniai gidai parsisiųsti mobiliu režimu; visuose keturiuose straipsniuose title, description, canonical, viewport ir JSON-LD rasti. Homepage title/description/canonical, OG ir WebSite JSON-LD rasti. Robots.txt ir sitemap.xml pateikia 7 canonical URL. ARO Vet / vaistinės tekstų gyvuose puslapiuose nerasta. Repo turi site/favicon.svg; HTML jį nurodo, tačiau tiesioginis SVG fetch per tikrintuvą nepalaikomas, todėl served asset status atskirai nepatvirtintas. Neegzistuojantis kelias pateikė 404 šablono HTML; HTTP status šiame fetch įrankyje atskirai neišmatuotas.
+- Rasta neatitiktis: gyvas about.html dar leidžia komercinio turinio / prekių kortelių galimybę; privacy.html aprašo komercinių pasiūlymų paspaudimų sekimą. Tai prieštarauja dabartinei nekomercinei politikai. PR #356 (DRAFT/open) turi tiksliai šią pataisą ir regresijos testą; du jo paskutiniai PR checks (site-check #48284200308, Termux bridge #48284200402) success, tačiau PR nebuvo sujungtas, todėl produkcija liko nepakeista.
+- GA4/GSC: analytics-connectivity #48903908000 event=schedule success (2026-12-12T00:11:49Z); tai API connectivity, ne GA4 metrikų ar GSC indeksavimo įrodymas. Šiame cikle analitikos artefaktas egzistuoja, bet jo turinys šiame audite nebuvo ištrauktas; jokių lankytojų, CTR, pozicijų ar paieškų skaičių neteigti.
+- Pakeitimai: tik vienas owner bridge komentaras; kodas, viešas turinys, DNS, secrets, repository permissions, Worker/D1 production konfigūracija ir mokamos paslaugos nepakeistos. automation-history latest.md/json rankiniu būdu nekeisti.
+
+### Kiti veiksmai
+1. Sulaukti bridge #48964087263 ir Control Center #48964209219 pabaigos; perskaityti reporto artefaktą ir patvirtinti source run / D1 būseną. Jokio antro komentaro ar dispatch.
+2. Po 13:20 LT patikrinti vienintelį 2026-12-12 Worker AI ciklą ir to paties ciklo D1/memory readback; iki tol WAITING.
+3. PR #356 palikti DRAFT/open; jo about/privacy pataisą ir CI/preview patikrinti prieš publikavimą.
+4. Toliau tikrinti tikrus Daily-suite schedule event'us; fallback workflow_dispatch niekada neskaičiuoti kaip schedule.
+
