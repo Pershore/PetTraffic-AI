@@ -61,3 +61,11 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **JSON:** 12-12 diagnostikoje valid_object, degraded specialists 0, invalid event payloads 0; šiandienos `content-review_model_output_invalid_json` būsena LAUKIA diagnostikos artefakto.
 - **Klaida / rizika:** senesnis sync #49031548349 failure provenance patikroje, tačiau vėlesnis #49031587877 success; pasikartojantis gedimas neįrodytas. Greičio pagerėjimo neskaičiuoti, nes event/job apimtys skiriasi.
 - **Kitas veiksmas:** perskaityti #49107879461 artefaktą; jei jame nėra griežtų orchestration/memory laukų, naudoti tik read-only agent diagnostics bridge. Issue #145 palikti open.
+
+
+## 2026-12-13 14:12 LT – post-cycle Control Center papildymas
+
+- **Control Center PATIKRINTA:** #49107879461 success, 36 s; artefaktas #16673393548 sugeneruotas 14:11 LT, po 13:20. Worker API/D1 success, heartbeat site success prieš 11 min. Control Core warning, 3 evidence gaps, 1 recommendation, recovery_confirmed=false; GA4 no_data, GSC 0 parodymų/paspaudimų, sitemap pending, RSS tuščių užklausų 3/7.
+- **Worker AI LAUKIA griežto patvirtinimo:** CC artefaktas nepateikia run_date, started_at, status, ai_calls, error_code ir memory_status laukų; agreguotas „baigta“ nepakanka. D1 schema atskirai nepateikta.
+- **Diagnostika inicijuota:** #145 komentaras `/pettraffic-run-agent-diagnostics`, ID 7671956129; laukiama read-only diagnostikos. JSON klaidos šiandieninė būsena dar nepatvirtinta.
+- **Site-check:** #49107926722 push success, 18 s; tai nėra schedule įrodymas.
