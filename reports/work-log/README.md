@@ -2519,3 +2519,18 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **ATLIKTA – diagnostikos inicijavimas:** prie #145 pridėtas vienas tikslus `/pettraffic-run-agent-diagnostics` komentaras ID 7671956129; laukiama read-only diagnostikos bridge ir artefakto. Jokio antro komentaro / rankinio agentų paleidimo.
 - **content-review JSON – LAUKIA:** šios dienos diagnostikos dar nėra; `content-review_model_output_invalid_json` pasikartojimas nepatvirtintas. Paskutinė 12-12 diagnostika nerodė invalid JSON, bet tai nėra šiandienos įrodymas.
 - **Po istorijos įrašo:** site-check #49107926722 `push` success, 18 s. Tai push patikra, ne schedule įrodymas.
+
+
+### 2026-12-14 – daily-suite fallback, D1 readback ir gyvos svetainės auditas
+
+- Privalomas startas PATIKRINTA: perskaityti AGENTS.md, SESSION_START.md, PROJECT_MEMORY.md, reports/work-log/README.md ir automation-history project-state/latest.md; main HEAD patikrintas: 7f2d31f4b1add18c7157bc18c8296beab9693202.
+- Daily-suite `event=schedule` šiandien nerastas po 60 min. grace; aktyvus dispatch bridge patikrintas. Vienas owner komentaras #145, comment 7695135847, paleido bridge #49263083896 success.
+- Fallback Daily-suite #49263112011 `workflow_dispatch` success; schedule gate, analytics, topic-radar, live-check visi success; abu artefaktai sukurti. Tai atsarginis duomenų surinkimas, ne schedule įrodymas ir neatveria Worker AI vartų.
+- D1 sync #49263264714 success; job log patvirtino OIDC ir D1 write/readback. Control Center fallback #49263332354 success su artefaktu; jo D1 sync #49263456849 success ir job log patvirtino D1 write/readback. Bridge po abiejų downstream sync baigėsi success.
+- Lighthouse schedule 2026-12-14 nerastas; paskutinis event=schedule #47916603064 2026-12-07 success su 9,024,636 B artefaktu patenka į 7 dienų langą, todėl naujas auditas nedubliuotas.
+- Worker /health 10:15:12Z API/D1 connected, heartbeat 200; paskutinis AI ciklas 2026-12-13 completed / 5 calls / error_code null, bet Control Core needs_evidence / 3 gaps. 2026-12-14 ciklas iki 13:20 LT WAITING.
+- Gyvai patikrinti homepage, 4 gidai, about, privacy, robots, sitemap, cookie dialog ir senas komercinis URL. Homepage neturi ARO Vet teksto; 4 gidai HTTP 200. Apie puslapio tekstas vis dar mini galimą komercinį turinį; tai viešo teksto neatitiktis, kurios automatiškai netaisiau. About ir privacy neturi OG žymų. favicon.svg yra repo, bet SVG live atsakas nepatvirtintas; 404 puslapio turinys yra, atskiro statuso kodo nepatvirtinau.
+- Paskutinis dokumentuotas Cloudflare Pages deployment ID 7a54c85a-86c2-4323-843b-ad97d2905513 (2026-12-08); šiame audite naujo deployment ID negauta.
+- Nekeistas kodas, viešas turinys, DNS, secrets, permissions, Worker production ar Cloudflare konfigūracija. automation-history latest.md atnaujintas automatiškai; rankiniu būdu neliestas. Aktyvaus darbo trukmė nematuota.
+- Kitas veiksmas: po 13:20 LT patikrinti vienintelį AI ciklą ir jo D1 readback; Issue #145 palikti open.
+
