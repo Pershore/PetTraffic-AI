@@ -52,3 +52,14 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-14 14:53 LT – kasdienės priežiūros būsena
+
+- **PATIKRINTA:** privalomi dokumentai perskaityti teisingose šakose; main HEAD `7f2d31f4b1add18c7157bc18c8296beab9693202`; atviri PR ir svarbiausių Actions vykdymų būsenos/trukmės užfiksuotos main darbo žurnale.
+- **NEVEIKIA:** šiandienos Daily-suite `event=schedule` nėra; šiandienos fallback `workflow_dispatch` success nėra cron įrodymas.
+- **PATIKRINTA:** Daily-suite fallback 45 s, Control Center 37 s, snapshot sync 26 s, site-check PR 19 s; palyginami ankstesni dispatch atitinkamai 37 s, 35 s ir 14 s. Jokio greičio pagerėjimo neįrodyta.
+- **ATLIKTA:** prie issue #145 pridėtas vienas `/pettraffic-run-control-center` komentaras (7699543140); bridge #49290782799 success; Control Center #49290809487 pradėtas po 13:20 LT.
+- **LAUKIA:** #49290809487 reporto artefaktas ir šiandienos Worker AI/D1 griežta diagnostika; content-review invalid JSON būklė šiandien dar nepatvirtinta.
+- **Saugumo ribos:** jokio kodo/PR/merge ar production, Worker/D1, DNS, secrets, ARO Vet ir mokamų paslaugų pakeitimo.
+- **Kitas veiksmas:** užbaigti post-cycle Control Center ir read-only AI/memory patikrą; Issue #145 palikti atvirą iki visų recovery vartų.
