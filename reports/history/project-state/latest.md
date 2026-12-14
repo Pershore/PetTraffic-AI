@@ -63,3 +63,11 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **LAUKIA:** #49290809487 reporto artefaktas ir šiandienos Worker AI/D1 griežta diagnostika; content-review invalid JSON būklė šiandien dar nepatvirtinta.
 - **Saugumo ribos:** jokio kodo/PR/merge ar production, Worker/D1, DNS, secrets, ARO Vet ir mokamų paslaugų pakeitimo.
 - **Kitas veiksmas:** užbaigti post-cycle Control Center ir read-only AI/memory patikrą; Issue #145 palikti atvirą iki visų recovery vartų.
+
+
+### 2026-12-14 14:55 LT – post-cycle Control Center papildymas
+
+- **PATIKRINTA:** Control Center #49290809487 sėkmingas, 32 s; artefaktas #16753622561 sugeneruotas 12:54:05Z, po 13:20 LT. Worker API/D1 ir site heartbeat agreguotai success.
+- **NEPATVIRTINTA:** Control Core `needs_attention`, 5 evidence gaps, 1 recommendation, `recovery_confirmed=false`. GA4 `no_data`; GSC du laikotarpiai be parodymų/paspaudimų; sitemap pending; RSS tuščia 5/7.
+- **LAUKIA:** CC artefaktas nepateikia `agent_orchestration` laukų, `memory_status` ir atskiro D1 schema status. Prie #145 inicijuotas read-only agent diagnostics komentaras 7699567112; bridge #49290953656 queued. `content-review_model_output_invalid_json` šiandien dar nepatvirtinta.
+- **Kitas veiksmas:** perskaityti diagnostics artefaktą; patvirtinti tik tikslius run_date/started_at/status/ai_calls/error_code/memory.present laukus. Issue #145 palikti open, kol cron ir recovery vartai visi patvirtinti.
