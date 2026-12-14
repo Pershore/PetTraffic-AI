@@ -2534,3 +2534,12 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Kitas veiksmas:** leisti #49290809487 užbaigti; perskaityti po 13:20 reporto artefaktą ir patvirtinti Worker /health, D1, schema, heartbeat bei griežtus AI/memory laukus. Jei CC artefakte jų nėra, naudoti tik esamą read-only diagnostics bridge pagal deduplikavimo taisykles. Issue #145 palikti open, kol Daily-suite schedule, po-schedule Control Center/D1, Worker AI/memory ir `recovery_confirmed=true` visi patvirtinti.
 
 Aktyvaus darbo trukmė: NEMATUOTA.
+
+
+#### 2026-12-14 14:55 LT – post-cycle Control Center reporto papildymas
+
+- **Control Center – PATIKRINTA:** #49290809487 `workflow_dispatch` success, 32 s (12:53:53Z–12:54:25Z). Artefaktas #16753622561, reportas generated_at 2026-12-14T12:54:05Z (14:54:05 LT), po 13:20. Worker API/D1 success; heartbeat site success prieš 9 min.; Control Core `needs_attention`; `recovery_confirmed=false`; 5 evidence gaps ir 1 recommendation. GA4 `no_data`; GSC dviejuose laikotarpiuose 0 parodymų/paspaudimų; sitemap pending; tuščių RSS užklausų 5/7.
+- **Worker AI griežti kriterijai – LAUKIA:** CC artefakte nėra tikslių `agent_orchestration.run_date`, `started_at`, `status`, `ai_calls`, `error_code`, `memory_status` laukų; taip pat nėra atskiro D1 schema status. Todėl šiandienos AI ciklo ir memory negalima žymėti PATIKRINTA. Worker API/D1 ir heartbeat patvirtinti tik agreguotai.
+- **ATLIKTA – diagnostikos inicijavimas:** prie #145 pridėtas vienas tikslus `/pettraffic-run-agent-diagnostics` komentaras ID 7699567112; secure bridge #49290953656 buvo queued (14:54:40Z), laukiamas read-only diagnostikos reportas. Jokių papildomų komandų nedubliuoti.
+- **content-review JSON – LAUKIA:** šiandienos diagnostikos artefakto dar nėra; `content-review_model_output_invalid_json` pasikartojimas nepatvirtintas. Ankstesnė 2026-12-12 diagnostika nerodė invalid JSON, bet tai nėra šiandienos įrodymas.
+- **Koregavimas:** post-cycle Control Center laukimas užbaigtas; griežtas Worker AI/memory patvirtinimas, D1 schema ir konkreti content-review klaida lieka LAUKIA. Issue #145 paliekamas open dėl trūkstamo Daily-suite schedule, 5 evidence gaps ir `recovery_confirmed=false`.
