@@ -71,3 +71,13 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **NEPATVIRTINTA:** Control Core `needs_attention`, 5 evidence gaps, 1 recommendation, `recovery_confirmed=false`. GA4 `no_data`; GSC du laikotarpiai be parodymų/paspaudimų; sitemap pending; RSS tuščia 5/7.
 - **LAUKIA:** CC artefaktas nepateikia `agent_orchestration` laukų, `memory_status` ir atskiro D1 schema status. Prie #145 inicijuotas read-only agent diagnostics komentaras 7699567112; bridge #49290953656 queued. `content-review_model_output_invalid_json` šiandien dar nepatvirtinta.
 - **Kitas veiksmas:** perskaityti diagnostics artefaktą; patvirtinti tik tikslius run_date/started_at/status/ai_calls/error_code/memory.present laukus. Issue #145 palikti open, kol cron ir recovery vartai visi patvirtinti.
+
+
+## 2026-12-14 14:56 LT – AI ciklo read-only patvirtinimas
+
+- **PATIKRINTA:** šiandienos Worker AI: `run_date=2026-12-14`, `started_at=13:20:23.688 LT`, `status=completed`, `ai_calls=5`, `error_code=null`, `report_json_status=valid_object`.
+- **PATIKRINTA:** D1 memory present=true, last_run_date=2026-12-14; Control Core present=true, status=needs_evidence, 5 evidence gaps, 1 recommendation, recovery_confirmed=false.
+- **PATIKRINTA:** specialistų būsenos analytics needs_evidence, topics reviewed, technical-seo needs_evidence, content-review needs_evidence; kiekvienas turi 1 `other` gap.
+- **content-review JSON:** šiame cikle invalid JSON klaida neužfiksuota pagal valid_object, degraded_specialist_count=0, invalid_event_payload_count=0; raw output nebuvo renkamas.
+- **LAUKIA:** D1 schema atskiro statuso artefakte nėra; Daily-suite `event=schedule` šiandien neįvyko; `recovery_confirmed=false`.
+- **Kitas veiksmas:** spręsti schedule pristatymo ir įrodymų spragų priežastis, nekeičiant Worker/D1 production ar secrets; issue #145 palikti open.
