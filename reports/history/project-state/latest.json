@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "PetTraffic AI",
-  "generated_at": "2026-12-15T01:25:21.361747+00:00",
-  "run_id": "49438039669",
+  "generated_at": "2026-12-15T03:54:23.903622+00:00",
+  "run_id": "49458721056",
   "source_commit": "0816d28252b7f1390c575757f72f024721de6a4a",
-  "overall_status": "needs_attention",
+  "overall_status": "in_progress",
   "last_verified_stage": "Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataskaitoje.",
-  "next_action": "Spręsti pirmą aptiktą problemą: Lighthouse auditas (warning). Suplanuotas ciklas nuo 2026-12-14 07:27 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-07T20:53:37Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
+  "next_action": "Tęsti laukiančių patikrų stebėseną: AI agentai + control-core atmintis.",
   "verified_processes": [
     {
       "name": "GA4, temų radaras ir svetainės stebėjimas",
@@ -19,15 +19,22 @@
       "name": "Centrinės API sinchronizavimas",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/49438039652",
-      "created_at": "2026-12-15T01:25:05Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/49438133044",
+      "created_at": "2026-12-15T01:25:42Z"
+    },
+    {
+      "name": "Lighthouse auditas",
+      "state": "success",
+      "detail": "Paskutinis paleidimas sėkmingas.",
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/49458378732",
+      "created_at": "2026-12-15T03:51:43Z"
     },
     {
       "name": "Centrinis valdymo centras",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/49290809487",
-      "created_at": "2026-12-14T12:53:53Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/49438039669",
+      "created_at": "2026-12-15T01:25:05Z"
     },
     {
       "name": "Debesijos read-only užduočių vykdytojas",
@@ -39,20 +46,12 @@
     {
       "name": "Cloudflare Worker + D1",
       "state": "success",
-      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 10 min.",
+      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 9 min.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }
   ],
-  "problems": [
-    {
-      "name": "Lighthouse auditas",
-      "state": "warning",
-      "detail": "Suplanuotas ciklas nuo 2026-12-14 07:27 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-07T20:53:37Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/48035755561",
-      "created_at": "2026-12-08T10:03:41Z"
-    }
-  ],
+  "problems": [],
   "pending_checks": [
     {
       "name": "AI agentai + control-core atmintis",
@@ -93,12 +92,6 @@
       "priority": "low",
       "title": "Stebėti tuščias temų RSS užklausas",
       "next_action": "Patikrinti, ar tai laikinas Google News RSS rezultatų nebuvimas; nekurti temų paklausos išvadų iš šių skaičių."
-    },
-    {
-      "id": "automation-health",
-      "priority": "high",
-      "title": "Pašalinti automatizacijų būklės problemas",
-      "next_action": "Atidaryti centrinio valdymo GitHub įspėjimą ir taisyti konkretaus proceso klaidą."
     }
   ],
   "safety_boundaries": [

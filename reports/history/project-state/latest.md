@@ -1,8 +1,8 @@
 # PetTraffic AI – paskutinė patikrinta projekto būsena
 
-- Atnaujinta: 2026-12-15T01:25:21.361747+00:00
-- Būsena: **REIKIA DĖMESIO**
-- GitHub run: 49438039669
+- Atnaujinta: 2026-12-15T03:54:23.903622+00:00
+- Būsena: **VYKSTA / LAUKIAMA**
+- GitHub run: 49458721056
 - Šaltinio commit: 0816d28252b7f1390c575757f72f024721de6a4a
 
 ## Paskutinis patikrintas etapas
@@ -11,19 +11,20 @@ Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataska
 
 ## Kitas veiksmas
 
-Spręsti pirmą aptiktą problemą: Lighthouse auditas (warning). Suplanuotas ciklas nuo 2026-12-14 07:27 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-07T20:53:37Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.
+Tęsti laukiančių patikrų stebėseną: AI agentai + control-core atmintis.
 
 ## Patvirtinti procesai
 
 - GA4, temų radaras ir svetainės stebėjimas: Paskutinis paleidimas sėkmingas.
 - Centrinės API sinchronizavimas: Paskutinis paleidimas sėkmingas.
+- Lighthouse auditas: Paskutinis paleidimas sėkmingas.
 - Centrinis valdymo centras: Paskutinis paleidimas sėkmingas.
 - Debesijos read-only užduočių vykdytojas: Paskutinis debesijos užduoties vykdymas sėkmingas.
-- Cloudflare Worker + D1: Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 10 min.
+- Cloudflare Worker + D1: Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 9 min.
 
 ## Problemos
 
-- **Lighthouse auditas** (warning): Suplanuotas ciklas nuo 2026-12-14 07:27 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-07T20:53:37Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia. – https://github.com/Pershore/PetTraffic-AI/actions/runs/48035755561
+- Šiame cikle problemų nenustatyta.
 
 ## Laukiančios patikros
 
@@ -40,7 +41,6 @@ Spręsti pirmą aptiktą problemą: Lighthouse auditas (warning). Suplanuotas ci
 - **[medium] Patikrinti Google paieškos matomumą** – Patikrinti URL indeksavimo būseną, sitemap apdorojimą ir ar svarbiausi puslapiai prieinami Googlebot.
 - **[info] Stebėti Google sitemap apdorojimą** – Pakartotinai patikrinti kitame cikle; sitemap pakartotinai neteikti, jei jis jau pateiktas.
 - **[low] Stebėti tuščias temų RSS užklausas** – Patikrinti, ar tai laikinas Google News RSS rezultatų nebuvimas; nekurti temų paklausos išvadų iš šių skaičių.
-- **[high] Pašalinti automatizacijų būklės problemas** – Atidaryti centrinio valdymo GitHub įspėjimą ir taisyti konkretaus proceso klaidą.
 
 ## Nekeičiamos saugumo ribos
 
