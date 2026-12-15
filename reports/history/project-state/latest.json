@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "project": "PetTraffic AI",
-  "generated_at": "2026-12-15T12:31:09.100486+00:00",
-  "run_id": "49540460332",
+  "generated_at": "2026-12-15T14:20:25.305338+00:00",
+  "run_id": "49561536431",
   "source_commit": "c0cc20d06d22275cdb4f0999c28d96e6e9ce03a5",
   "overall_status": "needs_attention",
   "last_verified_stage": "Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataskaitoje.",
@@ -12,8 +12,8 @@
       "name": "Centrinės API sinchronizavimas",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/49540390394",
-      "created_at": "2026-12-15T12:30:33Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/49540587331",
+      "created_at": "2026-12-15T12:31:36Z"
     },
     {
       "name": "Lighthouse auditas",
@@ -26,8 +26,8 @@
       "name": "Centrinis valdymo centras",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/49539906569",
-      "created_at": "2026-12-15T12:27:52Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/49540460332",
+      "created_at": "2026-12-15T12:30:54Z"
     },
     {
       "name": "Debesijos read-only užduočių vykdytojas",
@@ -39,7 +39,7 @@
     {
       "name": "Cloudflare Worker + D1",
       "state": "success",
-      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 1 min.",
+      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 5 min.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }
