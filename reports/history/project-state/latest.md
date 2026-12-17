@@ -72,3 +72,6 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **NEPATVIRTINTA:** turimas GitHub fetch pateikė tik ZIP artefakto metaduomenis, ne jo turinį. Todėl Worker /health, D1/schema, heartbeat, agent_orchestration laukai, memory_status, evidence_gaps ir recommendation_count nėra tiesiogiai perskaityti. Workflow success nėra pakankamas AI ciklo patvirtinimas.
 - **LAUKIA:** read-only diagnostics su šiandienos run_date, started_at po 13:20 LT, completed, 5 AI calls, null error_code ir memory present; D1 schema; content-review invalid JSON būklė. Nenaudoti rankinio AI paleidimo endpointų.
 - **Koregavimas:** Control Center komanda jau sėkmingai apdorota; jos nedubliuoti. Issue #145 paliekamas open. Kitas žingsnis – gauti artefakto turinį per palaikomą read-only kelią arba patikrinti esamą diagnostics bridge.
+
+
+- **ATLIKTA – read-only diagnostikos inicijavimas:** kadangi Control Center ZIP turinio šiuo ryšiu perskaityti nepavyko, prie #145 pridėtas vienas tikslus `/pettraffic-run-agent-diagnostics` komentaras ID 7806333851. Naujas bridge / diagnostics run dar nepatvirtintas; komandos nedubliuoti.
