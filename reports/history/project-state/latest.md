@@ -64,3 +64,11 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **content-review JSON – LAUKIA:** šiandienos po-ciklo diagnostikos artefakto nėra; invalid JSON klaidos pasikartojimo nustatyti negalima.
 - Work-log main commit: `37b3db9e9ccf711acd7f79d584708202b938ce4a`. Aktyvaus darbo trukmė NEMATUOTA. Kodo, PR, merge, Worker/D1 production, DNS, secrets, ARO Vet ar viešo turinio pakeitimų nėra.
 - **Kitas veiksmas:** sulaukti #50055586339, perskaityti jo artefaktą, patikrinti šiandienos orchestration/memory ir atskirai patvirtinti kitą tikrą Daily-suite schedule. Issue #145 palikti open iki `recovery_confirmed=true` ir visų kitų vartų patvirtinimo.
+
+
+#### 2026-12-17 14:44 LT – Control Center vykdymo rezultatas
+
+- **PATIKRINTA:** post-cycle Control Center #50055586339 baigėsi success; trukmė 32 s (12:43:20Z–12:43:52Z); artefaktas #17118400998 (7,333 bytes). Secure bridge #50055558440 success.
+- **NEPATVIRTINTA:** turimas GitHub fetch pateikė tik ZIP artefakto metaduomenis, ne jo turinį. Todėl Worker /health, D1/schema, heartbeat, agent_orchestration laukai, memory_status, evidence_gaps ir recommendation_count nėra tiesiogiai perskaityti. Workflow success nėra pakankamas AI ciklo patvirtinimas.
+- **LAUKIA:** read-only diagnostics su šiandienos run_date, started_at po 13:20 LT, completed, 5 AI calls, null error_code ir memory present; D1 schema; content-review invalid JSON būklė. Nenaudoti rankinio AI paleidimo endpointų.
+- **Koregavimas:** Control Center komanda jau sėkmingai apdorota; jos nedubliuoti. Issue #145 paliekamas open. Kitas žingsnis – gauti artefakto turinį per palaikomą read-only kelią arba patikrinti esamą diagnostics bridge.
