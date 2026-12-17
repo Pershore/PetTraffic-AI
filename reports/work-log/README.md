@@ -2622,3 +2622,6 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Worker AI – LAUKIA / NEPATVIRTINTA:** trūksta artefakto turinio arba read-only diagnostics JSON, kuriame būtų šiandienos `run_date`, po 13:20 LT `started_at`, `status=completed`, `ai_calls=5`, `error_code=null`, `memory_status=present`. D1 schema taip pat nepatvirtinta. Išjungti endpointai nenaudoti.
 - **content-review JSON – LAUKIA:** diagnostikos artefakto turinys neprieinamas, todėl invalid JSON pasikartojimo nustatyti negalima.
 - **Koregavimas:** #50055586339 jau completed/success; nebekartoti Control Center komandos. Kitas saugus veiksmas – gauti tik šio run artefakto turinį per prieinamą GitHub artifact read kelią arba panaudoti esamą read-only diagnostics bridge pagal jo deduplikavimo taisykles.
+
+
+- **ATLIKTA – read-only diagnostikos inicijavimas:** kadangi Control Center ZIP turinio šiuo ryšiu perskaityti nepavyko, prie #145 pridėtas vienas tikslus `/pettraffic-run-agent-diagnostics` komentaras ID 7806333851. Naujas bridge / diagnostics run dar nepatvirtintas; komandos nedubliuoti.
