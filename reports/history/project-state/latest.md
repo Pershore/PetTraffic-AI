@@ -52,3 +52,15 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-17 14:43 LT – priežiūros audito papildymas
+
+- **PATIKRINTA:** main HEAD `c23f8849253e29f10210523f01efde46a1965ca1`; 18 atvirų PR (#359, #358, #357, #356, #350, #349, #348, #346, #340, #338, #337, #321, #312, #301, #298, #280, #266, #264).
+- **Daily-suite – NEVEIKIA šiandien:** 2026-12-17 `event=schedule` nerastas. Paskutinis #49854021263 yra 2026-12-16T17:03:22Z schedule success, tačiau trys pagrindiniai job'ai buvo skipped; šiandienos fallback #50024411263 buvo workflow_dispatch, ne cron įrodymas.
+- **Trukmės:** site-check #50046522078 schedule success 33 s; Control Center #50024627743 success 25 s (prieš 13:20); sync snapshot #50024724751 success 23 s. Vakar palyginimai atitinkamai 20 s, 25 s ir 15 s. Triggeriai / job turinys skiriasi, todėl sisteminio greičio pokyčio teigti negalima. Sync #49854121790 failure po kurio #49854271334 success – laikinas gedimas, priežastis nepatvirtinta.
+- **Post-cycle Control Center – LAUKIA:** issue #145 komentaras #7806301834 su tiksliu `/pettraffic-run-control-center`; bridge #50055558440 in_progress, CC #50055586339 queued. Jokių papildomų komandų nedubliuoti.
+- **AI / D1:** naujausias automatinis health snapshot nurodo ciklą baigtą, 1 rekomendaciją ir 5 evidence gaps, bet neturi visų griežtam kriterijui reikalingų `run_date`, `started_at`, `status`, `ai_calls`, `error_code`, `memory_status` laukų. Todėl šiandienos AI ciklas ir D1 memory griežtai **NEPATVIRTINTI**; D1 schema atskirai **NEPATVIRTINTA**. Laukiama po 13:20 CC artefakto ir, jei reikia, read-only diagnostics bridge.
+- **content-review JSON – LAUKIA:** šiandienos po-ciklo diagnostikos artefakto nėra; invalid JSON klaidos pasikartojimo nustatyti negalima.
+- Work-log main commit: `37b3db9e9ccf711acd7f79d584708202b938ce4a`. Aktyvaus darbo trukmė NEMATUOTA. Kodo, PR, merge, Worker/D1 production, DNS, secrets, ARO Vet ar viešo turinio pakeitimų nėra.
+- **Kitas veiksmas:** sulaukti #50055586339, perskaityti jo artefaktą, patikrinti šiandienos orchestration/memory ir atskirai patvirtinti kitą tikrą Daily-suite schedule. Issue #145 palikti open iki `recovery_confirmed=true` ir visų kitų vartų patvirtinimo.
