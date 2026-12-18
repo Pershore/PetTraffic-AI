@@ -213,10 +213,20 @@ test("model statuses are normalized to the control-core status contract",()=>{
 });
 
 test("model output is bounded to one short item per array",()=>{
- const result=parseResult(JSON.stringify({status:"reviewed",findings:["first","second"],recommendations:["first","second"],evidence_gaps:["first","second"]}));
+ const result=parseResult(JSON.stringify({status:"reviewed",findings:["first","second"],recommendations:["first","second"],evidence_gaps:["first","second"],evidence_gap_codes:["technical_seo_issue","unsupported_veterinary_claim"]}));
  assert.deepEqual(result.findings,["first"]);
  assert.deepEqual(result.recommendations,["first"]);
  assert.deepEqual(result.evidence_gaps,["first"]);
+ assert.deepEqual(result.evidence_gap_codes,["technical_seo_issue"]);
+});
+
+test("model evidence gap codes are allowlisted and unknown values become other",()=>{
+ const valid=parseResult(JSON.stringify({status:"needs_evidence",findings:[],recommendations:[],evidence_gaps:["A private explanation."],evidence_gap_codes:["missing_veterinary_citation"]}));
+ assert.deepEqual(valid.evidence_gap_codes,["missing_veterinary_citation"]);
+ const unknown=parseResult(JSON.stringify({status:"needs_evidence",findings:[],recommendations:[],evidence_gaps:["A private explanation."],evidence_gap_codes:["arbitrary-model-value"]}));
+ assert.deepEqual(unknown.evidence_gap_codes,["other"]);
+ const absent=parseResult(JSON.stringify({status:"reviewed",findings:[],recommendations:[],evidence_gaps:[]}));
+ assert.deepEqual(absent.evidence_gap_codes,[]);
 });
 
 test("invalid specialist output is retained as an evidence gap and does not stop the daily cycle",async()=>{
@@ -289,7 +299,7 @@ test("agent cron ignores heartbeat events and missing scheduled timestamps",()=>
 });
 
 
-test("model prompt constrains JSON size to reduce truncated specialist responses",async()=>{let prompt="";const env={AI:{run:async(model,options)=>{prompt=options.input[0].content;return{response:JSON.stringify({status:"reviewed",findings:[],recommendations:[],evidence_gaps:[]})};}}};await callModel(env,"Base role.","Short input");assert.match(prompt,/vieną JSON objektą be Markdown/);assert.match(prompt,/status \(tiksliai „reviewed“ arba „needs_evidence“\)/);assert.match(prompt,/daugiausia po 1 trumpą įrašą/);assert.match(prompt,/iki 120 simbolių/);});
+test("model prompt constrains JSON size to reduce truncated specialist responses",async()=>{let prompt="";const env={AI:{run:async(model,options)=>{prompt=options.input[0].content;return{response:JSON.stringify({status:"reviewed",findings:[],recommendations:[],evidence_gaps:[]})};}}};await callModel(env,"Base role.","Short input");assert.match(prompt,/vieną JSON objektą be Markdown/);assert.match(prompt,/status \(tiksliai „reviewed“ arba „needs_evidence“\)/);assert.match(prompt,/daugiausia po 1 trumpą įrašą/);assert.match(prompt,/evidence_gap_codes/);assert.match(prompt,/missing_veterinary_citation/);assert.match(prompt,/iki 120 simbolių/);});
 
 
 test("heartbeat catch-up opens at 13:20 Vilnius in both winter and summer", () => {

@@ -116,7 +116,7 @@ class WorkerAgentDiagnosticsTests(unittest.TestCase):
             "specialists": {
                 "analytics": {"status": "needs_evidence", "evidence_gaps": ["No Search Console query rows were available for this period."]},
                 "topics": {"status": "reviewed", "evidence_gaps": []},
-                "technical-seo": {"status": "needs_evidence", "evidence_gaps": ["The control_center_snapshot source was unavailable."]},
+                "technical-seo": {"status": "needs_evidence", "evidence_gaps": ["The control_center_snapshot source was unavailable."], "evidence_gap_codes": ["technical_seo_issue"]},
                 "content-review": {"status": "invalid_json", "evidence_gaps": ["Model response was incomplete JSON; this specialist result was not used."]},
             },
             "coordinator": {"status": "fallback", "evidence_gaps": ["Not enough verified evidence was available."], "recommendations": ["Do not publish without review."]},
@@ -125,8 +125,8 @@ class WorkerAgentDiagnosticsTests(unittest.TestCase):
         data = build_diagnostics(
             "2026-11-16",
             {"status": "completed", "ai_calls": 5, "started_at": "2026-11-16T11:20:24.330Z", "completed_at": "2026-11-16T11:20:31.412Z", "report_json": json.dumps(report)},
-            {"status": "needs_evidence", "created_at": "2026-11-16T11:20:31.068Z", "decision_json": json.dumps({"evidence_gaps": ["No Search Console query rows were available for this period."], "recommendations": ["Review search visibility."]})},
-            {"updated_at": "2026-11-16T11:20:31.068Z", "value_json": json.dumps({"last_run_date": "2026-11-16", "last_status": "needs_evidence", "evidence_gaps": ["Not enough verified evidence was available."]})},
+            {"status": "needs_evidence", "created_at": "2026-11-16T11:20:31.068Z", "decision_json": json.dumps({"evidence_gaps": ["No Search Console query rows were available for this period."], "evidence_gap_codes": ["search_console_data_missing"], "recommendations": ["Review search visibility."]})},
+            {"updated_at": "2026-11-16T11:20:31.068Z", "value_json": json.dumps({"last_run_date": "2026-11-16", "last_status": "needs_evidence", "evidence_gaps": ["Not enough verified evidence was available."], "evidence_gap_codes": ["insufficient_evidence"]})},
             [{"kind": "analytics_snapshot", "created_at": "2026-11-16T10:30:15Z", "run_id": "43849430626"}],
         )
         self.assertEqual(data["agent_run"]["status"], "completed")
@@ -134,9 +134,31 @@ class WorkerAgentDiagnosticsTests(unittest.TestCase):
         self.assertEqual(data["specialists"]["content-review"]["evidence_gap_codes"], ["model_output_incomplete_json"])
         self.assertEqual(data["specialists"]["analytics"]["evidence_gap_codes"], ["search_console_data_missing"])
         self.assertEqual(data["specialists"]["technical-seo"]["evidence_gap_codes"], ["control_center_snapshot_missing"])
+        self.assertEqual(data["specialists"]["technical-seo"]["model_reported_evidence_gap_codes"], ["technical_seo_issue"])
+        self.assertEqual(data["specialists"]["analytics"]["model_reported_evidence_gap_codes"], [])
+        self.assertEqual(data["control_core"]["model_reported_evidence_gap_codes"], ["search_console_data_missing"])
+        self.assertEqual(data["memory"]["model_reported_evidence_gap_codes"], ["insufficient_evidence"])
         self.assertEqual(data["source_events"]["analytics_snapshot"]["count_on_run_date"], 1)
         serialized = json.dumps(data, ensure_ascii=False)
         for private_text in ("Model response was incomplete JSON", "No Search Console query rows", "Do not publish"):
+            self.assertNotIn(private_text, serialized)
+
+    def test_model_reported_gap_codes_are_allowlisted_and_never_echoed(self):
+        report = {
+            "specialists": {
+                "analytics": {"status": "needs_evidence", "evidence_gaps": ["private analytics gap"], "evidence_gap_codes": ["search_console_data_missing"]},
+                "topics": {"status": "reviewed", "evidence_gaps": []},
+                "technical-seo": {"status": "needs_evidence", "evidence_gaps": ["private technical gap"], "evidence_gap_codes": ["untrusted-value"]},
+                "content-review": {"status": "needs_evidence", "evidence_gaps": ["private content gap"], "evidence_gap_codes": ["missing_veterinary_citation"]},
+            },
+            "coordinator": {"status": "needs_evidence", "evidence_gaps": [], "recommendations": []},
+        }
+        data = build_diagnostics("2026-12-07", {"status": "completed", "ai_calls": 5, "report_json": json.dumps(report)}, None, None, [])
+        self.assertEqual(data["specialists"]["analytics"]["model_reported_evidence_gap_codes"], ["search_console_data_missing"])
+        self.assertEqual(data["specialists"]["technical-seo"]["model_reported_evidence_gap_codes"], ["unrecognized_model_gap_code"])
+        self.assertEqual(data["specialists"]["content-review"]["model_reported_evidence_gap_codes"], ["missing_veterinary_citation"])
+        serialized = json.dumps(data, ensure_ascii=False)
+        for private_text in ("private analytics gap", "private technical gap", "private content gap"):
             self.assertNotIn(private_text, serialized)
 
     def test_missing_or_malformed_reports_remain_explicitly_unknown(self):

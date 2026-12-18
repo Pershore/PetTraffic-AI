@@ -150,6 +150,13 @@ const MAX_DAILY_CALLS = 5;
 const MAX_INPUT_CHARS = 6000;
 // GPT-OSS reasoning tokens count against this budget; 256 can truncate the final JSON payload.
 const MAX_OUTPUT_TOKENS = 1024;
+const EVIDENCE_GAP_CODES = new Set([
+ "source_unavailable","insufficient_evidence","search_console_data_missing",
+ "search_volume_not_available","analytics_data_missing","analytics_snapshot_missing",
+ "topic_snapshot_missing","control_center_snapshot_missing","recommendation_snapshot_missing",
+ "missing_veterinary_citation","unsupported_veterinary_claim","technical_seo_issue",
+ "stale_or_mismatched_data","other",
+]);
 const SITE = "https://pettraffic-ai.pages.dev";
 const CONTENT_PATHS = ["/articles/kada-kreiptis-i-veterinara.html", "/articles/kate-negali-pasislapinti-skubi-pagalba.html", "/articles/kate-viduriuoja-ka-daryti.html", "/articles/suo-viduriuoja-ka-daryti.html"];
 const AGENTS = [
@@ -160,6 +167,18 @@ const AGENTS = [
 ];
 function invalidResult(status, gap) {
  return {status,findings:[],recommendations:[],evidence_gaps:[gap],requires_human_approval:true};
+}
+function normalizeEvidenceGapCodes(value) {
+ if(!Array.isArray(value)) return [];
+ const codes=[];
+ for(const raw of value) {
+  if(typeof raw!=="string"||!raw.trim()) continue;
+  const code=raw.trim().toLowerCase();
+  const normalized=EVIDENCE_GAP_CODES.has(code)?code:"other";
+  if(!codes.includes(normalized)) codes.push(normalized);
+  if(codes.length===1) break;
+ }
+ return codes;
 }
 export function extractResponseText(result) {
  if(typeof result?.output_text==="string") return result.output_text;
@@ -287,7 +306,7 @@ export function parseResult(raw) {
  const evidence_gaps=strings("evidence_gaps");
  if(!statusAliases[rawStatus]) evidence_gaps.unshift("Model returned an unsupported status; normalized to needs_evidence.");
  if(status==="needs_evidence"&&evidence_gaps.length===0) evidence_gaps.push("Specialist needs additional evidence; no specific gap was returned.");
- return {status,findings:strings("findings"),recommendations:strings("recommendations"),evidence_gaps:evidence_gaps.slice(0,2),requires_human_approval:true};
+ return {status,findings:strings("findings"),recommendations:strings("recommendations"),evidence_gaps:evidence_gaps.slice(0,2),evidence_gap_codes:normalizeEvidenceGapCodes(value.evidence_gap_codes),requires_human_approval:true};
 }
 function isUsableModelResult(result) {
  return Boolean(result && typeof result.status==="string" &&
@@ -310,7 +329,7 @@ export async function callModel(env,system,input) {
   // GPT-OSS on Workers AI supports the Responses API on the Worker binding.
   // Low reasoning effort leaves more of the bounded output budget for the JSON result.
   const result=await env.AI.run(MODEL,{
-   input:[{role:"system",content:system+"\n\nIšvesties ribos: grąžink vieną JSON objektą be Markdown ir be papildomo teksto. Privalomi laukai: status (tiksliai „reviewed“ arba „needs_evidence“), findings (masyvas), recommendations (masyvas), evidence_gaps (masyvas). Kiekviename masyve daugiausia po 1 trumpą įrašą iki 120 simbolių. Jei duomenų nepakanka, naudok needs_evidence ir aiškiai nurodyk spragą. Jei nėra faktų, naudok tuščius masyvus. Neįtrauk ilgų paaiškinimų."},{role:"user",content:input.slice(0,MAX_INPUT_CHARS)}],
+   input:[{role:"system",content:system+"\n\nIšvesties ribos: grąžink vieną JSON objektą be Markdown ir be papildomo teksto. Privalomi laukai: status (tiksliai „reviewed“ arba „needs_evidence“), findings (masyvas), recommendations (masyvas), evidence_gaps (masyvas). Privalomas laukas evidence_gap_codes – daugiausia 1 kodas, atitinkantis spragą; leidžiami tik: source_unavailable, insufficient_evidence, search_console_data_missing, search_volume_not_available, analytics_data_missing, analytics_snapshot_missing, topic_snapshot_missing, control_center_snapshot_missing, recommendation_snapshot_missing, missing_veterinary_citation, unsupported_veterinary_claim, technical_seo_issue, stale_or_mismatched_data, other. Jei evidence_gaps tuščias, evidence_gap_codes turi būti []. Kiekviename masyve daugiausia po 1 trumpą įrašą iki 120 simbolių. Jei duomenų nepakanka, naudok needs_evidence ir aiškiai nurodyk spragą. Jei nėra faktų, naudok tuščius masyvus. Neįtrauk ilgų paaiškinimų."},{role:"user",content:input.slice(0,MAX_INPUT_CHARS)}],
    reasoning:{effort:"low"},
    max_output_tokens:MAX_OUTPUT_TOKENS,
   });
