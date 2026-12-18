@@ -199,7 +199,7 @@ function removeTrailingCommasOutsideStrings(input) {
   if (character === ",") {
    let next = index + 1;
    while (next < input.length && /\s/.test(input[next])) next++;
-   if (input[next] === "}" || input[next] === "]") continue;
+   if (next >= input.length || input[next] === "}" || input[next] === "]") continue;
   }
   output += character;
  }
@@ -245,7 +245,7 @@ function repairJsonStructure(input) {
   const character=candidate[index];
   if(inString) {
    if(escaped) escaped=false;
-   else if(character==="\\\\") escaped=true;
+   else if(character==="\\") escaped=true;
    else if(character==='"') inString=false;
    continue;
   }
@@ -258,7 +258,7 @@ function repairJsonStructure(input) {
  }
  if(inString||!stack.length) return candidate;
  const last=candidate.trimEnd().slice(-1);
- if(!last||/[\\[:,{]/.test(last)) return "";
+ if(!last||last===":"||last===","||last==="["||last==="{") return "";
  return candidate+stack.reverse().map(open=>open==="{"?"}":"]").join("");
 }
 
