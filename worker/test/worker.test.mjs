@@ -508,7 +508,7 @@ test("empty or incomplete model output becomes a bounded evidence gap instead of
   const empty = parseResult("");
   const incomplete = parseResult('{"status":"reviewed"');
   assert.equal(empty.status, "invalid_response");
-  assert.equal(incomplete.status, "invalid_json");
+  assert.equal(incomplete.status, "needs_evidence");
   assert.equal(empty.findings.length, 0);
   assert.equal(incomplete.recommendations.length, 0);
   assert.equal(empty.requires_human_approval, true);
