@@ -185,6 +185,34 @@ test("parser extracts a balanced JSON object from surrounding text and ignores b
  assert.deepEqual(result.findings,["brace } inside text"]);
 });
 
+test("one bounded structural repair closes complete JSON containers and marks the result",()=>{
+ const raw='{"status":"reviewed","findings":["verified"],"recommendations":[],"evidence_gaps":[]}';
+ const truncated=raw.slice(0,-1);
+ const result=parseResult(truncated);
+ assert.equal(result.status,"reviewed");
+ assert.equal(result.json_repaired,true);
+ assert.deepEqual(result.findings,["verified"]);
+});
+
+test("bounded repair preserves partial schema as needs_evidence",()=>{
+ const result=parseResult('{"status":"reviewed"');
+ assert.equal(result.status,"needs_evidence");
+ assert.equal(result.partial_schema,true);
+ assert.equal(result.json_repaired,true);
+});
+
+test("bounded repair refuses an unfinished string or incomplete value",()=>{
+ const unfinished=parseResult('{"status":"reviewed","findings":["unfinished');
+ assert.equal(unfinished.status,"invalid_json");
+ const missingValue=parseResult('{"status":');
+ assert.equal(missingValue.status,"invalid_json");
+});
+
+test("bounded repair refuses mismatched containers",()=>{
+ const result=parseResult('{"status":"reviewed","findings":[]]');
+ assert.equal(result.status,"invalid_json");
+});
+
 test("truncated model JSON remains invalid and is never partially trusted",()=>{
  const result=parseResult('{"status":"reviewed","findings":["unfinished');
  assert.equal(result.status,"invalid_json");
