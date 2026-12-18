@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / "worker" / "scripts"))
 
 from agent_diagnostics import (
     build_diagnostics, classify_gap, render_markdown, _assert_read_only_meta,
-    _load_source_events,
+    _load_source_events, _load_schema,
 )
 
 
@@ -55,6 +55,26 @@ class WorkerAgentDiagnosticsTests(unittest.TestCase):
         self.assertEqual(data["source_events"]["topic_snapshot"]["count_on_run_date"], 0)
         self.assertEqual(data["source_events"]["control_center_snapshot"]["count_on_run_date"], 1)
         self.assertEqual(data["source_events"]["recommendation_snapshot"]["count_on_run_date"], 0)
+
+    def test_d1_schema_query_reads_only_expected_table_names(self):
+        with patch("agent_diagnostics._query", return_value=[{"name": "agent_runs"}, {"name": "events"}]) as query:
+            rows = _load_schema("account", "database", "token")
+        self.assertEqual(rows, [{"name": "agent_runs"}, {"name": "events"}])
+        sql = query.call_args.args[3]
+        self.assertIn("SELECT name FROM sqlite_master", sql)
+        self.assertNotIn("INSERT", sql.upper())
+        self.assertEqual(query.call_args.args[4], ["table", "events", "agent_runs", "control_core_runs", "control_core_memory"])
+
+    def test_d1_schema_status_is_verified_only_when_all_required_tables_exist(self):
+        expected = [{"name": name} for name in ("events", "agent_runs", "control_core_runs", "control_core_memory")]
+        complete = build_diagnostics("2026-12-18", None, None, None, [], schema_rows=expected)
+        self.assertEqual(complete["d1_schema"]["status"], "verified")
+        self.assertEqual(complete["d1_schema"]["present_table_count"], 4)
+        incomplete = build_diagnostics("2026-12-18", None, None, None, [], schema_rows=expected[:-1])
+        self.assertEqual(incomplete["d1_schema"]["status"], "incomplete")
+        self.assertEqual(incomplete["d1_schema"]["missing_tables"], ["control_core_memory"])
+        unknown = build_diagnostics("2026-12-18", None, None, None, [])
+        self.assertEqual(unknown["d1_schema"]["status"], "unknown")
 
     def test_d1_query_requires_explicit_zero_write_metadata(self):
         self.assertIsNone(_assert_read_only_meta({"rows_written": 0}))
