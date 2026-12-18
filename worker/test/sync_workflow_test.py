@@ -29,6 +29,9 @@ class SyncWorkflowRoutingTests(unittest.TestCase):
         )
 
     def test_dynamic_schedule_run_name_is_normalized_for_event_builder(self):
+        self.assertIn("run-name:", self.workflow)
+        self.assertIn("github.event.workflow_run.workflow_id == 418322987 && 'Pet traffic daily automation suite'", self.workflow)
+        self.assertIn("github.event_name == 'pull_request' && format('Validate snapshot sync PR #{0}', github.event.pull_request.number)", self.workflow)
         expected = (
             "github.event.workflow_run.workflow_id == "
             f"{DAILY_SUITE_WORKFLOW_ID} && 'Pet traffic daily automation suite'"
@@ -59,6 +62,16 @@ class SyncWorkflowRoutingTests(unittest.TestCase):
             self.workflow,
         )
 
+
+
+    def test_control_center_owner_bridge_sync_is_tied_to_scheduled_d1_source(self):
+        self.assertIn("github.event.workflow_run.id", self.workflow)
+        self.assertIn('String(comment.body || "").trim() === "/pettraffic-run-control-center"', self.workflow)
+        self.assertIn('daily.event === "schedule"', self.workflow)
+        self.assertIn('dailySync.event === "workflow_run"', self.workflow)
+        self.assertIn("validDailySyncJob", self.workflow)
+        self.assertIn('job.name === "sync" && job.conclusion === "success"', self.workflow)
+        self.assertIn('"Sync Pet traffic daily automation suite snapshot #" + dailyRunId', self.workflow)
 
 if __name__ == "__main__":
     unittest.main()

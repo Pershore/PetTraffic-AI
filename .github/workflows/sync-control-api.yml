@@ -1,5 +1,5 @@
 name: Sync PetTraffic snapshots to central API
-run-name: "${{ github.event_name == 'workflow_dispatch' && format('Sync {0} snapshot #{1}', inputs.source_kind == 'control_center' && 'control-center' || 'daily-suite', inputs.source_run_id) || 'Sync PetTraffic snapshots to central API' }}"
+run-name: "${{ github.event_name == 'pull_request' && format('Validate snapshot sync PR #{0}', github.event.pull_request.number) || (github.event_name == 'workflow_dispatch' && format('Sync {0} snapshot #{1}', inputs.source_kind == 'control_center' && 'control-center' || 'daily-suite', inputs.source_run_id) || format('Sync {0} snapshot #{1}', github.event.workflow_run.workflow_id == 418322987 && 'Pet traffic daily automation suite' || github.event.workflow_run.name, github.event.workflow_run.id)) }}"
 
 on:
   workflow_run:
@@ -161,28 +161,56 @@ jobs:
               const comment = commentResponse.data;
               const daily = dailyResponse.data;
               const dailySync = dailySyncResponse.data;
+              const { data: dailySyncJobsResponse } = await github.rest.actions.listJobsForWorkflowRun({
+                owner, repo, run_id: dailySyncRunId, per_page: 100
+              });
+              const validDailySyncJob = dailySyncJobsResponse.jobs.some(job =>
+                job.name === "sync" && job.conclusion === "success"
+              );
               const issueNumber = Number(String(comment.issue_url || "").match(/\/issues\/(\d+)$/)?.[1] || 0);
-              const marker = "Owner-approved fallback | bridge=" + ownerBridgeRunId + " | comment=" + ownerBridgeCommentId;
               const validBridge = isVerifiedOwnerBridge(bridge);
-              const validComment = issueNumber === 145 &&
+              const validCommentBase = issueNumber === 145 && comment.user?.login === "Pershore";
+              const marker = "Owner-approved fallback | bridge=" + ownerBridgeRunId + " | comment=" + ownerBridgeCommentId;
+
+              const validDailyFallback = validCommentBase &&
                 String(comment.body || "").trim() === "/pettraffic-run-daily-suite" &&
-                comment.user?.login === "Pershore";
-              const validDaily = daily.workflow_id === 418322987 && daily.head_branch === "main" &&
+                daily.workflow_id === 418322987 && daily.head_branch === "main" &&
                 daily.event === "workflow_dispatch" && daily.status === "completed" &&
                 daily.conclusion === "success" && daily.display_title === marker &&
                 ["Pershore", "github-actions[bot]"].includes(daily.actor?.login);
-              const validDailySync = dailySync.workflow_id === 416372705 &&
+              const validDailyFallbackSync = dailySync.workflow_id === 416372705 &&
                 dailySync.head_branch === "main" && dailySync.event === "workflow_dispatch" &&
                 dailySync.status === "completed" && dailySync.conclusion === "success" &&
                 dailySync.display_title === "Sync daily-suite snapshot #" + dailyRunId;
-              const ordered = timestamp(comment.created_at) <= timestamp(bridge.created_at) &&
-                timestamp(bridge.created_at) <= timestamp(daily.created_at) &&
-                timestamp(daily.created_at) <= timestamp(dailySync.created_at) &&
-                timestamp(dailySync.created_at) <= timestamp(run.created_at);
+
+              const validControlCenterCatchup = validCommentBase &&
+                String(comment.body || "").trim() === "/pettraffic-run-control-center" &&
+                daily.workflow_id === 418322987 && daily.head_branch === "main" &&
+                daily.event === "schedule" && daily.status === "completed" &&
+                daily.conclusion === "success" &&
+                dailySync.workflow_id === 416372705 && dailySync.head_branch === "main" &&
+                dailySync.event === "workflow_run" && dailySync.status === "completed" &&
+                dailySync.conclusion === "success" &&
+                dailySync.display_title === "Sync Pet traffic daily automation suite snapshot #" + dailyRunId;
+
+              const commentAt = timestamp(comment.created_at);
+              const bridgeAt = timestamp(bridge.created_at);
+              const dailyAt = timestamp(daily.created_at);
+              const dailySyncAt = timestamp(dailySync.created_at);
+              const controlAt = timestamp(run.created_at);
+              const validSequence = validDailyFallback
+                ? commentAt <= bridgeAt && bridgeAt <= dailyAt &&
+                  dailyAt <= dailySyncAt && dailySyncAt <= controlAt
+                : validControlCenterCatchup
+                  ? dailyAt <= dailySyncAt && dailySyncAt <= commentAt &&
+                    commentAt <= bridgeAt && bridgeAt <= controlAt
+                  : false;
               const sameDay = [comment.created_at, bridge.created_at, daily.created_at,
                 dailySync.created_at, run.created_at].every(value => day(value) === day(run.created_at));
-              if (!validBridge || !validComment || !validDaily || !validDailySync || !ordered || !sameDay) {
-                core.setFailed("Control Center fallback failed owner comment, bridge, daily-suite, sync, or same-day sequence verification.");
+              if (!validBridge || !(validDailyFallback || validControlCenterCatchup) ||
+                  !(validDailyFallbackSync || validControlCenterCatchup) || !validDailySyncJob ||
+                  !validSequence || !sameDay) {
+                core.setFailed("Control Center fallback failed owner command, bridge, daily-suite schedule/fallback, D1 sync, or same-day sequence verification.");
                 return;
               }
               sourceEvent = "owner_bridge_fallback";
