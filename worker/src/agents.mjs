@@ -264,7 +264,7 @@ function repairJsonStructure(input) {
 
 export function parseResult(raw) {
  if(typeof raw!=="string"||!raw.trim()) return invalidResult("invalid_response","Model returned no text output; this specialist result was not used.");
- const cleaned=raw.trim().replace(/^\\x60{3}(?:json)?\\s*/i,"").replace(/\\s*\\x60{3}$/i,"");
+ const cleaned=raw.trim().replace(/^\x60{3}(?:json)?\s*/i,"").replace(/\s*\x60{3}$/i,"");
  const extracted=extractFirstJsonObject(cleaned);
  const candidate=extracted||cleaned;
  let value;
