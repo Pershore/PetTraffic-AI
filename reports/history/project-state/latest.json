@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
   "project": "PetTraffic AI",
-  "generated_at": "2026-12-17T12:53:18.737507+00:00",
-  "run_id": "50057374192",
+  "generated_at": "2026-12-18T10:24:11.911310+00:00",
+  "run_id": "50275548477",
   "source_commit": "71c76328f52e39526525eb5398a5d48164005ee2",
   "overall_status": "needs_attention",
   "last_verified_stage": "Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataskaitoje.",
-  "next_action": "Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning). AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 5.",
+  "next_action": "Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas (warning). Suplanuotas ciklas nuo 2026-12-18 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-17T12:52:14Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
   "verified_processes": [
     {
-      "name": "GA4, temų radaras ir svetainės stebėjimas",
+      "name": "Centrinės API sinchronizavimas",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/50057204317",
-      "created_at": "2026-12-17T12:52:14Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/50275463900",
+      "created_at": "2026-12-18T10:23:30Z"
     },
     {
       "name": "Lighthouse auditas",
@@ -26,8 +26,8 @@
       "name": "Centrinis valdymo centras",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/50055586339",
-      "created_at": "2026-12-17T12:43:20Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/50057374192",
+      "created_at": "2026-12-17T12:53:11Z"
     },
     {
       "name": "Debesijos read-only užduočių vykdytojas",
@@ -39,33 +39,33 @@
     {
       "name": "Cloudflare Worker + D1",
       "state": "success",
-      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 8 min.",
+      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 4 min.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }
   ],
   "problems": [
     {
-      "name": "AI agentai + control-core atmintis",
+      "name": "GA4, temų radaras ir svetainės stebėjimas",
       "state": "warning",
-      "detail": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 5.",
-      "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
-      "created_at": null
+      "detail": "Suplanuotas ciklas nuo 2026-12-18 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-17T12:52:14Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/50275265888",
+      "created_at": "2026-12-18T10:22:18Z"
     }
   ],
   "pending_checks": [
     {
-      "name": "Centrinės API sinchronizavimas",
-      "state": "running",
-      "detail": "Vyksta (in_progress).",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/50057374171",
-      "created_at": "2026-12-17T12:53:11Z"
+      "name": "AI agentai + control-core atmintis",
+      "state": "waiting",
+      "detail": "Paskutinis AI agentų ciklas dar neįvyko 13:20 Lietuvos laiku lange; laukiama šiandienos suplanuoto ciklo.",
+      "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
+      "created_at": null
     }
   ],
   "ai_agent_memory_check": {
     "name": "AI agentai + control-core atmintis",
-    "state": "warning",
-    "detail": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 5.",
+    "state": "waiting",
+    "detail": "Paskutinis AI agentų ciklas dar neįvyko 13:20 Lietuvos laiku lange; laukiama šiandienos suplanuoto ciklo.",
     "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
     "created_at": null
   },
