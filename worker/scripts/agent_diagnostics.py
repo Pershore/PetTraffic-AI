@@ -66,7 +66,7 @@ def _safe_error(value: object) -> str | None:
     return re.sub(r"[^A-Za-z0-9_.-]", "_", str(value))[:80] if value is not None else None
 
 
-def build_diagnostics(run_date, agent_run, control_run, memory_row, event_rows, generated_at=None):
+def build_diagnostics(run_date, agent_run, control_run, memory_row, event_rows, generated_at=None, schema_rows=None):
     """Build a safe summary. Raw model output, prompts, findings and source text are excluded."""
     report = _object(agent_run.get("report_json")) if agent_run else None
     specialists = report.get("specialists") if isinstance(report, dict) else {}
@@ -122,8 +122,21 @@ def build_diagnostics(run_date, agent_run, control_run, memory_row, event_rows, 
     data_quality = report.get("data_quality") if isinstance(report, dict) else {}
     if not isinstance(data_quality, dict):
         data_quality = {}
+    expected_tables = ("events", "agent_runs", "control_core_runs", "control_core_memory")
+    present_tables = sorted({
+        str(row.get("name")) for row in (schema_rows or [])
+        if isinstance(row, dict) and row.get("name") in expected_tables
+    })
+    missing_tables = [name for name in expected_tables if name not in present_tables]
+    d1_schema = {
+        "status": "unknown" if schema_rows is None else ("verified" if not missing_tables else "incomplete"),
+        "expected_table_count": len(expected_tables),
+        "present_table_count": len(present_tables),
+        "missing_tables": missing_tables,
+    }
     return {
         "schema_version": 1,
+        "d1_schema": d1_schema,
         "run_date": run_date,
         "generated_at": generated_at or datetime.now(timezone.utc).isoformat(),
         "agent_run": {
@@ -174,6 +187,8 @@ def render_markdown(data):
     lines = [
         "# Pet traffic – Worker AI read-only diagnostics",
         "",
+        f"- D1 schema: {data['d1_schema']['status']} ({data['d1_schema']['present_table_count']}/{data['d1_schema']['expected_table_count']} required tables)",
+        f"- Missing D1 tables: {', '.join(data['d1_schema']['missing_tables']) or 'none'}",
         f"- Run date: {data['run_date']}",
         f"- Generated: {data['generated_at']}",
         f"- Worker run: {data['agent_run']['status']}; AI calls: {data['agent_run']['ai_calls']}; error: {data['agent_run']['error_code'] or 'none'}",
@@ -260,6 +275,15 @@ def _query(account, database, token, sql, params):
     return rows if isinstance(rows, list) else []
 
 
+def _load_schema(account, database, token):
+    """Read only the names of the four tables required by the AI/control-core path."""
+    return _query(
+        account, database, token,
+        "SELECT name FROM sqlite_master WHERE type = ? AND name IN (?, ?, ?, ?) ORDER BY name",
+        ["table", "events", "agent_runs", "control_core_runs", "control_core_memory"],
+    )
+
+
 def _load_source_events(account, database, token, run_date):
     """Read a bounded set per event kind for the exact Vilnius calendar day.
 
@@ -309,11 +333,12 @@ def main():
     memory = _query(account, database, token,
         "SELECT memory_key, value_json, updated_at FROM control_core_memory WHERE memory_key = 'latest_control_decision' LIMIT 1",
         [])
+    schema_rows = _load_schema(account, database, token)
     events = _load_source_events(account, database, token, run_date)
 
     result = build_diagnostics(
         run_date, agent[0] if agent else None, core[0] if core else None,
-        memory[0] if memory else None, events,
+        memory[0] if memory else None, events, schema_rows=schema_rows,
     )
     report_dir = Path("reports")
     report_dir.mkdir(parents=True, exist_ok=True)
@@ -321,7 +346,7 @@ def main():
         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     (report_dir / "worker-agent-diagnostics.md").write_text(render_markdown(result), encoding="utf-8")
-    print(f"Read-only Worker AI diagnostics generated for {run_date}; rows_written=0 for all seven SELECT queries.")
+    print(f"Read-only Worker AI diagnostics generated for {run_date}; rows_written=0 for all eight SELECT queries.")
     return 0
 
 
