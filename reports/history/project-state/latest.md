@@ -51,3 +51,13 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-18 post-cycle read-only diagnostics (14:54 LT)
+
+- **Daily-suite schedule PATIKRINTA:** run #50295861409, `event=schedule`, success; gate, topic-radar, analytics, live-check visi success. Topic job 11 s, analytics 34 s, live-check 17 s (job log intervals; lygiagretūs job'ai). Control Center #50296036308 success (24 s job), snapshot sync #50296036637 success (9 s), read-only diagnostics #50296185862 success (7 s). Šie laikai nėra viso workflow wall-clock matavimai; greičio pagerėjimas nepretenduojamas.
+- **Worker AI PATIKRINTA:** `run_date=2026-12-18`, `started_at=2026-12-18T11:20:25.426Z` (po 13:20 LT), `status=completed`, `ai_calls=5`, `error_code=null`, `report_json_status=valid_object`; D1 memory present, atnaujinta 11:20:33.492Z. Control Core `needs_evidence`, 6 evidence gaps, 1 recommendation; `recovery_confirmed=false`.
+- **content-review JSON NEVEIKIA:** specialist status `invalid_json`, code `model_output_malformed_json`; problema patvirtinta kaip pasikartojanti. Analytics `needs_evidence/analytics_data_missing`; topics reviewed su `search_volume_not_available`; technical-seo `needs_evidence/other`. Raw model output nerinktas.
+- **Worker / D1:** Control Center nurodo Worker API/D1 success ir heartbeat prieš 3 min. Atskiro D1 schema status lauko artefaktuose nėra – schema NEPATVIRTINTA.
+- **Bridge:** read-only diagnostics komanda #7840972397; workflow #50296185862 success, artefaktas #17227310803. Issue #145 paliekamas open.
+- **Kitas veiksmas:** D1 schema read-only patvirtinimas; content-review JSON parser/one-shot repair projektavimas su partial-result preservation. Jokio kodo, production, Worker/D1 write, DNS, secrets, ARO Vet ar viešo turinio pakeitimo.
