@@ -61,3 +61,12 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - **Worker / D1:** Control Center nurodo Worker API/D1 success ir heartbeat prieš 3 min. Atskiro D1 schema status lauko artefaktuose nėra – schema NEPATVIRTINTA.
 - **Bridge:** read-only diagnostics komanda #7840972397; workflow #50296185862 success, artefaktas #17227310803. Issue #145 paliekamas open.
 - **Kitas veiksmas:** D1 schema read-only patvirtinimas; content-review JSON parser/one-shot repair projektavimas su partial-result preservation. Jokio kodo, production, Worker/D1 write, DNS, secrets, ARO Vet ar viešo turinio pakeitimo.
+
+
+## 2026-12-18 issue #145 taisymo būsena (vėlyvas atnaujinimas)
+
+- **Būsena: REIKIA DĖMESIO / issue #145 OPEN.** Naujausias read-only Worker diagnostikos artefaktas #17228231994 iš run #50299670658 patvirtino šiandienos ciklą: `run_date=2026-12-18`, `started_at=2026-12-18T11:20:25.426Z` (13:20:25 LT), `status=completed`, `ai_calls=5`, `error_code=null`, D1 memory present. Content-review vis dar `invalid_json/model_output_malformed_json`; Control Core `needs_evidence`, 6 evidence gaps, 1 recommendation; `recovery_confirmed=false`.
+- **PARUOŠTA / CI PATIKRINTA – PR #360:** bounded deterministic JSON repair, no additional AI call; PR DRAFT/open. CI #50384284170 success (96/96 Worker Node tests, Cloudflare validation success, deploy skipped), site-check #50384284204 success, snapshot-sync #50384284263 success.
+- **PARUOŠTA / CI PATIKRINTA – PR #361:** read-only D1 schema check for `events`, `agent_runs`, `control_core_runs`, `control_core_memory`; PR DRAFT/open. CI #50384478056 success (92 Node tests, 29 Python tests, Cloudflare validation success, deploy skipped), site-check #50384478104 success, snapshot-sync #50384479060 success. Live D1 schema status LAUKIA actual read-only execution after owner-approved merge.
+- Issue #145 komentaras #7852817884 atnaujintas. **Nė vienas PR nejungtas; production Worker/D1 nekeisti.**
+- **Kitas veiksmas:** owner-approved merge of PR #360 and #361; then read-only D1 schema/AI diagnostics after next scheduled cycle. Issue #145 remains open until content-review is valid, evidence gaps/recovery state are clear, schema is verified and `recovery_confirmed=true`.
