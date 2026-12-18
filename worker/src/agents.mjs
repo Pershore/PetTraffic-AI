@@ -199,7 +199,7 @@ function removeTrailingCommasOutsideStrings(input) {
   if (character === ",") {
    let next = index + 1;
    while (next < input.length && /\s/.test(input[next])) next++;
-   if (input[next] === "}" || input[next] === "]") continue;
+   if (next >= input.length || input[next] === "}" || input[next] === "]") continue;
   }
   output += character;
  }
@@ -234,35 +234,58 @@ function extractFirstJsonObject(input) {
  return "";
 }
 
+function repairJsonStructure(input) {
+ // One deterministic repair only: remove trailing commas, then close containers
+ // that are structurally open after a complete token. Never guess an unfinished string/value.
+ let candidate=removeTrailingCommasOutsideStrings(input);
+ const stack=[];
+ let inString=false;
+ let escaped=false;
+ for(let index=0;index<candidate.length;index++) {
+  const character=candidate[index];
+  if(inString) {
+   if(escaped) escaped=false;
+   else if(character==="\\") escaped=true;
+   else if(character==='"') inString=false;
+   continue;
+  }
+  if(character==='"') { inString=true; continue; }
+  if(character==="{"||character==="[") stack.push(character);
+  else if(character==="}"||character==="]") {
+   const expected=character==="}"?"{":"[";
+   if(stack.pop()!==expected) return "";
+  }
+ }
+ if(inString||!stack.length) return candidate;
+ const last=candidate.trimEnd().slice(-1);
+ if(!last||last===":"||last===","||last==="["||last==="{") return "";
+ return candidate+stack.reverse().map(open=>open==="{"?"}":"]").join("");
+}
+
 export function parseResult(raw) {
  if(typeof raw!=="string"||!raw.trim()) return invalidResult("invalid_response","Model returned no text output; this specialist result was not used.");
  const cleaned=raw.trim().replace(/^\x60{3}(?:json)?\s*/i,"").replace(/\s*\x60{3}$/i,"");
  const extracted=extractFirstJsonObject(cleaned);
- const candidates=[cleaned];
- if(extracted && extracted!==cleaned) candidates.push(extracted);
+ const candidate=extracted||cleaned;
  let value;
- let parsed=false;
- for(const candidate of candidates) {
-  try {
-   value=JSON.parse(candidate);
-   parsed=true;
-   break;
-  } catch {
-   try {
-    const repaired=removeTrailingCommasOutsideStrings(candidate);
-    if(repaired!==candidate) {
-     value=JSON.parse(repaired);
-     parsed=true;
-     break;
-    }
-   } catch {}
+ let jsonRepaired=false;
+ try {
+  value=JSON.parse(candidate);
+ } catch {
+  // At most one local, deterministic repair; no extra Workers AI call is made.
+  const repaired=repairJsonStructure(candidate);
+  if(!repaired||repaired===candidate) {
+   const message=extracted
+    ? "Model response was not valid JSON; this specialist result was not used."
+    : "Model response was incomplete JSON; this specialist result was not used.";
+   return invalidResult("invalid_json",message);
   }
- }
- if(!parsed) {
-  const message=extracted
-   ? "Model response was not valid JSON; this specialist result was not used."
-   : "Model response was incomplete JSON; this specialist result was not used.";
-  return invalidResult("invalid_json",message);
+  try {
+   value=JSON.parse(repaired);
+   jsonRepaired=true;
+  } catch {
+   return invalidResult("invalid_json","Model response remained invalid after one bounded JSON repair; this specialist result was not used.");
+  }
  }
  if(!value||typeof value!=="object"||Array.isArray(value)) return invalidResult("invalid_json","Model response did not match the expected JSON object.");
  const required=["status","findings","recommendations","evidence_gaps"];
@@ -278,7 +301,7 @@ export function parseResult(raw) {
    : [];
   const gap="Model JSON schema incomplete; missing or invalid required fields: "+schemaIssues.join(", ")+". Result marked needs_evidence.";
   return {status:"needs_evidence",findings:safeStrings("findings"),recommendations:safeStrings("recommendations"),
-   evidence_gaps:[gap,...safeStrings("evidence_gaps")].slice(0,2),partial_schema:true,requires_human_approval:true};
+   evidence_gaps:[gap,...safeStrings("evidence_gaps")].slice(0,2),partial_schema:true,json_repaired:jsonRepaired,requires_human_approval:true};
  }
  const rawStatus=value.status.trim().toLowerCase().replace(/[\s-]+/g,"_");
  const statusAliases={reviewed:"reviewed",ok:"reviewed",complete:"reviewed",completed:"reviewed",needs_evidence:"needs_evidence",no_data:"needs_evidence",error:"needs_evidence",monitor:"needs_evidence"};
@@ -287,7 +310,7 @@ export function parseResult(raw) {
  const evidence_gaps=strings("evidence_gaps");
  if(!statusAliases[rawStatus]) evidence_gaps.unshift("Model returned an unsupported status; normalized to needs_evidence.");
  if(status==="needs_evidence"&&evidence_gaps.length===0) evidence_gaps.push("Specialist needs additional evidence; no specific gap was returned.");
- return {status,findings:strings("findings"),recommendations:strings("recommendations"),evidence_gaps:evidence_gaps.slice(0,2),requires_human_approval:true};
+ return {status,findings:strings("findings"),recommendations:strings("recommendations"),evidence_gaps:evidence_gaps.slice(0,2),json_repaired:jsonRepaired,requires_human_approval:true};
 }
 function isUsableModelResult(result) {
  return Boolean(result && typeof result.status==="string" &&

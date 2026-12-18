@@ -125,8 +125,9 @@ test("owner-bridge fallback without owner identity or bridge IDs is rejected", (
 
 test("incomplete model JSON is converted to a bounded evidence gap",()=>{
  const result=parseResult('{"status":"reviewed"');
- assert.equal(result.status,"invalid_json");
- assert.match(result.evidence_gaps[0],/incomplete JSON/);
+ assert.equal(result.status,"needs_evidence");
+ assert.equal(result.partial_schema,true);
+ assert.equal(result.json_repaired,true);
  assert.equal(result.requires_human_approval,true);
 });
 
@@ -185,6 +186,34 @@ test("parser extracts a balanced JSON object from surrounding text and ignores b
  assert.deepEqual(result.findings,["brace } inside text"]);
 });
 
+test("one bounded structural repair closes complete JSON containers and marks the result",()=>{
+ const raw='{"status":"reviewed","findings":["verified"],"recommendations":[],"evidence_gaps":[]}';
+ const truncated=raw.slice(0,-1);
+ const result=parseResult(truncated);
+ assert.equal(result.status,"reviewed");
+ assert.equal(result.json_repaired,true);
+ assert.deepEqual(result.findings,["verified"]);
+});
+
+test("bounded repair preserves partial schema as needs_evidence",()=>{
+ const result=parseResult('{"status":"reviewed"');
+ assert.equal(result.status,"needs_evidence");
+ assert.equal(result.partial_schema,true);
+ assert.equal(result.json_repaired,true);
+});
+
+test("bounded repair refuses an unfinished string or incomplete value",()=>{
+ const unfinished=parseResult('{"status":"reviewed","findings":["unfinished');
+ assert.equal(unfinished.status,"invalid_json");
+ const missingValue=parseResult('{"status":');
+ assert.equal(missingValue.status,"invalid_json");
+});
+
+test("bounded repair refuses mismatched containers",()=>{
+ const result=parseResult('{"status":"reviewed","findings":[]]');
+ assert.equal(result.status,"invalid_json");
+});
+
 test("truncated model JSON remains invalid and is never partially trusted",()=>{
  const result=parseResult('{"status":"reviewed","findings":["unfinished');
  assert.equal(result.status,"invalid_json");
@@ -221,7 +250,7 @@ test("model output is bounded to one short item per array",()=>{
 
 test("invalid specialist output is retained as an evidence gap and does not stop the daily cycle",async()=>{
  const valid=JSON.stringify({status:"reviewed",findings:[],recommendations:[],evidence_gaps:[]});
- const{env,state}=mockEnv({modelResponses:[valid,valid,valid,'{"status":"reviewed"',valid]});
+ const{env,state}=mockEnv({modelResponses:[valid,valid,valid,'{"status":"reviewed","findings":["unfinished',valid]});
  const result=await runAgentOrchestration(env);
  assert.equal(result.completed,true);
  assert.equal(state.aiCalls,5);
@@ -236,7 +265,7 @@ test("invalid specialist output is retained as an evidence gap and does not stop
 
 test("invalid coordinator output uses deterministic read-only aggregation",async()=>{
  const valid=JSON.stringify({status:"reviewed",findings:["Patikrintas faktas"],recommendations:["Peržiūrėti įrodymus"],evidence_gaps:[]});
- const{env,state}=mockEnv({modelResponses:[valid,valid,valid,valid,'{"status":"reviewed"']});
+ const{env,state}=mockEnv({modelResponses:[valid,valid,valid,valid,'{"status":"reviewed","findings":["unfinished']});
  const result=await runAgentOrchestration(env);
  assert.equal(result.completed,true);
  assert.equal(state.aiCalls,5);
@@ -248,7 +277,7 @@ test("invalid coordinator output uses deterministic read-only aggregation",async
 });
 
 test("repeated invalid model outputs use deterministic fallback and persist evidence-aware memory",async()=>{
- const{env,state}=mockEnv({modelResponse:'{"status":"reviewed"'});
+ const{env,state}=mockEnv({modelResponse:'{"status":"reviewed","findings":["unfinished'});
  const result=await runAgentOrchestration(env);
  assert.equal(result.completed,true);
  assert.equal(result.ai_calls,4,"return the actual reserved call count when coordinator is skipped");
