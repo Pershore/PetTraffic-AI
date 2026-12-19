@@ -16,6 +16,19 @@ Paskirtis: fiksuoti atliktus darbus, jų trukmę, patikrinimus ir sprendimus, ka
 
 ## Darbo įrašai
 
+### 2026-12-09 – gyvos svetainės patikra ir privatumo tekstų neatitiktis
+
+- Privalomas startas PATIKRINTA: perskaityti AGENTS.md, SESSION_START.md, PROJECT_MEMORY.md, reports/work-log/README.md, naujausią 2026-12-08 handover ir automation-history project-state/latest.md.
+- Main HEAD patikros pradžioje: c1b77b9b573c6feefd8c97edbbe2bfb77d36584f. Atviri PR: #350, #349, #348, #346, #340, #338, #337, #321, #312, #301, #298 ir senesni.
+- Gyva produkcija: homepage, 4 pagrindiniai gidai, about, privacy, robots.txt, sitemap.xml – HTTP 200; neegzistuojantis URL – tikras HTTP 404, noindex. Homepage mobile viewport, Pet traffic brand, favicon, OG metaduomenys ir pagrindinės nuorodos patvirtinti. Pilnas cookie interaction/mobile visual QA ir JSON-LD visų puslapių validacija šiame scrape nepatvirtinta.
+- Aptikta neatitiktis: about.html teigė, kad svetainėje gali būti komercinis turinys / prekių kortelės; privacy.html aprašė komercinių išorinių paspaudimų GA4 sekimą. Tai prieštarauja dabartinei nekomercinei svetainei ir site/assets/site.js faktinei elgsenai (GA4 tik po consent, be komercinių click įvykių).
+- Sukurtas branch fix/public-privacy-policy-no-commercial-copy-20261209; paruošti about/privacy tekstų pataisymai, privatumo politika atnaujinta 2026-12-09 data, pridėtas regresijos testas. PR bus atidarytas atskirai; publikavimas tik po CI ir preview patikros.
+- Daily-suite: 2026-12-09 event=schedule nėra tarp naujausių run'ų; paskutinis tikras schedule #48126602289 (2026-12-08 18:08:22Z) success. Bridge aktyvus; vienas owner command komentaras #7548359477. Bridge #48283795271 in_progress, dispatch guard success, dispatch žingsnis vyksta. Fallback nėra schedule įrodymas.
+- Worker /health: HTTP 200, database/schema connected, heartbeat 200. AI run_date 2026-12-08, completed, 5 calls, error_code null; Control Core needs_evidence / 4 gaps. 2026-12-09 AI ciklas laukia 13:20 LT.
+- Lighthouse paskutinis matomas sėkmingas auditas #48035755561 (2026-12-08, push), 10 HTML/JSON ataskaitų artefaktas; šios dienos naujo audito nereikia. GA4/GSC naujausias reportas dar turi būti peržiūrėtas atskirai.
+- Nekeista main tiesiogiai, Worker/D1 production, DNS, secrets, permissions, billing ar Cloudflare settings; automation-history latest.md/json rankiniu būdu nekeisti.
+
+
 ### 2026-12-08 – schedule catch-up ir viešo komercinio turinio neatitiktis
 
 - Privalomas startas PATIKRINTA: perskaityti AGENTS.md, SESSION_START.md, PROJECT_MEMORY.md, work-log ir automation-history project-state/latest.md.
