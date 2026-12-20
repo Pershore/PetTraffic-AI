@@ -2779,3 +2779,12 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - #369 pirmame CI bandyme vienas regresijos testas klaidingai tikrino dvigubą regex backslash; patikrinus workflow tikrą reikšmę testas pataisytas į viengubą JS regex escape. Pakartotinis CI: snapshot-sync testai 17/17 OK; Worker workflow testai 30/30 OK; site-check success; Cloudflare resource validation success; Cloudflare Pages preview success. Production deploy ir production sync jobs skipped.
 - Abu PR yra OPEN / DRAFT ir mergeable; nė vienas nesujungtas. Jokių produkcinių dispatch, Worker deploy, D1 write/migration, DNS, secrets, Cloudflare config, ARO Vet ar paid services pakeitimų neatlikta.
 - Kitas etapas: atskirai atlikti logikos review #369, ypač owner bridge / schedule timestamp sekos ir vienintelio D1 sync kelio; tada laukti atskiro savininko leidimo merge.
+
+
+### 2026-12-20 – #369 galutinė deduplikacijos peržiūra
+
+- Atnaujintas PR #369 head: c5f71c14fc3265253f1ef4ae9cdc86669d4356f0. Pridėta apsauga: pakartotinis owner bridge gali panaudoti tik sėkmingą savininko workflow_dispatch Control Center ataskaitą; aktyvus / neaiškios kilmės run sustabdo procesą. Esamas tiksliai tam pačiam Control Center source run susietas D1 sync rezultatas pakartotinai naudojamas, nekurdamas naujo įvykio.
+- Worker API papildomai patikrinta: /v1/events deduplikuoja pagal event kind + payload.run_id, grąžina esamą event ID, jei tas pats šaltinis jau įrašytas. Tai suteikia antrą apsaugos sluoksnį nuo pakartotinio snapshot įrašo.
+- Naujausio head CI: 17 snapshot-sync testų OK; 30 Worker workflow testų OK; site-check success; Cloudflare resource validation success; Cloudflare Pages preview success. Production deploy ir production sync skipped. PR #369 lieka DRAFT / OPEN, mergeable.
+- PR #368 taip pat lieka DRAFT / OPEN; raw GitHub mergeability check rodo clean. Jo Worker, snapshot-sync, site-check, Cloudflare validation ir Pages preview patikros sėkmingos; production deploy / sync skipped.
+- Jokio produkcinio workflow dispatch, Worker deploy, D1 write/migration, DNS, secrets, Cloudflare config, ARO Vet ar paid services pakeitimo neatlikta.
