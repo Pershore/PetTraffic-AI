@@ -69,3 +69,11 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - #346: schedule įrodymų vartai naudingi, bet senas patch liečia owner-bridge ir sync-control-api kelią po #363. Reikia švariai atkurti ir įrodyti vieną sync kelią; jokių dispatch / D1 write šio audito metu.
 - #349: typed evidence-gap kodai telpa esamuose JSON payload laukuose; SQL migracijos nematyti. Prieš clean PR tikrinti backward compatibility ir allowlist / privatumo ribas.
 - #346 / #349 liko nepakeisti ir nesujungti. Jokio produkcinio pakeitimo neatlikta.
+
+
+## 2026-12-20 – PR #368 švariai paruoštas, testai sėkmingi
+
+- PR #368: https://github.com/Pershore/PetTraffic-AI/pull/368; branch `feat/typed-ai-evidence-gap-diagnostics-clean-20261220`; bazė `005c3e95f4642a247744dba638f25f1e228b64b5`.
+- Typed evidence-gap kodai pridėti agentų parseriui, Control Core sprendimui / esamam JSON D1 memory payload ir read-only diagnostikai. Nėra SQL schemos migracijos; senas payload be kodų lieka palaikomas; modelio kodai allowlist, laisvas modelio tekstas neišvedamas.
+- Worker testai #50636266646 ir snapshot-sync testai #50636266685 – success; site-check #50636266668 – success; Cloudflare resource validation – success. Production Worker deploy ir production snapshot sync – skipped. Pages preview dar laukia statuso.
+- PR paliktas DRAFT / OPEN; jokių production pakeitimų.
