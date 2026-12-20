@@ -1,8 +1,8 @@
 # PetTraffic AI – paskutinė patikrinta projekto būsena
 
-- Atnaujinta: 2026-12-20T12:00:41.567110+00:00
+- Atnaujinta: 2026-12-20T12:07:38.000000+00:00
 - Būsena: **REIKIA DĖMESIO**
-- GitHub run: 50622282417
+- GitHub run: 50622282417 (post-cycle report; Worker diagnostics #50622382818)
 - Šaltinio commit: 6508dbc0b99ff141fcf45e54a36c1848fece88a7
 
 ## Paskutinis patikrintas etapas
@@ -27,7 +27,7 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 
 ## Laukiančios patikros
 
-- Centrinės API sinchronizavimas: Vyksta (queued).
+- Centrinės API sinchronizavimas: #50622282439 completed success (32 s).
 
 ## AI agentų ir atminties patikra
 
@@ -51,3 +51,14 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-20 14:07 LT – post-cycle patikra
+
+- Daily-suite #50622192524 `event=schedule` success, 47 s; vakar #50484182303 success, 48 s. Reikšmingas greičio pagerėjimas neįrodytas.
+- Site-check #50616985659 success, 23 s; Control Center #50622282417 success, 28 s; sync #50622282439 success, 32 s. Lighthouse paskutinis success #49458378732 (2026-12-15); kitas savaitinis slotas 2026-12-21.
+- Control Center report artifact #17364398346 sukurtas po 13:20 LT. Worker diagnostics #50622382818 / artifact #17364501969 patvirtino run_date=2026-12-20, started_at=13:20:25 LT, completed, 5 AI calls, error_code=null, JSON valid_object, D1 schema 4/4, memory present. Worker /health ir heartbeat reportuoti success.
+- Control Core vis dar needs_evidence: 4 spragos, 1 rekomendacija, recovery_confirmed=false. Analytics no_data (ne nulis); content-review needs_evidence, ne invalid_json. 2026-12-19 ir 2026-12-20 diagnostikos cikluose JSON valid_object, degraded_specialist_count=0, invalid_event_payload_count=0.
+- Po dviejų sync run'ų atlikti du sėkmingi diagnostikos read-only paleidimai #50622348760 (29 s) ir #50622382818 (25 s); tas pats run_date / AI run. Galimas deduplikavimo optimizavimas, bet kodo keitimas atidėtas iki baseline ir regresijos testų.
+- Issue #145 lieka open; Control Center report jau yra, todėl papildomas bridge komentaras nedėtas. Jokių production / Worker / D1 / DNS / secrets / ARO Vet pakeitimų.
+- Būsena: Worker ciklas PATIKRINTA; AI evidence recovery NEPATVIRTINTA; optimizavimo pakeitimai PARUOŠTA kaip kandidatas, PR nėra; aktyvaus darbo ir step laikai NEMATUOTA.
