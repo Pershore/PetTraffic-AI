@@ -2716,3 +2716,11 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Leidimas:** vartotojas aiškiai leido sujungti #363 ir #364, jei testai teisingi. #363 sujungtas po sėkmingo CI. #364 pakeitimo naujas PR #365 bus jungiamas tik po sėkmingo CI ant naujo head; sena #364 šaka palikta atvira iki naujo PR validacijos.
 - **Kitas žingsnis:** sulaukti #365 CI; jei abu run'ai success ir PR mergeable, sujungti #365, uždaryti pasenusį #364, patikrinti main ir atnaujinti abiejų istorijos failų būseną.
 
+### 2026-12-20 – abiejų saugių pataisų sujungimas
+
+- **PR #363 – SUJUNGTA:** `477edc84e1cf7536135fb21661987c628fce1eed`; visi tikslinio PR CI run'ai sėkmingi.
+- **PR #365 – SUJUNGTA:** GA4 `no_data` diagnostikos pataisa; prieš merge head `d5060d296e48ff7b14238fbf853115d927b84e86`. Tikslinio PR CI #50633356090 (site-check) ir #50633356081 (Control Center) abu success. Merge commit / naujas main HEAD `d5c7c704b668efc4f4451e652bc9a82719681a99`.
+- **PR #364 – UŽDARYTAS, NEJUNGTAS:** senoji, išsiskyrusi šaka pakeista #365; jos pakeitimai sujungti per naują šaką nuo naujausio main.
+- **Post-merge – LAUKIA:** main push #50633416522 (Control Center), #50633416521 (site-check), #50633416482 (automatic work log) pradėti 13:49:05Z; paskutinėje patikroje QUEUED. Tikrinti jų galutines būsenas kitame žingsnyje.
+- Jokio production Worker/D1, DNS, secrets, ARO Vet ar viešo turinio pakeitimo neatlikta. PR sujungimai buvo workflow orchestration ir analytics recommendation classification/test pakeitimai.
+
