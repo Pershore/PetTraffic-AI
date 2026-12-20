@@ -28,7 +28,8 @@ class ControlCenterTests(unittest.TestCase):
         with open(".github/workflows/control-center.yml", encoding="utf-8") as stream:
             workflow = stream.read()
         self.assertNotIn("  schedule:", workflow)
-        self.assertIn('"Pet traffic daily automation suite"', workflow)
+        self.assertNotIn('"Pet traffic daily automation suite"', workflow)
+        self.assertIn('"Pet traffic read-only Worker agent diagnostics"', workflow)
         control = next(item for item in WORKFLOWS if item[0] == "control-center.yml")
         self.assertIsNone(control[3])
 
