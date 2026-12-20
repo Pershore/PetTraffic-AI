@@ -1,4 +1,13 @@
-# PetTraffic AI – paskutinė patikrinta projekto būsena
+# Naujausia sesijos būsena – 2026-12-20: du nauji PR paruošti ir CI sėkmingas
+
+- Atnaujinta: 2026-12-20T14:06:00+00:00
+- Main bazė PR'ams: `3a0d153bbe1d6a525a93ddeb83d20abb79914805`.
+- PR #366: https://github.com/Pershore/PetTraffic-AI/pull/366 – about/privacy nekomercinės politikos tekstai + regresijos testas. 176 testai OK; Cloudflare preview deploy success.
+- PR #367: https://github.com/Pershore/PetTraffic-AI/pull/367 – dashboard null / CTR / GA4-GSC būsenų pataisa + regresijos testas. 177 testai OK; Cloudflare preview deploy success.
+- Cloudflare preview adresai: https://fix-public-about-privacy-pol.pettraffic-ai.pages.dev ir https://fix-dashboard-analytics-null.pettraffic-ai.pages.dev. HTTP turinio smoke / vizualinė patikra iš vykdymo aplinkos nepavyko dėl DNS resolution apribojimo; preview deploy statusai sėkmingi.
+- Abu PR palikti OPEN; jokio merge be atskiro aiškaus patvirtinimo. Produkcinė Pages, Worker/D1, DNS, secrets ir analytics nustatymai nepakeisti.
+
+## Ankstesnė patikrinta projekto būsena
 
 - Atnaujinta: 2026-12-20T13:49:34.770745+00:00
 - Būsena: **REIKIA DĖMESIO**
