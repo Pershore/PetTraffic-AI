@@ -52,3 +52,12 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+## 2026-12-20 – PR sujungimo tęsinys
+
+- **PR #363 ATLIKTA:** squash merge į main, SHA `477edc84e1cf7536135fb21661987c628fce1eed`. Prieš merge galvos SHA `112430ba78050caaa48819c170ab503f2865b6ef`; CI #50632779046 sync success, #50632779056 site-check success, #50632779061 Control Center success.
+- **PR #364 NEJUNGTAS:** po #363 squash merge šaka diverged (ahead 2 / behind 2); prievartinio merge nebandyta.
+- **PR #365 PARUOŠTA / LAUKIA CI:** GA4 no_data pakeitimas perkeltas į naują šaką nuo main `6bdfa12c2fbeae778ad2753ff771ccd2fcc621db`; PR https://github.com/Pershore/PetTraffic-AI/pull/365, head `d5060d296e48ff7b14238fbf853115d927b84e86`. CI #50633356090 site-check ir #50633356081 Control Center pradėti 13:48:30Z; paskutinėje patikroje abu QUEUED. Merge tik po abiejų sėkmingo užbaigimo.
+- Vartotojas aiškiai leido merge, jei testai teisingi. #363 sujungtas pagal šią sąlygą; #365 laukia testų. Senasis #364 dar atviras iki naujo PR validacijos.
+- Kitas žingsnis: sulaukti #365 CI, po sėkmės sujungti, uždaryti pasenusį #364 ir patikrinti main.
+
