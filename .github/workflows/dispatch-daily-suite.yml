@@ -405,10 +405,11 @@ jobs:
                 ["workflow_run", "workflow_dispatch", "schedule"].includes(run.event) &&
                 (run.status !== "completed" || run.conclusion === "success")
               );
-              let controlRun = recent && recent.status === "completed" &&
+              let controlRun = recent && recent.event === "workflow_dispatch" &&
+                recent.actor?.login === "Pershore" && recent.status === "completed" &&
                 recent.conclusion === "success" ? recent : null;
               if (recent && !controlRun) {
-                core.notice("A Control Center run is already active; no duplicate report or D1 sync was started: #" +
+                core.notice("A recent Control Center run is active or lacks owner-dispatch provenance; no duplicate report or D1 sync was started: #" +
                   recent.run_number + " " + recent.html_url);
                 return;
               }
