@@ -77,3 +77,11 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - Typed evidence-gap kodai pridėti agentų parseriui, Control Core sprendimui / esamam JSON D1 memory payload ir read-only diagnostikai. Nėra SQL schemos migracijos; senas payload be kodų lieka palaikomas; modelio kodai allowlist, laisvas modelio tekstas neišvedamas.
 - Worker testai #50636266646 ir snapshot-sync testai #50636266685 – success; site-check #50636266668 – success; Cloudflare resource validation – success. Production Worker deploy ir production snapshot sync – skipped. Pages preview dar laukia statuso.
 - PR paliktas DRAFT / OPEN; jokių production pakeitimų.
+
+
+## 2026-12-20 – PR #368 / #369 CI rezultatai
+
+- #368 typed evidence-gap kodų PR: Worker testai, snapshot-sync testai, site-check, Cloudflare resource validation ir Pages preview – success; production deploy / sync – skipped; DRAFT / OPEN.
+- #369 Control Center scheduled evidence gates: 17 snapshot-sync regresijos testų ir 30 Worker workflow testų – OK; site-check, Cloudflare validation ir Pages preview – success. Pirmas bandymas turėjo vieną klaidingą testinį regex escape; testas pataisytas pagal tikrą JS regex ir pakartotinis CI žalias. Production deploy / sync – skipped.
+- #369 išsaugo #363 vieno sinchronizavimo architektūrą: Control Center nėra automatinis workflow_run sync trigeris; tik aiškus savininko komandinis kelias gali sukurti vieną Control Center snapshot sync.
+- Abu PR DRAFT / OPEN, nesujungti. Jokio produkcinio dispatch, Worker deploy, D1 write/migration, DNS, secrets ar Cloudflare config pakeitimo neatlikta.
