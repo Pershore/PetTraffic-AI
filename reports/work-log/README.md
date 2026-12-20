@@ -2752,3 +2752,12 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - Preview URL DNS / turinio smoke patikra iš šios vykdymo aplinkos nepavyko dėl tinklo DNS resolution ribojimo; Cloudflare GitHub check patvirtino sėkmingą preview deploy. Todėl vizualinė / HTTP peržiūra nelaikoma atlikta.
 - Abu PR atviri. Nesu merge'inęs: vartotojo sutikimas tęsti buvo skirtas šių PR parengimui; sujungimui reikalingas atskiras aiškus leidimas. Jokio production Pages publish, Worker/D1, DNS, secrets, analytics settings, ARO Vet ar paid services pakeitimo neatlikta.
 - Kitas saugus etapas: rankiniu būdu atverti abu Cloudflare preview, patikrinti puslapių turinį ir dashboard rodomus duomenis; tada pateikti galutinį merge sprendimą. #346 / #349 liks atskiru vėlesniu etapu.
+
+
+### 2026-12-20 – #346 / #349 auditas po #363
+
+- Patikrintas dabartinis main SHA: `ae0cda561c9a27e5621452e2f450eb8ccb0c8c59`; #363 jau sujungtas.
+- **#346:** siūlo tos pačios Vilniaus dienos suplanuoto Daily-suite ciklo, analytics/topic-radar job'ų ir D1 readback įrodymų vartus. Taip pat keičia owner-bridge ir `sync-control-api.yml` vykdymo seką bei run-name. Kadangi tai persidengia su #363 pašalintu dubliuotu sync keliu, senos šakos tiesiogiai neperkelti. Reikia atkurti siaurą pakeitimą nuo naujausio main ir testais įrodyti vieną sync kelią, teisingą fallback seką bei jokio neautorizuoto dispatch.
+- **#349:** prideda leidžiamų AI evidence-gap kodų sąrašą Worker agentams, Control Core ir read-only diagnostikai. Duomenys įrašomi į esamus JSON laukus; D1 SQL schemos migracijos patch'e nėra. Pirminė peržiūra rodo saugų atgalinį suderinamumą, kai trūkstami kodai normalizuojami į tuščią sąrašą, o nežinomos reikšmės apribojamos allowlist. Prieš naują PR būtina patikrinti senų ataskaitų / memory JSON formatus ir kad diagnozės niekada neišvestų laisvo modelio teksto.
+- Šiame etape PR #346 / #349 nekeisti, nemerginti ir nekurti produkcinių paleidimų. #366 / #367 lieka atviri; jokio produkcinio Pages, Worker, D1, DNS, secrets ar analitikos nustatymų pakeitimo.
+- Kitas saugus veiksmas: paruošti #349 kaip atskirą clean PR nuo dabartinio main, atlikti Worker + Python diagnostikos testus; po to atskirai perprojektuoti #346 pagal #363.
