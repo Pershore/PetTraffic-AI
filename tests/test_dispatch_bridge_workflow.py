@@ -188,6 +188,11 @@ class DispatchBridgeWorkflowTests(unittest.TestCase):
             "daily_suite_sync_run_id: String(dailySync.id)",
             '"Control Center D1 snapshot sync"',
             'job.name === "sync" && job.conclusion === "success"',
+            'recent.status === "completed"',
+            'recent.conclusion === "success"',
+            'run.actor?.login === "Pershore"',
+            'Existing Control Center D1 snapshot sync',
+            'never create a duplicate D1 event',
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, control_block)
