@@ -2770,3 +2770,12 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - Saugumas: modelio kodai tikrinami pagal allowlist; nežinomi kodai normalizuojami; diagnostikoje modelio laisvas tekstas nerodomas; seni JSON įrašai be naujo lauko išlieka suderinami.
 - CI: Worker test run #50636266646 success; snapshot sync test run #50636266685 success; site-check run #50636266668 success; Cloudflare resource validation success. Worker production deploy ir snapshot production sync jobs skipped. Cloudflare Pages preview check dar pending paskutinės patikros metu.
 - PR #368 paliktas DRAFT / OPEN; nemergintas. Jokio produkcinio Worker deploy, D1 write/migration, Cloudflare konfigūracijos, DNS, secrets, viešo turinio, ARO Vet ar mokamų paslaugų pakeitimo neatlikta.
+
+
+### 2026-12-20 – #368 ir #369 galutinė CI patikra
+
+- **PR #368** https://github.com/Pershore/PetTraffic-AI/pull/368: Worker agentų parserio / Control Core / read-only diagnostikos typed evidence-gap kodai. Worker testai, snapshot-sync testai, site-check, Cloudflare resource validation ir Cloudflare Pages preview – success. Production Worker deploy ir D1 sync – skipped. PR lieka DRAFT / OPEN.
+- **PR #369** https://github.com/Pershore/PetTraffic-AI/pull/369: owner-authorized Control Center catch-up dabar reikalauja tos pačios Vilniaus dienos sėkmingo scheduled Daily-suite, analytics + topic-radar job'ų, tikslaus workflow_run D1 sync ir sėkmingo readback; po to laukia Control Center ataskaitos ir paleidžia vieną aiškiai autorizuotą Control Center snapshot sync. #363 architektūra išsaugota – Control Center nepridėtas kaip automatinis workflow_run sync trigeris.
+- #369 pirmame CI bandyme vienas regresijos testas klaidingai tikrino dvigubą regex backslash; patikrinus workflow tikrą reikšmę testas pataisytas į viengubą JS regex escape. Pakartotinis CI: snapshot-sync testai 17/17 OK; Worker workflow testai 30/30 OK; site-check success; Cloudflare resource validation success; Cloudflare Pages preview success. Production deploy ir production sync jobs skipped.
+- Abu PR yra OPEN / DRAFT ir mergeable; nė vienas nesujungtas. Jokių produkcinių dispatch, Worker deploy, D1 write/migration, DNS, secrets, Cloudflare config, ARO Vet ar paid services pakeitimų neatlikta.
+- Kitas etapas: atskirai atlikti logikos review #369, ypač owner bridge / schedule timestamp sekos ir vienintelio D1 sync kelio; tada laukti atskiro savininko leidimo merge.
