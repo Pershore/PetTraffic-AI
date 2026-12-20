@@ -62,3 +62,15 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - Po dviejų sync run'ų atlikti du sėkmingi diagnostikos read-only paleidimai #50622348760 (29 s) ir #50622382818 (25 s); tas pats run_date / AI run. Galimas deduplikavimo optimizavimas, bet kodo keitimas atidėtas iki baseline ir regresijos testų.
 - Issue #145 lieka open; Control Center report jau yra, todėl papildomas bridge komentaras nedėtas. Jokių production / Worker / D1 / DNS / secrets / ARO Vet pakeitimų.
 - Būsena: Worker ciklas PATIKRINTA; AI evidence recovery NEPATVIRTINTA; optimizavimo pakeitimai PARUOŠTA kaip kandidatas, PR nėra; aktyvaus darbo ir step laikai NEMATUOTA.
+
+## 2026-12-20 – papildomas taisymų ciklas
+
+- Main HEAD patikrintas: `ce8c90bcdbf7b092b61da956378a4e21b8dccaae`. Atvirų PR: 21 (19 ankstesni, #363 ir #364 nauji); main pakeitimų ar merge šiame cikle nėra.
+- Dubliavimo priežastis patvirtinta: po Daily-suite #50622192524 sėkmingo schedule, Control Center #50622282417 ir sync #50622282439 startavo lygiagrečiai; Control Center completion sukėlė antrą sync #50622340671 ir antrą diagnostiką #50622382818. Pirmoji diagnostika #50622348760. Run trukmės: Daily-suite 47 s; Control Center 28 s; sync #50622282439 32 s; sync #50622340671 21 s; diagnostikos 29 s ir 25 s.
+- **PARUOŠTA / CI PATIKRINTA:** PR #363 https://github.com/Pershore/PetTraffic-AI/pull/363 – automatinis Control Center → sync grįžtamasis kelias pašalintas; galutinė Control Center ataskaita laukiama po D1 diagnostikos. Owner-bridge manual workflow_dispatch fallback išlaikytas. Final CI: Control Center #50632779061 success (96 testai per grupes), site-check #50632779056 success (175 testai), sync #50632779046 success (29 Worker + 14 workflow testai; PR sync job skipped).
+- **PARUOŠTA / CI PATIKRINTA:** PR #364 https://github.com/Pershore/PetTraffic-AI/pull/364 – GA4 no_data atskirta nuo API prieigos klaidos; tuščias atsakymas lieka unknown, ne nulis. Control Center #50632915836 success (97 testai per grupes), site-check #50632915819 success. Abu PR atviri, nejungti.
+- Worker AI 2026-12-20 PATIKRINTA: 13:20:25 LT start, completed, 5 AI calls, error_code null, valid_object, D1 schema 4/4, memory present. Control Core needs_evidence, 4 evidence gaps, 1 recommendation, recovery_confirmed=false; Issue #145 OPEN.
+- GA4/GSC: connectivity #50628658417 success, bet GA4 2026-12-13–19 no_data; GSC 0 impressions/clicks, sitemap pending. Tai nėra patvirtinta prieigos klaida ir nėra įrodymas, kad turinys jau indeksuotas.
+- Saugumo ribos išlaikytos: jokio merge, production/Worker/D1, DNS, secrets, paskyrų, ARO Vet ar viešo turinio pakeitimo; mokamų paslaugų nenaudota. Aktyvaus darbo laikas NEMATUOTA.
+- Kitas žingsnis: PR review/owner sprendimas; po leidžiamo merge patikrinti vieną sync → vieną diagnostiką → Control Center grandinę kitame tikrame schedule cikle.
+
