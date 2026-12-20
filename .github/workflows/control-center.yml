@@ -1,13 +1,13 @@
 name: Pet traffic central control center
 
 on:
-  # Re-evaluate alerts after monitored jobs finish, not while they are still running.
+  # Re-evaluate alerts after D1 sync and read-only agent diagnostics finish, not while they are still running.
   workflow_run:
     workflows:
-      - "Pet traffic daily automation suite"
       - "Pet traffic Lighthouse audits"
       - "Deploy PetTraffic control API"
       - "Pet traffic Worker cron diagnostics"
+      - "Pet traffic read-only Worker agent diagnostics"
       - "Pet traffic read-only task runner"
       - "Pet traffic weekly growth review"
     types: [completed]

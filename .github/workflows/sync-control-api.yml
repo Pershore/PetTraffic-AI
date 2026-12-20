@@ -7,7 +7,6 @@ on:
       - "Pet traffic analytics snapshot"
       - "Pet traffic daily topic radar"
       - "Pet traffic daily automation suite"
-      - "Pet traffic central control center"
     types: [completed]
     branches: [main]
   workflow_dispatch:

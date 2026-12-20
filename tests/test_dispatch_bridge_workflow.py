@@ -99,7 +99,8 @@ class DispatchBridgeWorkflowTests(unittest.TestCase):
         control_center = Path(".github/workflows/control-center.yml").read_text(encoding="utf-8")
         workflow_run_triggers = control_center.split("workflow_run:", 1)[1].split("push:", 1)[0]
         self.assertNotIn('"Pet traffic secure workflow dispatch"', workflow_run_triggers)
-        self.assertIn('"Pet traffic daily automation suite"', workflow_run_triggers)
+        self.assertNotIn('"Pet traffic daily automation suite"', workflow_run_triggers)
+        self.assertIn('"Pet traffic read-only Worker agent diagnostics"', workflow_run_triggers)
         self.assertIn('"Pet traffic Lighthouse audits"', workflow_run_triggers)
         self.assertIn('"Deploy PetTraffic control API"', workflow_run_triggers)
         self.assertIn("workflow_dispatch:", control_center)

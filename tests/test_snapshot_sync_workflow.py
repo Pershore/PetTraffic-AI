@@ -40,6 +40,11 @@ class SnapshotSyncWorkflowTests(unittest.TestCase):
         self.assertIn('job.conclusion === "success"', workflow)
         self.assertIn('core.setFailed("Source daily-suite run has no successful analytics or topic-radar artifact job.")', workflow)
 
+    def test_control_center_report_does_not_trigger_a_second_snapshot_sync(self):
+        workflow = Path(".github/workflows/sync-control-api.yml").read_text(encoding="utf-8")
+        self.assertIn('      - "Pet traffic daily automation suite"', workflow)
+        self.assertNotIn('      - "Pet traffic central control center"', workflow)
+
     def test_sync_downloads_artifacts_from_validated_source_run(self):
         workflow = Path(".github/workflows/sync-control-api.yml").read_text(encoding="utf-8")
         self.assertIn("steps.suite-source.outputs.source_run_id", workflow)

@@ -28,7 +28,8 @@ class ControlCenterTests(unittest.TestCase):
         with open(".github/workflows/control-center.yml", encoding="utf-8") as stream:
             workflow = stream.read()
         self.assertNotIn("  schedule:", workflow)
-        self.assertIn('"Pet traffic daily automation suite"', workflow)
+        self.assertNotIn('"Pet traffic daily automation suite"', workflow)
+        self.assertIn('"Pet traffic read-only Worker agent diagnostics"', workflow)
         control = next(item for item in WORKFLOWS if item[0] == "control-center.yml")
         self.assertIsNone(control[3])
 
@@ -514,7 +515,8 @@ class ControlCenterTests(unittest.TestCase):
     def test_control_center_only_rechecks_after_daily_suite_and_weekly_or_worker_jobs(self):
         with open(".github/workflows/control-center.yml", encoding="utf-8") as stream:
             workflow = stream.read()
-        self.assertIn('"Pet traffic daily automation suite"', workflow)
+        self.assertNotIn('"Pet traffic daily automation suite"', workflow)
+        self.assertIn('"Pet traffic read-only Worker agent diagnostics"', workflow)
         self.assertIn('"Pet traffic Lighthouse audits"', workflow)
         self.assertIn('"Deploy PetTraffic control API"', workflow)
         self.assertNotIn('"Pet traffic analytics snapshot"', workflow)
