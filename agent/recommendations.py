@@ -53,12 +53,21 @@ def build_recommendations(history_root: Path = HISTORY_ROOT) -> list[dict]:
         )
     else:
         latest = analytics[-1]
-        if latest.get("ga4_status") != "available":
+        ga4_status = latest.get("ga4_status")
+        if ga4_status == "no_data":
+            add(
+                "ga4-no-data",
+                "medium",
+                "Patikrinti GA4 įvykių rinkimą",
+                "GA4 API grąžino tuščią rezultatą (no_data), o ne patvirtintą nulinę metriką.",
+                "Patikrinti, ar po analitikos sutikimo siunčiami GA4 įvykiai ir ar matavimo ID susietas su property; tuščio atsakymo nelaikyti nuliu ar prieigos klaida.",
+            )
+        elif ga4_status != "available":
             add(
                 "ga4-connection",
                 "high",
                 "Patikrinti GA4 duomenų prieigą",
-                f"Naujausio išrašo GA4 būsena: {latest.get('ga4_status', 'unknown')}.",
+                f"Naujausio išrašo GA4 būsena: {ga4_status or 'unknown'}.",
                 "Patikrinti GA4 paslaugos paskyros skaitymo prieigą ir API atsakymą.",
             )
         if latest.get("search_console_status") != "available":
