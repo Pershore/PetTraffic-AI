@@ -405,28 +405,31 @@ jobs:
                 ["workflow_run", "workflow_dispatch", "schedule"].includes(run.event) &&
                 (run.status !== "completed" || run.conclusion === "success")
               );
-              if (recent) {
-                core.notice("Control Center already started within 60 minutes: #" +
-                  recent.run_number + " (" + recent.event + ") " + recent.html_url);
+              let controlRun = recent && recent.status === "completed" &&
+                recent.conclusion === "success" ? recent : null;
+              if (recent && !controlRun) {
+                core.notice("A Control Center run is already active; no duplicate report or D1 sync was started: #" +
+                  recent.run_number + " " + recent.html_url);
                 return;
               }
 
-              const dispatchAt = Date.now();
-              await github.rest.actions.createWorkflowDispatch({
-                owner, repo, workflow_id, ref: "main"
-              });
-              let controlRun = null;
-              const dispatchDeadline = Date.now() + 2 * 60 * 1000;
-              while (!controlRun && Date.now() < dispatchDeadline) {
-                controlRun = (await getRuns(workflow_id)).find(run =>
-                  run.event === "workflow_dispatch" &&
-                  Date.parse(run.created_at) >= dispatchAt - 30000
-                );
-                if (!controlRun) await sleep(5000);
-              }
               if (!controlRun) {
-                core.setFailed("Could not locate the dispatched Control Center run; no D1 sync was started.");
-                return;
+                const dispatchAt = Date.now();
+                await github.rest.actions.createWorkflowDispatch({
+                  owner, repo, workflow_id, ref: "main"
+                });
+                const dispatchDeadline = Date.now() + 2 * 60 * 1000;
+                while (!controlRun && Date.now() < dispatchDeadline) {
+                  controlRun = (await getRuns(workflow_id)).find(run =>
+                    run.event === "workflow_dispatch" && run.actor?.login === "Pershore" &&
+                    Date.parse(run.created_at) >= dispatchAt - 30000
+                  );
+                  if (!controlRun) await sleep(5000);
+                }
+                if (!controlRun) {
+                  core.setFailed("Could not locate the owner-dispatched Control Center run; no D1 sync was started.");
+                  return;
+                }
               }
               controlRun = await waitForCompletion(controlRun.id, "Control Center report");
               const controlJobs = (await github.rest.actions.listJobsForWorkflowRun({
@@ -441,32 +444,40 @@ jobs:
               }
 
               const controlSyncTitle = "Sync control-center snapshot #" + controlRun.id;
-              const syncDispatchAt = Date.now();
-              await github.rest.actions.createWorkflowDispatch({
-                owner, repo, workflow_id: "sync-control-api.yml", ref: "main",
-                inputs: {
-                  source_run_id: String(controlRun.id),
-                  source_kind: "control_center",
-                  owner_bridge_run_id: String(context.runId),
-                  owner_bridge_comment_id: String(context.payload.comment.id),
-                  daily_suite_run_id: String(dailySuiteRun.id),
-                  daily_suite_sync_run_id: String(dailySync.id)
+              let controlSync = (await getRuns("sync-control-api.yml")).find(run =>
+                run.event === "workflow_dispatch" && run.display_title === controlSyncTitle
+              );
+              if (controlSync) {
+                // A previous bridge attempt may have completed the write before its parent
+                // timed out. Reuse that exact sync result; never create a duplicate D1 event.
+                controlSync = await waitForCompletion(controlSync.id, "Existing Control Center D1 snapshot sync");
+              } else {
+                const syncDispatchAt = Date.now();
+                await github.rest.actions.createWorkflowDispatch({
+                  owner, repo, workflow_id: "sync-control-api.yml", ref: "main",
+                  inputs: {
+                    source_run_id: String(controlRun.id),
+                    source_kind: "control_center",
+                    owner_bridge_run_id: String(context.runId),
+                    owner_bridge_comment_id: String(context.payload.comment.id),
+                    daily_suite_run_id: String(dailySuiteRun.id),
+                    daily_suite_sync_run_id: String(dailySync.id)
+                  }
+                });
+                const syncDeadline = Date.now() + 2 * 60 * 1000;
+                while (!controlSync && Date.now() < syncDeadline) {
+                  controlSync = (await getRuns("sync-control-api.yml")).find(run =>
+                    run.event === "workflow_dispatch" && run.display_title === controlSyncTitle &&
+                    Date.parse(run.created_at) >= syncDispatchAt - 30000
+                  );
+                  if (!controlSync) await sleep(5000);
                 }
-              });
-              let controlSync = null;
-              const syncDeadline = Date.now() + 2 * 60 * 1000;
-              while (!controlSync && Date.now() < syncDeadline) {
-                controlSync = (await getRuns("sync-control-api.yml")).find(run =>
-                  run.event === "workflow_dispatch" && run.display_title === controlSyncTitle &&
-                  Date.parse(run.created_at) >= syncDispatchAt - 30000
-                );
-                if (!controlSync) await sleep(5000);
+                if (!controlSync) {
+                  core.setFailed("Could not locate the owner-authorized Control Center D1 sync run.");
+                  return;
+                }
+                controlSync = await waitForCompletion(controlSync.id, "Control Center D1 snapshot sync");
               }
-              if (!controlSync) {
-                core.setFailed("Could not locate the owner-authorized Control Center D1 sync run.");
-                return;
-              }
-              controlSync = await waitForCompletion(controlSync.id, "Control Center D1 snapshot sync");
               const syncJobs = (await github.rest.actions.listJobsForWorkflowRun({
                 owner, repo, run_id: controlSync.id, per_page: 100
               })).data.jobs;
