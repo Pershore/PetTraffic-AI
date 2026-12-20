@@ -85,3 +85,11 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - #369 Control Center scheduled evidence gates: 17 snapshot-sync regresijos testų ir 30 Worker workflow testų – OK; site-check, Cloudflare validation ir Pages preview – success. Pirmas bandymas turėjo vieną klaidingą testinį regex escape; testas pataisytas pagal tikrą JS regex ir pakartotinis CI žalias. Production deploy / sync – skipped.
 - #369 išsaugo #363 vieno sinchronizavimo architektūrą: Control Center nėra automatinis workflow_run sync trigeris; tik aiškus savininko komandinis kelias gali sukurti vieną Control Center snapshot sync.
 - Abu PR DRAFT / OPEN, nesujungti. Jokio produkcinio dispatch, Worker deploy, D1 write/migration, DNS, secrets ar Cloudflare config pakeitimo neatlikta.
+
+
+## 2026-12-20 – #369 galutinis retry / idempotency patikrinimas
+
+- PR #369 head c5f71c14fc3265253f1ef4ae9cdc86669d4356f0: owner provenance reikalaujamas ir pakartotiniam Control Center report reuse; esamas tikslaus source run sync panaudojamas vietoj dubliuoto dispatch.
+- Worker API /v1/events turi idempotency patikrą pagal event kind + payload.run_id; pakartotinis tas pats šaltinis grąžina esamą event ID.
+- Naujausio head testai: snapshot-sync 17/17; Worker workflow 30/30; site-check, Cloudflare resource validation ir Pages preview – success; production deploy / sync – skipped.
+- PR #368 ir #369 atviri juodraščiai, nesujungti; production pakeitimų nėra.
