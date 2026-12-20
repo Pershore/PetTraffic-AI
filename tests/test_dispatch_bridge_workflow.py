@@ -188,6 +188,8 @@ class DispatchBridgeWorkflowTests(unittest.TestCase):
             "daily_suite_sync_run_id: String(dailySync.id)",
             '"Control Center D1 snapshot sync"',
             'job.name === "sync" && job.conclusion === "success"',
+            'recent.event === "workflow_dispatch"',
+            'recent.actor?.login === "Pershore"',
             'recent.status === "completed"',
             'recent.conclusion === "success"',
             'run.actor?.login === "Pershore"',
