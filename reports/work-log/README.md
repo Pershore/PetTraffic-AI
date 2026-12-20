@@ -2761,3 +2761,12 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **#349:** prideda leidžiamų AI evidence-gap kodų sąrašą Worker agentams, Control Core ir read-only diagnostikai. Duomenys įrašomi į esamus JSON laukus; D1 SQL schemos migracijos patch'e nėra. Pirminė peržiūra rodo saugų atgalinį suderinamumą, kai trūkstami kodai normalizuojami į tuščią sąrašą, o nežinomos reikšmės apribojamos allowlist. Prieš naują PR būtina patikrinti senų ataskaitų / memory JSON formatus ir kad diagnozės niekada neišvestų laisvo modelio teksto.
 - Šiame etape PR #346 / #349 nekeisti, nemerginti ir nekurti produkcinių paleidimų. #366 / #367 lieka atviri; jokio produkcinio Pages, Worker, D1, DNS, secrets ar analitikos nustatymų pakeitimo.
 - Kitas saugus veiksmas: paruošti #349 kaip atskirą clean PR nuo dabartinio main, atlikti Worker + Python diagnostikos testus; po to atskirai perprojektuoti #346 pagal #363.
+
+
+### 2026-12-20 – švarus PR #368: typed AI evidence-gap kodai
+
+- Nauja šaka `feat/typed-ai-evidence-gap-diagnostics-clean-20261220` sukurta nuo main SHA `005c3e95f4642a247744dba638f25f1e228b64b5`; PR #368: https://github.com/Pershore/PetTraffic-AI/pull/368.
+- Perkelti šeši failai: Worker agentų parseris, Control Core, read-only diagnostika ir trys atitinkami testų failai. Išsaugoti naujausi main scheduled-event / schema-diagnostics pakeitimai; D1 SQL migracijos nėra.
+- Saugumas: modelio kodai tikrinami pagal allowlist; nežinomi kodai normalizuojami; diagnostikoje modelio laisvas tekstas nerodomas; seni JSON įrašai be naujo lauko išlieka suderinami.
+- CI: Worker test run #50636266646 success; snapshot sync test run #50636266685 success; site-check run #50636266668 success; Cloudflare resource validation success. Worker production deploy ir snapshot production sync jobs skipped. Cloudflare Pages preview check dar pending paskutinės patikros metu.
+- PR #368 paliktas DRAFT / OPEN; nemergintas. Jokio produkcinio Worker deploy, D1 write/migration, Cloudflare konfigūracijos, DNS, secrets, viešo turinio, ARO Vet ar mokamų paslaugų pakeitimo neatlikta.
