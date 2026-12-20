@@ -30,6 +30,18 @@ class RecommendationTests(unittest.TestCase):
             },
         }
 
+    def test_ga4_no_data_does_not_create_access_failure_recommendation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            item = self.analytics("run-1")
+            item["ga4_status"] = "no_data"
+            save(root, "analytics", "2026-11-11", [item])
+            recommendations = build_recommendations(root)
+            no_data = next(x for x in recommendations if x["id"] == "ga4-no-data")
+            self.assertEqual(no_data["priority"], "medium")
+            self.assertIn("tuščią rezultatą", no_data["evidence"])
+            self.assertNotIn("ga4-connection", [x["id"] for x in recommendations])
+
     def test_one_zero_period_is_only_a_baseline_observation(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
