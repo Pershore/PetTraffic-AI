@@ -61,3 +61,11 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-20 – PR #346 / #349 auditas po #363
+
+- Dabartinis main: `ae0cda561c9a27e5621452e2f450eb8ccb0c8c59`.
+- #346: schedule įrodymų vartai naudingi, bet senas patch liečia owner-bridge ir sync-control-api kelią po #363. Reikia švariai atkurti ir įrodyti vieną sync kelią; jokių dispatch / D1 write šio audito metu.
+- #349: typed evidence-gap kodai telpa esamuose JSON payload laukuose; SQL migracijos nematyti. Prieš clean PR tikrinti backward compatibility ir allowlist / privatumo ribas.
+- #346 / #349 liko nepakeisti ir nesujungti. Jokio produkcinio pakeitimo neatlikta.
