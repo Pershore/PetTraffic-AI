@@ -1,7 +1,7 @@
 # PetTraffic AI – paskutinė patikrinta projekto būsena
 
 - Atnaujinta: 2026-12-21T12:49:35.095455+00:00
-- Būsena: **REIKIA DĖMESIO**
+- Būsena: **REIKIA DĖMESIO – LAUKIA POST-CYCLE ATASKAITOS**
 - GitHub run: 50804257773
 - Šaltinio commit: eca1bd415188328cdcc192a4a96966dba476d6bb
 
@@ -52,3 +52,14 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-21 14:48 LT – papildoma post-cycle patikra
+
+- **PATIKRINTA:** Daily-suite `event=schedule` šiandien nerastas. Paskutinis schedule #50622192524 (2026-12-20) truko 47 s; 2026-12-19 #50484182303 – 48 s. Šiandieninis #50774054925 buvo tik `workflow_dispatch` (42 s), ne cron įrodymas; analytics, topic-radar ir live-check job'ai success.
+- **PATIKRINTA:** šiandienos Lighthouse schedule nerastas; paskutinis #49458378732 (2026-12-15), 152 s. Site-check schedule šiandien taip pat nerastas; paskutinis #50616985659 (2026-12-20), 23 s.
+- **PATIKRINTA:** post-cycle bridge komentaras `/pettraffic-run-control-center` pridėtas prie #145 (ID 7912510748). Control Center #50804257773 pradėtas po 13:20 LT ir paskutinėje patikroje vykdomas; ankstesnis #50774325400 buvo iki 13:20.
+- **LAUKIA:** #50804257773 artefakto patikra; Worker /health, D1/schema, heartbeat ir šiandienos AI ciklo įrodymas. Tiesioginis /health read-only bandymas nepavyko dėl DNS resolution apribojimo. Jokio agentų paleidimo endpointo nenaudota.
+- **AI kriterijai:** 2026-12-21 `run_date`, `started_at` po 13:20 LT, `status=completed`, `ai_calls=5`, `error_code=null`, `memory_status=present` dar nepatvirtinti. Žinoma content-review JSON klaida 2026-12-20 naujausiame turimame artefakte nepasikartojo (`valid_object`), tačiau šiandienos ciklo būsena LAUKIA.
+- **PR / pakeitimai:** main HEAD `eca1bd415188328cdcc192a4a96966dba476d6bb`; 23 atviri PR. Naujo kodo PR ar merge nėra. Greičio pagerėjimo neteigiu; atskirų step trukmės NEMATUOTOS.
+- **Kitas veiksmas:** užbaigti #50804257773 ataskaitos ir artefakto peržiūrą; tęsti Daily-suite/Lighthouse schedule neatitikimo diagnostiką. Issue #145 palikti OPEN, kol `recovery_confirmed=true`.
