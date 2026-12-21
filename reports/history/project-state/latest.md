@@ -1,18 +1,9 @@
-# Naujausia sesijos būsena – 2026-12-20: du nauji PR paruošti ir CI sėkmingas
+# PetTraffic AI – paskutinė patikrinta projekto būsena
 
-- Atnaujinta: 2026-12-20T14:06:00+00:00
-- Main bazė PR'ams: `3a0d153bbe1d6a525a93ddeb83d20abb79914805`.
-- PR #366: https://github.com/Pershore/PetTraffic-AI/pull/366 – about/privacy nekomercinės politikos tekstai + regresijos testas. 176 testai OK; Cloudflare preview deploy success.
-- PR #367: https://github.com/Pershore/PetTraffic-AI/pull/367 – dashboard null / CTR / GA4-GSC būsenų pataisa + regresijos testas. 177 testai OK; Cloudflare preview deploy success.
-- Cloudflare preview adresai: https://fix-public-about-privacy-pol.pettraffic-ai.pages.dev ir https://fix-dashboard-analytics-null.pettraffic-ai.pages.dev. HTTP turinio smoke / vizualinė patikra iš vykdymo aplinkos nepavyko dėl DNS resolution apribojimo; preview deploy statusai sėkmingi.
-- Abu PR palikti OPEN; jokio merge be atskiro aiškaus patvirtinimo. Produkcinė Pages, Worker/D1, DNS, secrets ir analytics nustatymai nepakeisti.
-
-## Ankstesnė patikrinta projekto būsena
-
-- Atnaujinta: 2026-12-20T13:49:34.770745+00:00
+- Atnaujinta: 2026-12-21T09:52:49.761685+00:00
 - Būsena: **REIKIA DĖMESIO**
-- GitHub run: 50633416522
-- Šaltinio commit: d5c7c704b668efc4f4451e652bc9a82719681a99
+- GitHub run: 50774325400
+- Šaltinio commit: eca1bd415188328cdcc192a4a96966dba476d6bb
 
 ## Paskutinis patikrintas etapas
 
@@ -20,28 +11,27 @@ Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataska
 
 ## Kitas veiksmas
 
-Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning). AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.
+Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas (warning). Suplanuotas ciklas nuo 2026-12-21 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-20T11:59:42Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.
 
 ## Patvirtinti procesai
 
-- GA4, temų radaras ir svetainės stebėjimas: Paskutinis paleidimas sėkmingas.
 - Centrinės API sinchronizavimas: Paskutinis paleidimas sėkmingas.
-- Lighthouse auditas: Paskutinis paleidimas sėkmingas.
 - Centrinis valdymo centras: Paskutinis paleidimas sėkmingas.
 - Debesijos read-only užduočių vykdytojas: Paskutinis debesijos užduoties vykdymas sėkmingas.
-- Cloudflare Worker + D1: Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 4 min.
+- Cloudflare Worker + D1: Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 7 min.
 
 ## Problemos
 
-- **AI agentai + control-core atmintis** (warning): AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4. – https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health
+- **GA4, temų radaras ir svetainės stebėjimas** (warning): Suplanuotas ciklas nuo 2026-12-21 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-20T11:59:42Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia. – https://github.com/Pershore/PetTraffic-AI/actions/runs/50774054925
+- **Lighthouse auditas** (warning): Suplanuotas ciklas nuo 2026-12-21 07:27 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-15T03:51:43Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia. – https://github.com/Pershore/PetTraffic-AI/actions/runs/49458378732
 
 ## Laukiančios patikros
 
-- Nėra.
+- AI agentai + control-core atmintis: Paskutinis AI agentų ciklas dar neįvyko 13:20 Lietuvos laiku lange; laukiama šiandienos suplanuoto ciklo.
 
 ## AI agentų ir atminties patikra
 
-- Būsena: **warning** – AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.
+- Būsena: **waiting** – Paskutinis AI agentų ciklas dar neįvyko 13:20 Lietuvos laiku lange; laukiama šiandienos suplanuoto ciklo.
 - Patikros šaltinis: https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health
 
 ## Rekomendacijos
@@ -61,35 +51,3 @@ Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning)
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
-
-
-## 2026-12-20 – PR #346 / #349 auditas po #363
-
-- Dabartinis main: `ae0cda561c9a27e5621452e2f450eb8ccb0c8c59`.
-- #346: schedule įrodymų vartai naudingi, bet senas patch liečia owner-bridge ir sync-control-api kelią po #363. Reikia švariai atkurti ir įrodyti vieną sync kelią; jokių dispatch / D1 write šio audito metu.
-- #349: typed evidence-gap kodai telpa esamuose JSON payload laukuose; SQL migracijos nematyti. Prieš clean PR tikrinti backward compatibility ir allowlist / privatumo ribas.
-- #346 / #349 liko nepakeisti ir nesujungti. Jokio produkcinio pakeitimo neatlikta.
-
-
-## 2026-12-20 – PR #368 švariai paruoštas, testai sėkmingi
-
-- PR #368: https://github.com/Pershore/PetTraffic-AI/pull/368; branch `feat/typed-ai-evidence-gap-diagnostics-clean-20261220`; bazė `005c3e95f4642a247744dba638f25f1e228b64b5`.
-- Typed evidence-gap kodai pridėti agentų parseriui, Control Core sprendimui / esamam JSON D1 memory payload ir read-only diagnostikai. Nėra SQL schemos migracijos; senas payload be kodų lieka palaikomas; modelio kodai allowlist, laisvas modelio tekstas neišvedamas.
-- Worker testai #50636266646 ir snapshot-sync testai #50636266685 – success; site-check #50636266668 – success; Cloudflare resource validation – success. Production Worker deploy ir production snapshot sync – skipped. Pages preview dar laukia statuso.
-- PR paliktas DRAFT / OPEN; jokių production pakeitimų.
-
-
-## 2026-12-20 – PR #368 / #369 CI rezultatai
-
-- #368 typed evidence-gap kodų PR: Worker testai, snapshot-sync testai, site-check, Cloudflare resource validation ir Pages preview – success; production deploy / sync – skipped; DRAFT / OPEN.
-- #369 Control Center scheduled evidence gates: 17 snapshot-sync regresijos testų ir 30 Worker workflow testų – OK; site-check, Cloudflare validation ir Pages preview – success. Pirmas bandymas turėjo vieną klaidingą testinį regex escape; testas pataisytas pagal tikrą JS regex ir pakartotinis CI žalias. Production deploy / sync – skipped.
-- #369 išsaugo #363 vieno sinchronizavimo architektūrą: Control Center nėra automatinis workflow_run sync trigeris; tik aiškus savininko komandinis kelias gali sukurti vieną Control Center snapshot sync.
-- Abu PR DRAFT / OPEN, nesujungti. Jokio produkcinio dispatch, Worker deploy, D1 write/migration, DNS, secrets ar Cloudflare config pakeitimo neatlikta.
-
-
-## 2026-12-20 – #369 galutinis retry / idempotency patikrinimas
-
-- PR #369 head c5f71c14fc3265253f1ef4ae9cdc86669d4356f0: owner provenance reikalaujamas ir pakartotiniam Control Center report reuse; esamas tikslaus source run sync panaudojamas vietoj dubliuoto dispatch.
-- Worker API /v1/events turi idempotency patikrą pagal event kind + payload.run_id; pakartotinis tas pats šaltinis grąžina esamą event ID.
-- Naujausio head testai: snapshot-sync 17/17; Worker workflow 30/30; site-check, Cloudflare resource validation ir Pages preview – success; production deploy / sync – skipped.
-- PR #368 ir #369 atviri juodraščiai, nesujungti; production pakeitimų nėra.
