@@ -2804,3 +2804,13 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Saugumas:** tik GitHub read-only diagnostika, artefakto peržiūra ir tikslus owner bridge komentaras. Nekeista Worker/D1 produkcija, Cloudflare, DNS, secrets, repository settings, ARO Vet, viešas turinys; nenaudotos mokamos paslaugos. Testų papildomai nepaleista, nes kodo keitimų nebuvo.
 - **Kitas žingsnis:** užbaigti #50804257773 reporto ir jo artefakto patikrą; po to patikrinti, ar yra šiandienos 13:20 AI ciklas ir D1 memory readback. Toliau atskirai tirti, kodėl Daily-suite schedule ir Lighthouse schedule šiandien nepasileido; fallback rankinis paleidimas nėra cron atkūrimo įrodymas. Issue #145 palikti OPEN, kol `recovery_confirmed=true`.
 - **Laiko apskaita:** aktyvus darbas ir atskirų step trukmės NEMATUOTA.
+
+
+### 2026-12-21 14:50 LT – post-cycle Control Center artefakto patvirtinimas
+
+- **ATLIKTA / PATIKRINTA:** bridge #50804218505 success; post-cycle Control Center #50804257773 success, 30 s (12:49:21Z–12:49:51Z). Artefaktas #17439860018 sukurtas 12:49:47Z. Tai reportas po 13:20 LT ir tenkina vartotojo reikalautą post-cycle ataskaitos egzistavimą.
+- **Worker / heartbeat – PATIKRINTA pagal Control Center santrauką:** Worker API + D1 nurodyti GERAI; svetainės heartbeat sėkmingas prieš 4 min. reporto generavimo metu. Tiesioginis /health URL iš šios aplinkos nepasiekiamas dėl DNS resolution, todėl papildomų endpointo laukų nepriklausomai nenuskaičiau.
+- **AI / atmintis – NEPATVIRTINTA pilnais kriterijais:** artefaktas nurodo, kad AI agentų ciklas ir atminties įrašymas baigti, tačiau būklė ĮSPĖJIMAS, recommendation_count=1 ir evidence_gaps=4. Artefakte nėra tikslių `run_date`, `started_at`, `status`, `ai_calls`, `error_code`, `memory_status`, `control_core.status` ar D1 schemos 4/4 laukų. Todėl griežtas AI kriterijus PATIKRINTA nesuteikiamas; `recovery_confirmed=false`, Issue #145 lieka OPEN.
+- **JSON klaida – LAUKIA:** šis Control Center artefaktas nepateikia content-review specialist statuso ar `report_json_status`; 2026-12-20 valid_object yra tik ankstesnio ciklo įrodymas. Šiandienos content-review JSON būklės negalima patvirtinti.
+- **Kitos problemos – NEVEIKIA:** Daily-suite schedule šiandien nėra (fallback #50774054925 success, bet event=workflow_dispatch); Lighthouse schedule šiandien nėra (paskutinis 2026-12-15). GA4/topic radar/live-check job'ai fallback cikle sėkmingi, tačiau cron neatkurtas.
+- **Ataskaitos ribotumas:** Control Center #50804257773 sėkmingas, bet jo schema agreguoja AI būseną iki warning + skaitiklių; pilni agent orchestration ir D1 memory readback įrodymai nepateikti. Kitas saugus žingsnis – gauti tikslų read-only diagnostikos artefaktą iš jau įdiegtos diagnostikos grandinės; jokio rankinio AI agentų vykdymo.
