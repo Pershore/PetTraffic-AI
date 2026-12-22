@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "run_id": "49561474071",
-  "generated_at": "2026-12-15T14:20:07.136441+00:00",
+  "run_id": "50940000231",
+  "generated_at": "2026-12-22T00:57:34.855972+00:00",
   "reporting_window_days": 7,
   "analytics": {
     "ga4": {
       "status": "no_data",
-      "period": "2026-12-08 – 2026-12-14",
-      "baseline_period": "2026-12-01 – 2026-12-07",
-      "generated_at": "2026-12-15T12:30:17.161190+00:00",
+      "period": "2026-12-14 – 2026-12-20",
+      "baseline_period": "2026-12-07 – 2026-12-13",
+      "generated_at": "2026-12-21T14:58:43.061233+00:00",
       "metrics": {
         "active_users": {
           "current": null,
@@ -40,9 +40,9 @@
     },
     "search_console": {
       "status": "available",
-      "period": "2026-12-06 – 2026-12-12 (duomenys gali vėluoti kelias dienas).",
-      "baseline_period": "2026-11-29 – 2026-12-05 (duomenys gali vėluoti kelias dienas).",
-      "generated_at": "2026-12-15T12:30:17.161190+00:00",
+      "period": "2026-12-12 – 2026-12-18 (duomenys gali vėluoti kelias dienas).",
+      "baseline_period": "2026-12-05 – 2026-12-11 (duomenys gali vėluoti kelias dienas).",
+      "generated_at": "2026-12-21T14:58:43.061233+00:00",
       "metrics": {
         "search_impressions": {
           "current": 0.0,
@@ -122,33 +122,33 @@
   },
   "topics": {
     "source": "Viešų naujienų RSS antraštės; ne Google paieškų apimtis.",
-    "days_covered": 8,
-    "latest_at": "2026-12-15T12:29:57.695968+00:00",
-    "unique_article_links_sum": 190,
+    "days_covered": 7,
+    "latest_at": "2026-12-21T14:58:08.338896+00:00",
+    "unique_article_links_sum": 135,
     "topic_counts": {
       "kačių priežiūra": {
-        "current": 64,
-        "previous": 74
-      },
-      "augintinių mityba": {
-        "current": 54,
-        "previous": 81
+        "current": 56,
+        "previous": 96
       },
       "šunų priežiūra": {
-        "current": 38,
-        "previous": 84
+        "current": 37,
+        "previous": 64
+      },
+      "augintinių mityba": {
+        "current": 33,
+        "previous": 85
       },
       "augintinio sveikata veterinaras": {
-        "current": 31,
-        "previous": 62
-      },
-      "augintinio ženklinimas registravimas Lietuva": {
-        "current": 9,
-        "previous": 19
+        "current": 11,
+        "previous": 53
       },
       "kačių dantų priežiūra": {
-        "current": 2,
+        "current": 8,
         "previous": 0
+      },
+      "augintinio ženklinimas registravimas Lietuva": {
+        "current": 0,
+        "previous": 17
       },
       "šunų dantų priežiūra": {
         "current": 0,
@@ -157,193 +157,13 @@
     }
   },
   "lighthouse": {
-    "generated_at": "2026-12-15T03:54:08.959957+00:00",
-    "baseline_at": "2026-12-08T10:07:21.267022+00:00",
+    "generated_at": "2026-12-21T17:01:33.180669+00:00",
+    "baseline_at": "2026-12-15T03:54:08.959957+00:00",
     "pages": [
       {
         "page": "cat-diarrhea",
         "device": "desktop",
         "path": "/articles/kate-viduriuoja-ka-daryti",
-        "scores": {
-          "performance": {
-            "current": 100,
-            "previous": 100
-          },
-          "accessibility": {
-            "current": 100,
-            "previous": 100
-          },
-          "best-practices": {
-            "current": 100,
-            "previous": 100
-          },
-          "seo": {
-            "current": 100,
-            "previous": 100
-          }
-        },
-        "vitals": {
-          "fcp_ms": 426.968,
-          "lcp_ms": 602.141,
-          "tbt_ms": 0,
-          "cls": 0,
-          "speed_index_ms": 426.968
-        }
-      },
-      {
-        "page": "cat-diarrhea",
-        "device": "mobile",
-        "path": "/articles/kate-viduriuoja-ka-daryti",
-        "scores": {
-          "performance": {
-            "current": 98,
-            "previous": 99
-          },
-          "accessibility": {
-            "current": 100,
-            "previous": 100
-          },
-          "best-practices": {
-            "current": 100,
-            "previous": 100
-          },
-          "seo": {
-            "current": 100,
-            "previous": 100
-          }
-        },
-        "vitals": {
-          "fcp_ms": 1153.614,
-          "lcp_ms": 2391.216,
-          "tbt_ms": 0,
-          "cls": 0,
-          "speed_index_ms": 1299.419
-        }
-      },
-      {
-        "page": "cat-emergency",
-        "device": "desktop",
-        "path": "/articles/kate-negali-pasislapinti-skubi-pagalba",
-        "scores": {
-          "performance": {
-            "current": 100,
-            "previous": 100
-          },
-          "accessibility": {
-            "current": 100,
-            "previous": 100
-          },
-          "best-practices": {
-            "current": 100,
-            "previous": 100
-          },
-          "seo": {
-            "current": 100,
-            "previous": 100
-          }
-        },
-        "vitals": {
-          "fcp_ms": 393.712,
-          "lcp_ms": 640.471,
-          "tbt_ms": 0,
-          "cls": 0,
-          "speed_index_ms": 393.712
-        }
-      },
-      {
-        "page": "cat-emergency",
-        "device": "mobile",
-        "path": "/articles/kate-negali-pasislapinti-skubi-pagalba",
-        "scores": {
-          "performance": {
-            "current": 97,
-            "previous": 98
-          },
-          "accessibility": {
-            "current": 100,
-            "previous": 100
-          },
-          "best-practices": {
-            "current": 100,
-            "previous": 100
-          },
-          "seo": {
-            "current": 100,
-            "previous": 100
-          }
-        },
-        "vitals": {
-          "fcp_ms": 1176.359,
-          "lcp_ms": 2620.002,
-          "tbt_ms": 0,
-          "cls": 0,
-          "speed_index_ms": 1176.359
-        }
-      },
-      {
-        "page": "dog-diarrhea",
-        "device": "desktop",
-        "path": "/articles/suo-viduriuoja-ka-daryti",
-        "scores": {
-          "performance": {
-            "current": 100,
-            "previous": 100
-          },
-          "accessibility": {
-            "current": 100,
-            "previous": 100
-          },
-          "best-practices": {
-            "current": 100,
-            "previous": 100
-          },
-          "seo": {
-            "current": 100,
-            "previous": 100
-          }
-        },
-        "vitals": {
-          "fcp_ms": 355.824,
-          "lcp_ms": 565.276,
-          "tbt_ms": 0,
-          "cls": 0,
-          "speed_index_ms": 355.824
-        }
-      },
-      {
-        "page": "dog-diarrhea",
-        "device": "mobile",
-        "path": "/articles/suo-viduriuoja-ka-daryti",
-        "scores": {
-          "performance": {
-            "current": 97,
-            "previous": 99
-          },
-          "accessibility": {
-            "current": 100,
-            "previous": 100
-          },
-          "best-practices": {
-            "current": 100,
-            "previous": 100
-          },
-          "seo": {
-            "current": 100,
-            "previous": 100
-          }
-        },
-        "vitals": {
-          "fcp_ms": 1205.351,
-          "lcp_ms": 2548.952,
-          "tbt_ms": 0,
-          "cls": 0,
-          "speed_index_ms": 1290.771
-        }
-      },
-      {
-        "page": "home",
-        "device": "desktop",
-        "path": "/",
         "scores": {
           "performance": {
             "current": 99,
@@ -363,21 +183,21 @@
           }
         },
         "vitals": {
-          "fcp_ms": 453.431,
-          "lcp_ms": 928.908,
+          "fcp_ms": 702.233,
+          "lcp_ms": 833.573,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 458.022
+          "speed_index_ms": 702.233
         }
       },
       {
-        "page": "home",
+        "page": "cat-diarrhea",
         "device": "mobile",
-        "path": "/",
+        "path": "/articles/kate-viduriuoja-ka-daryti",
         "scores": {
           "performance": {
-            "current": 84,
-            "previous": 96
+            "current": 83,
+            "previous": 98
           },
           "accessibility": {
             "current": 100,
@@ -393,11 +213,191 @@
           }
         },
         "vitals": {
-          "fcp_ms": 1079.458,
-          "lcp_ms": 1168.135,
-          "tbt_ms": 629.354,
+          "fcp_ms": 1240.901,
+          "lcp_ms": 4612.614,
+          "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 1657.233
+          "speed_index_ms": 2581.688
+        }
+      },
+      {
+        "page": "cat-emergency",
+        "device": "desktop",
+        "path": "/articles/kate-negali-pasislapinti-skubi-pagalba",
+        "scores": {
+          "performance": {
+            "current": 100,
+            "previous": 100
+          },
+          "accessibility": {
+            "current": 100,
+            "previous": 100
+          },
+          "best-practices": {
+            "current": 100,
+            "previous": 100
+          },
+          "seo": {
+            "current": 100,
+            "previous": 100
+          }
+        },
+        "vitals": {
+          "fcp_ms": 463.177,
+          "lcp_ms": 691.95,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 463.177
+        }
+      },
+      {
+        "page": "cat-emergency",
+        "device": "mobile",
+        "path": "/articles/kate-negali-pasislapinti-skubi-pagalba",
+        "scores": {
+          "performance": {
+            "current": 79,
+            "previous": 97
+          },
+          "accessibility": {
+            "current": 100,
+            "previous": 100
+          },
+          "best-practices": {
+            "current": 100,
+            "previous": 100
+          },
+          "seo": {
+            "current": 100,
+            "previous": 100
+          }
+        },
+        "vitals": {
+          "fcp_ms": 1161.72,
+          "lcp_ms": 5543.526,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 3016.663
+        }
+      },
+      {
+        "page": "dog-diarrhea",
+        "device": "desktop",
+        "path": "/articles/suo-viduriuoja-ka-daryti",
+        "scores": {
+          "performance": {
+            "current": 100,
+            "previous": 100
+          },
+          "accessibility": {
+            "current": 100,
+            "previous": 100
+          },
+          "best-practices": {
+            "current": 100,
+            "previous": 100
+          },
+          "seo": {
+            "current": 100,
+            "previous": 100
+          }
+        },
+        "vitals": {
+          "fcp_ms": 432.018,
+          "lcp_ms": 592.213,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 432.018
+        }
+      },
+      {
+        "page": "dog-diarrhea",
+        "device": "mobile",
+        "path": "/articles/suo-viduriuoja-ka-daryti",
+        "scores": {
+          "performance": {
+            "current": 97,
+            "previous": 97
+          },
+          "accessibility": {
+            "current": 100,
+            "previous": 100
+          },
+          "best-practices": {
+            "current": 100,
+            "previous": 100
+          },
+          "seo": {
+            "current": 100,
+            "previous": 100
+          }
+        },
+        "vitals": {
+          "fcp_ms": 1200.717,
+          "lcp_ms": 2493.634,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 1200.717
+        }
+      },
+      {
+        "page": "home",
+        "device": "desktop",
+        "path": "/",
+        "scores": {
+          "performance": {
+            "current": 98,
+            "previous": 99
+          },
+          "accessibility": {
+            "current": 100,
+            "previous": 100
+          },
+          "best-practices": {
+            "current": 100,
+            "previous": 100
+          },
+          "seo": {
+            "current": 100,
+            "previous": 100
+          }
+        },
+        "vitals": {
+          "fcp_ms": 498.945,
+          "lcp_ms": 1085.307,
+          "tbt_ms": 0,
+          "cls": 0,
+          "speed_index_ms": 498.945
+        }
+      },
+      {
+        "page": "home",
+        "device": "mobile",
+        "path": "/",
+        "scores": {
+          "performance": {
+            "current": 91,
+            "previous": 84
+          },
+          "accessibility": {
+            "current": 100,
+            "previous": 100
+          },
+          "best-practices": {
+            "current": 100,
+            "previous": 100
+          },
+          "seo": {
+            "current": 100,
+            "previous": 100
+          }
+        },
+        "vitals": {
+          "fcp_ms": 1132.302,
+          "lcp_ms": 1809.4,
+          "tbt_ms": 355.398,
+          "cls": 0,
+          "speed_index_ms": 1560.61
         }
       },
       {
@@ -423,11 +423,11 @@
           }
         },
         "vitals": {
-          "fcp_ms": 415.38,
-          "lcp_ms": 574.668,
+          "fcp_ms": 518.754,
+          "lcp_ms": 651.218,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 415.38
+          "speed_index_ms": 518.754
         }
       },
       {
@@ -436,8 +436,8 @@
         "path": "/articles/kada-kreiptis-i-veterinara",
         "scores": {
           "performance": {
-            "current": 97,
-            "previous": 99
+            "current": 72,
+            "previous": 97
           },
           "accessibility": {
             "current": 100,
@@ -453,55 +453,50 @@
           }
         },
         "vitals": {
-          "fcp_ms": 1218.974,
-          "lcp_ms": 2553.431,
+          "fcp_ms": 1372.988,
+          "lcp_ms": 7550.36,
           "tbt_ms": 0,
           "cls": 0,
-          "speed_index_ms": 1295.976
+          "speed_index_ms": 5056.542
         }
       }
     ]
   },
   "system": {
-    "generated_at": "2026-12-15T12:31:09.100486+00:00",
+    "generated_at": "2026-12-21T17:02:10.766356+00:00",
     "overall_status": "needs_attention",
-    "next_action": "Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas (warning). Suplanuotas ciklas nuo 2026-12-15 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-15T01:24:25Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
+    "next_action": "Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning). AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.",
     "problems": [
-      {
-        "name": "GA4, temų radaras ir svetainės stebėjimas",
-        "state": "warning",
-        "detail": "Suplanuotas ciklas nuo 2026-12-15 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-15T01:24:25Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia."
-      },
       {
         "name": "AI agentai + control-core atmintis",
         "state": "warning",
-        "detail": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 5."
+        "detail": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4."
       }
     ],
     "pending_checks": [],
     "ai_agent_memory_check": {
       "name": "AI agentai + control-core atmintis",
       "state": "warning",
-      "detail": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 5.",
+      "detail": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }
   },
   "recommendations": [
     {
-      "id": "ga4-connection",
-      "priority": "high",
-      "title": "Patikrinti GA4 duomenų prieigą",
-      "evidence": "Naujausio išrašo GA4 būsena: no_data.",
-      "next_action": "Patikrinti GA4 paslaugos paskyros skaitymo prieigą ir API atsakymą.",
-      "status": "monitor"
-    },
-    {
       "id": "automation-health",
       "priority": "high",
       "title": "Pašalinti automatizacijų būklės problemas",
-      "evidence": "GA4, temų radaras ir svetainės stebėjimas: warning; AI agentai + control-core atmintis: warning",
+      "evidence": "AI agentai + control-core atmintis: warning",
       "next_action": "Atidaryti centrinio valdymo GitHub įspėjimą ir taisyti konkretaus proceso klaidą.",
+      "status": "monitor"
+    },
+    {
+      "id": "ga4-no-data",
+      "priority": "medium",
+      "title": "Patikrinti GA4 įvykių rinkimą",
+      "evidence": "GA4 API grąžino tuščią rezultatą (no_data), o ne patvirtintą nulinę metriką.",
+      "next_action": "Patikrinti, ar po analitikos sutikimo siunčiami GA4 įvykiai ir ar matavimo ID susietas su property; tuščio atsakymo nelaikyti nuliu ar prieigos klaida.",
       "status": "monitor"
     },
     {
@@ -516,7 +511,7 @@
       "id": "topic-rss-gaps",
       "priority": "low",
       "title": "Stebėti tuščias temų RSS užklausas",
-      "evidence": "Tuščių RSS temų užklausų: 2 iš 7.",
+      "evidence": "Tuščių RSS temų užklausų: 3 iš 7.",
       "next_action": "Patikrinti, ar tai laikinas Google News RSS rezultatų nebuvimas; nekurti temų paklausos išvadų iš šių skaičių.",
       "status": "monitor"
     },
@@ -532,31 +527,31 @@
   "next_actions": [
     {
       "priority": "high",
-      "title": "GA4, temų radaras ir svetainės stebėjimas",
-      "evidence": "Suplanuotas ciklas nuo 2026-12-15 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-15T01:24:25Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia.",
-      "action": "Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas (warning). Suplanuotas ciklas nuo 2026-12-15 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-15T01:24:25Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia."
-    },
-    {
-      "priority": "high",
       "title": "AI agentai + control-core atmintis",
-      "evidence": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 5.",
-      "action": "Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas (warning). Suplanuotas ciklas nuo 2026-12-15 06:10 UTC dar neįvykdytas; paskutinis suplanuotas paleidimas buvo 2026-12-15T01:24:25Z. Kiti paleidimo tipai (push / PR / rankinis) jo nepakeičia."
+      "evidence": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.",
+      "action": "Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning). AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4."
     },
     {
       "priority": "high",
-      "title": "Patikrinti GA4 duomenų prieigą",
-      "evidence": "Naujausio išrašo GA4 būsena: no_data.",
-      "action": "Patikrinti GA4 paslaugos paskyros skaitymo prieigą ir API atsakymą."
+      "title": "Pašalinti automatizacijų būklės problemas",
+      "evidence": "AI agentai + control-core atmintis: warning",
+      "action": "Atidaryti centrinio valdymo GitHub įspėjimą ir taisyti konkretaus proceso klaidą."
+    },
+    {
+      "priority": "medium",
+      "title": "Patikrinti GA4 įvykių rinkimą",
+      "evidence": "GA4 API grąžino tuščią rezultatą (no_data), o ne patvirtintą nulinę metriką.",
+      "action": "Patikrinti, ar po analitikos sutikimo siunčiami GA4 įvykiai ir ar matavimo ID susietas su property; tuščio atsakymo nelaikyti nuliu ar prieigos klaida."
     }
   ],
   "coverage": {
-    "analytics_latest": "2026-12-15T12:30:17.161190+00:00",
-    "search_console_latest": "2026-12-15T12:30:17.161190+00:00",
-    "topic_radar_latest": "2026-12-15T12:29:57.695968+00:00",
-    "lighthouse_latest": "2026-12-15T03:54:08.959957+00:00",
-    "control_center_latest": "2026-12-15T12:31:09.100486+00:00",
-    "project_state_latest": "2026-12-15T12:31:09.100486+00:00",
-    "topic_days_covered": 8
+    "analytics_latest": "2026-12-21T14:58:43.061233+00:00",
+    "search_console_latest": "2026-12-21T14:58:43.061233+00:00",
+    "topic_radar_latest": "2026-12-21T14:58:08.338896+00:00",
+    "lighthouse_latest": "2026-12-21T17:01:33.180669+00:00",
+    "control_center_latest": "2026-12-21T17:02:10.766356+00:00",
+    "project_state_latest": "2026-12-21T17:02:10.766356+00:00",
+    "topic_days_covered": 7
   },
   "method": "Deterministic analysis of existing aggregated history; no additional AI/API calls.",
   "privacy": "No visitor-level data or raw Search Console phrases are stored in this report."
