@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-22",
+  "snapshots": [
+    {
+      "generated_at": "2026-12-22T00:58:04.319339+00:00",
+      "run_id": "50940044929",
+      "recommendations": [
+        {
+          "id": "ga4-no-data",
+          "priority": "medium",
+          "title": "Patikrinti GA4 įvykių rinkimą",
+          "evidence": "GA4 API grąžino tuščią rezultatą (no_data), o ne patvirtintą nulinę metriką.",
+          "next_action": "Patikrinti, ar po analitikos sutikimo siunčiami GA4 įvykiai ir ar matavimo ID susietas su property; tuščio atsakymo nelaikyti nuliu ar prieigos klaida.",
+          "status": "monitor"
+        },
+        {
+          "id": "search-visibility",
+          "priority": "medium",
+          "title": "Patikrinti Google paieškos matomumą",
+          "evidence": "Dviejuose naujausiuose prieinamuose Search Console laikotarpiuose parodymai ir paspaudimai buvo nuliniai.",
+          "next_action": "Patikrinti URL indeksavimo būseną, sitemap apdorojimą ir ar svarbiausi puslapiai prieinami Googlebot.",
+          "status": "monitor"
+        },
+        {
+          "id": "sitemap-processing",
+          "priority": "info",
+          "title": "Stebėti Google sitemap apdorojimą",
+          "evidence": "Search Console nurodo, kad sitemap dar laukia apdorojimo.",
+          "next_action": "Pakartotinai patikrinti kitame cikle; sitemap pakartotinai neteikti, jei jis jau pateiktas.",
+          "status": "monitor"
+        },
+        {
+          "id": "topic-rss-gaps",
+          "priority": "low",
+          "title": "Stebėti tuščias temų RSS užklausas",
+          "evidence": "Tuščių RSS temų užklausų: 3 iš 7.",
+          "next_action": "Patikrinti, ar tai laikinas Google News RSS rezultatų nebuvimas; nekurti temų paklausos išvadų iš šių skaičių.",
+          "status": "monitor"
+        }
+      ]
+    }
+  ]
+}

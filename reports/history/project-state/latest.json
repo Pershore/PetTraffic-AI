@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "project": "PetTraffic AI",
-  "generated_at": "2026-12-21T17:02:10.766356+00:00",
-  "run_id": "50852866419",
+  "generated_at": "2026-12-22T00:57:54.683888+00:00",
+  "run_id": "50940044929",
   "source_commit": "1e56c0b6f8cf1a805f0516f2253822dfd0568190",
-  "overall_status": "needs_attention",
+  "overall_status": "in_progress",
   "last_verified_stage": "Kasdienės automatizacijos ir Worker/D1 būklė patikrinta valdymo centro ataskaitoje.",
-  "next_action": "Spręsti pirmą aptiktą problemą: AI agentai + control-core atmintis (warning). AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.",
+  "next_action": "Tęsti laukiančių patikrų stebėseną: AI agentai + control-core atmintis.",
   "verified_processes": [
     {
       "name": "GA4, temų radaras ir svetainės stebėjimas",
@@ -33,8 +33,8 @@
       "name": "Centrinis valdymo centras",
       "state": "success",
       "detail": "Paskutinis paleidimas sėkmingas.",
-      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/50828374770",
-      "created_at": "2026-12-21T14:59:30Z"
+      "url": "https://github.com/Pershore/PetTraffic-AI/actions/runs/50852866419",
+      "created_at": "2026-12-21T17:01:40Z"
     },
     {
       "name": "Debesijos read-only užduočių vykdytojas",
@@ -46,25 +46,25 @@
     {
       "name": "Cloudflare Worker + D1",
       "state": "success",
-      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 2 min.",
+      "detail": "Worker API ir D1 veikia; svetainės heartbeat sėkmingas prieš 12 min.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }
   ],
-  "problems": [
+  "problems": [],
+  "pending_checks": [
     {
       "name": "AI agentai + control-core atmintis",
-      "state": "warning",
-      "detail": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.",
+      "state": "waiting",
+      "detail": "Paskutinis AI agentų ciklas dar neįvyko 13:20 Lietuvos laiku lange; laukiama šiandienos suplanuoto ciklo.",
       "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
       "created_at": null
     }
   ],
-  "pending_checks": [],
   "ai_agent_memory_check": {
     "name": "AI agentai + control-core atmintis",
-    "state": "warning",
-    "detail": "AI agentų ciklas ir atminties įrašymas baigti; rekomendacijų: 1; trūksta įrodymų: 4.",
+    "state": "waiting",
+    "detail": "Paskutinis AI agentų ciklas dar neįvyko 13:20 Lietuvos laiku lange; laukiama šiandienos suplanuoto ciklo.",
     "url": "https://pettraffic-control-api.pauliusgrubliauskis.workers.dev/health",
     "created_at": null
   },
@@ -92,12 +92,6 @@
       "priority": "low",
       "title": "Stebėti tuščias temų RSS užklausas",
       "next_action": "Patikrinti, ar tai laikinas Google News RSS rezultatų nebuvimas; nekurti temų paklausos išvadų iš šių skaičių."
-    },
-    {
-      "id": "automation-health",
-      "priority": "high",
-      "title": "Pašalinti automatizacijų būklės problemas",
-      "next_action": "Atidaryti centrinio valdymo GitHub įspėjimą ir taisyti konkretaus proceso klaidą."
     }
   ],
   "safety_boundaries": [
