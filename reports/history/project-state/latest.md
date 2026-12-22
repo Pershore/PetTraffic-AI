@@ -64,3 +64,13 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - **Kitas veiksmas:** perskaityti #51053439208 galutinį artefaktą, patikrinti visus griežtus AI laukus ir Daily-suite schedule problemą. Issue #145 palikti OPEN iki pilno recovery patvirtinimo.
 - **Greičio pagerėjimas:** NEMATUOTA; 67 s schedule ir 56 s workflow_dispatch nėra palyginami event tipai. Atskirų step laikai NEMATUOTA.
 - **Saugumas:** kodo / PR / produkcijos / Worker / D1 / DNS / secrets / ARO Vet pakeitimų nėra; mokamų paslaugų nenaudota.
+
+
+## Post-cycle Control Center patikra – 2026-12-22 14:08 LT
+
+- **ATLIKTA:** po 13:20 LT lango Control Center #51053439208 sėkmingas; artefaktas #17545255740 sukurtas 14:08:14 LT. Issue #145 bridge komentaras #7950215929 sėkmingai paleido ataskaitą.
+- **PATIKRINTA agreguotai:** Worker + D1 GERAI, heartbeat sėkmingas prieš 7 min. ataskaitos metu.
+- **LAUKIA:** AI ciklas / memory agreguotoje ataskaitoje baigtas, bet statusas ĮSPĖJIMAS; recommendation_count=1, evidence_gaps=4, recovery_confirmed=false. Trūksta run_date, started_at, status, ai_calls, error_code, control_core.status, memory_status ir D1 schema detalių; griežti AI kriterijai nepatvirtinti.
+- **LAUKIA:** content-review JSON statusas / report_json_status nepateiktas, todėl invalid_json klaidos pasikartojimo nustatyti negalima.
+- **NEVEIKIA:** šiandienos Daily-suite event=schedule nėra; workflow_dispatch fallback nėra cron įrodymas. Issue #145 lieka OPEN.
+- **Kitas veiksmas:** gauti pilną read-only Worker agent diagnostics artefaktą ir ištirti schedule trigerį. Nenaudoti rankinio AI vykdymo endpointų.
