@@ -52,3 +52,15 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-22 14:07 LT – papildomas patikimumo auditas
+
+- **PATIKRINTA:** main HEAD `1e56c0b6f8cf1a805f0516f2253822dfd0568190`; atviri PR 23. Naujausi #369/#368 DRAFT, #367/#366 OPEN.
+- **NEVEIKIA:** 2026-12-22 Daily-suite `event=schedule` nerastas; paskutinis schedule #50828033705 (2026-12-21 14:57:41Z, 67 s). Šiandienos fallback #51027102236 `workflow_dispatch` success (56 s), bet nėra cron įrodymas. Site-check ir Lighthouse paskutiniai schedule 2026-12-21 success (24 s / 206 s).
+- **PATIKRINTA:** šiandienos Control Center #51027407987 success (30 s) ir sync #51027304709 success (19 s), tačiau jų laikas 11:54 LT – prieš 13:20 AI ciklo langą. Artefaktas #17534146831: Worker/D1 GERAI, AI/memory waiting, `recovery_confirmed=false`.
+- **ATLIKTA:** issue #145 pridėtas tikslus `/pettraffic-run-control-center` komentaras ID 7950215929; bridge #51053398690 success.
+- **LAUKIA:** post-cycle Control Center #51053439208 pradėtas 14:07:49 LT, patikros metu dar vyksta. Šiandienos AI ciklo / D1 atminties / content-review JSON laukai nepatvirtinti. Jokio /v1/tasks ar rankinio AI vykdymo.
+- **Kitas veiksmas:** perskaityti #51053439208 galutinį artefaktą, patikrinti visus griežtus AI laukus ir Daily-suite schedule problemą. Issue #145 palikti OPEN iki pilno recovery patvirtinimo.
+- **Greičio pagerėjimas:** NEMATUOTA; 67 s schedule ir 56 s workflow_dispatch nėra palyginami event tipai. Atskirų step laikai NEMATUOTA.
+- **Saugumas:** kodo / PR / produkcijos / Worker / D1 / DNS / secrets / ARO Vet pakeitimų nėra; mokamų paslaugų nenaudota.
