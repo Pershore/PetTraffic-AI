@@ -2830,3 +2830,13 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Saugumas:** tik GitHub read-only diagnostika, vienas autorizuotas bridge komentaras ir istorijos atnaujinimas. Nekeista Worker/D1 produkcija, DNS, secrets, repository settings, ARO Vet, viešas turinys; nenaudotos mokamos paslaugos.
 - **Kitas žingsnis:** užbaigti #51053439208 ir perskaityti jo Control Center artefaktą; patikrinti šiandienos AI ciklo tikslius laukus ir content-review JSON statusą. Atskirai tirti, kodėl Daily-suite schedule nuo 2026-12-22 06:10Z neįvyko. Issue #145 palikti OPEN, kol Daily-suite schedule, Control Center po schedule, AI/D1 atmintis ir `recovery_confirmed=true` bus patvirtinti.
 - **Laiko apskaita:** aktyvus darbas ir atskirų step trukmės NEMATUOTA.
+
+
+### 2026-12-22 14:08 LT – post-cycle Control Center artefakto patvirtinimas
+
+- **ATLIKTA / PATIKRINTA:** po 13:20 LT lango Control Center #51053439208 (`workflow_dispatch`) sėkmingai baigtas 14:08:21 LT; artefaktas #17545255740 sukurtas 12:08:14Z (14:08:14 LT). Bridge #51053398690 success; #145 komentaras #7950215929 suveikė.
+- **Worker / D1 – PATIKRINTA tik agreguotu lygiu:** artefakte Worker + D1 = GERAI, heartbeat sėkmingas prieš 7 min. ataskaitos metu. Tai nėra tiesioginis /health readback.
+- **AI / atmintis – LAUKIA griežto patvirtinimo:** artefakte AI agentų ciklas ir atminties įrašymas baigti, bet būsena ĮSPĖJIMAS; recommendation_count=1, evidence_gaps=4, `recovery_confirmed=false`. Nėra `run_date`, `started_at`, `status`, `ai_calls`, `error_code`, `control_core.status`, `memory_status` ar D1 schemos 4/4 laukų. Todėl vartotojo kriterijai PATIKRINTA nesuteikiami.
+- **JSON klaida – LAUKIA:** šiame artefakte nėra content-review specialisto būsenos ar `report_json_status`; negalima patvirtinti, ar `content-review_model_output_invalid_json` pasikartojo.
+- **NEVEIKIA:** Daily-suite schedule šiandien vis dar nerastas; šiandienos fallback `workflow_dispatch` nėra cron įrodymas. Issue #145 paliktas OPEN.
+- **Kitas veiksmas:** kitame įprastame cikle gauti pilną read-only Worker agent diagnostics artefaktą, kuriame yra griežti orchestration / D1 / JSON laukai; atskirai tirti schedule trigerio neatitikimą. Jokių papildomų paleidimų ar produkcinių pakeitimų nedariau.
