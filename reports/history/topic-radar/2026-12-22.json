@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-22",
+  "snapshots": [
+    {
+      "run_id": "51027102236",
+      "generated_at": "2026-12-22T09:53:09.665435+00:00",
+      "source": "Google News RSS public headlines; not Google search volume",
+      "topic_counts": {
+        "kačių priežiūra": 7,
+        "šunų priežiūra": 7,
+        "augintinio sveikata veterinaras": 2,
+        "augintinių mityba": 2,
+        "augintinio ženklinimas registravimas Lietuva": 0,
+        "kačių dantų priežiūra": 0,
+        "šunų dantų priežiūra": 0
+      },
+      "unique_article_links": 17,
+      "empty_topic_checks": 3,
+      "total_topic_checks": 7
+    }
+  ]
+}
