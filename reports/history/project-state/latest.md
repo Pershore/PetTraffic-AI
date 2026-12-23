@@ -51,3 +51,14 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-23 14:54 LT – naujausia patikros eiga
+
+- **PATIKRINTA:** `main` HEAD `a24c087b7a1632434870853274351631a14ab999`; atviri PR 23; naujausias site-check schedule #51334179769 success, 21 s.
+- **NEVEIKIA:** šiandien Daily-suite `event=schedule` nerastas. Paskutinis patvirtintas schedule #51074471491 (2026-12-22), 50 s. Šiandienos fallback #51311371120 buvo `workflow_dispatch`, success, 48 s – cron neatstoja.
+- **PATIKRINTA:** sync #51311531738 success, 21 s; Control Center #51311627989 success, 27 s; jo artefaktas #17653002258 sukurtas 10:39:24Z, prieš 13:20 LT. Worker/D1 tik agreguotai GERAI; AI būsena waiting, `recovery_confirmed=false`; griežti orchestration / memory / schema laukai nepateikti.
+- **ATLIKTA:** po 13:20 LT ir be sėkmingo Control Center run per paskutines 60 min. prie issue #145 pridėtas tikslus `/pettraffic-run-control-center` komentaras #7993331275. Bridge #51337237670 patikros metu QUEUED.
+- **LAUKIA:** naujas post-cycle Control Center / Worker diagnostics artefaktas; šiandienos AI kriterijai ir `content-review_model_output_invalid_json` būsena dar nepatvirtinti.
+- **Kitas veiksmas:** stebėti #51337237670 ir tikrinti jo sukeltą workflow grandinę. Issue #145 palikti OPEN.
+- **Saugumo ribos:** jokio kodo, PR, produkcijos, Worker/D1, DNS, secrets, ARO Vet ar mokamų paslaugų pakeitimo.
