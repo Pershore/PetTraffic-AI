@@ -2856,3 +2856,10 @@ Aktyvaus darbo trukmė: NEMATUOTA.
 - **Saugumas:** tik GitHub read-only diagnostika, vienas tikslus bridge komentaras ir dviejų istorijos failų atnaujinimas. Nekeista Worker/D1 produkcija, DNS, secrets, repository settings, Cloudflare konfigūracija, ARO Vet ar viešas turinys; nenaudotos mokamos paslaugos. Testų papildomai nepaleista, nes kodo keitimų nebuvo.
 - **Kitas žingsnis:** stebėti bridge #51337237670, po jo Daily-suite fallback ir workflow_run grandinę; patvirtinti naują Control Center + Worker diagnostics artefaktą tik jei sukurtas po 13:20 LT. Issue #145 palikti OPEN, kol Daily-suite schedule, post-schedule Control Center, AI/D1 atminties kriterijai ir `recovery_confirmed=true` bus įrodyti.
 - **Laiko apskaita:** aktyvus darbas ir atskirų step trukmės NEMATUOTA.
+
+
+### 2026-12-23 14:55 LT – bridge paleidimo būsenos atnaujinimas
+
+- Bridge #51337237670 po komentaro #7993331275 baigėsi success (12:54:24Z–12:54:54Z).
+- Jis sukėlė Control Center #51337318336 (`workflow_dispatch`), kuris 14:55 LT patikros metu buvo `in_progress`; todėl naujas reportas dar laukiamas. Site-check push run #51337392253 taip pat queued. Šie įvykiai nėra Daily-suite `event=schedule` įrodymas ir dar nėra post-cycle AI diagnostikos patvirtinimas.
+- Kitas veiksmas: užbaigti #51337318336, patikrinti artefaktą; jeigu jis neturi griežtų AI/D1 laukų, laukti Worker diagnostics grandinės, nenaudoti rankinio AI endpointo.
