@@ -99,6 +99,18 @@ class ControlDashboardTests(unittest.TestCase):
         self.assertNotIn('method:"POST"', script)
         self.assertNotIn("createWorkflowDispatch", script)
 
+    def test_task_api_status_matches_oidc_protected_runtime(self):
+        html = DASHBOARD.read_text(encoding="utf-8")
+        docs = (ROOT / "docs" / "CONTROL_CENTER_DASHBOARD.md").read_text(encoding="utf-8")
+        self.assertIn("TASK_API_ENABLED", docs)
+        self.assertIn("galiojančiu GitHub OIDC vaidmeniu", html)
+        self.assertIn("401 be autentifikacijos", html)
+        self.assertNotIn("503 task_api_not_enabled", html)
+        self.assertNotIn("užduočių API išjungta", html)
+        self.assertIn("atskiroms GitHub OIDC tapatybėms", html)
+        self.assertIn("reikalauja atskiros trumpalaikės GitHub OIDC tapatybės", docs)
+        self.assertIn("HTTP 401", docs)
+
     def test_dashboard_contains_no_secret_values_or_secret_headers(self):
         combined = DASHBOARD.read_text(encoding="utf-8") + SCRIPT.read_text(encoding="utf-8")
         self.assertNotRegex(combined, re.compile(r"\bAI\b"))
