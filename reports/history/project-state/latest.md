@@ -64,3 +64,10 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - Control Center archyvavimo žingsnis success; ankstesnis 2026-12-23 ref-lock konfliktas šiandien nepasikartojo. Lighthouse paskutinis savaitinis schedule #50852166813 (2026-12-21), 206 s.
 - Naujų kodo pakeitimų ar PR nėra. Nekeista produkcija, Worker/D1, DNS, secrets, repository settings, ARO Vet ar viešas turinys; mokamų paslaugų nenaudota.
 - Kitas veiksmas: patvirtinti kitą tikrą Daily-suite schedule; jeigu jis vėl praleidžiamas, administraciniu būdu patikrinti schedule aktoriaus paskyros būseną. Po tikro schedule patvirtinti Worker diagnostics, D1 atmintį, AI penkis kvietimus ir JSON validumą. Issue #145 palikti OPEN.
+
+
+## 2026-12-25 14:45 LT – po darbo žurnalo įrašo push patikra
+
+- Main darbo žurnalo atnaujinimas sukūrė Site-check `event=push` run #51787152558; jis baigėsi success per 37 s (12:45:16Z–12:45:53Z). Visi JavaScript, HTML/SEO/sitemap, compile, topic-radar ir analytics testų žingsniai success.
+- Tai dar vienas realus dokumentacijos pakeitimo sukeltas Site-check paleidimas. Atviras PR #301 siūlo `paths-ignore` tik docs/reports/Markdown failams, bet jo šaka pasenusi 53 commitais, todėl šiuo metu PARUOŠTA tik kaip optimizacijos kandidatas; atnaujinimo / merge neatlikau. PR #301 apraše istorinis baseline – 285 runner sekundės per 19 docs-only push; šio ciklo run-level 37 s yra papildomas matavimas, bet ne runner-only laikas.
+- Jokio naujo kodo ar produkcijos pakeitimo neatlikta. Kitas veiksmas – atnaujinti PR #301 šaką nuo naujausio main ir paleisti pilną CI tik atskirame review cikle; PR nejungti automatiškai.
