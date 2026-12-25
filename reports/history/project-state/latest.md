@@ -52,3 +52,15 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2026-12-25 14:42 LT – papildoma post-cycle patikra
+
+- Main HEAD: `e67f022786ca5c73f4f86766e75670bf99241d3c`; atviri PR: 24 (#370 dokumentavimo PR, nejungtas).
+- Daily-suite workflow aktyvus, cron `10 6,8,10,11 * * *` UTC, tačiau šiandienos `event=schedule` run nėra. Paskutinis schedule #51597062129 (2026-12-24 13:42:09Z), 62 s. Šiandienos owner fallback #51769134089 `workflow_dispatch` success, 50 s; analytics/topic-radar/live-check success; D1 snapshot sync #51769261418 success, 32 s. Fallback nėra cron įrodymas.
+- Site-check schedule #51785727418 success, 17 s; vakar #51587767744 success, 30 s. Run-level skirtumas -13 s, be priežastinio optimizacijos įrodymo.
+- Po 13:20 LT reporto nebuvimo issue #145 pridėtas tikslus `/pettraffic-run-control-center` komentaras #8066509280. Bridge #51786904442 success; Control Center #51786930097 success, 30 s; artifact #17848577775 (12:43:48Z).
+- Artefaktas: Worker/D1 agreguota būsena success, heartbeat prieš 13 min.; AI warning, evidence_gaps=4, recommendation_count=1, `recovery_confirmed=false`. Trūksta šiandienos orchestration run_date/started_at/status/ai_calls/error_code, control_core.status, memory_status ir D1 schema 4/4. Todėl AI ciklas LAUKIA / NEPATVIRTINTAS. Content-review JSON statuso artefakte nėra – šiandienos invalid_json būsena LAUKIA.
+- Control Center archyvavimo žingsnis success; ankstesnis 2026-12-23 ref-lock konfliktas šiandien nepasikartojo. Lighthouse paskutinis savaitinis schedule #50852166813 (2026-12-21), 206 s.
+- Naujų kodo pakeitimų ar PR nėra. Nekeista produkcija, Worker/D1, DNS, secrets, repository settings, ARO Vet ar viešas turinys; mokamų paslaugų nenaudota.
+- Kitas veiksmas: patvirtinti kitą tikrą Daily-suite schedule; jeigu jis vėl praleidžiamas, administraciniu būdu patikrinti schedule aktoriaus paskyros būseną. Po tikro schedule patvirtinti Worker diagnostics, D1 atmintį, AI penkis kvietimus ir JSON validumą. Issue #145 palikti OPEN.
