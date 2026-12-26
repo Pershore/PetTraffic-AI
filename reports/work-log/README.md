@@ -16,6 +16,20 @@ Paskirtis: fiksuoti atliktus darbus, jų trukmę, patikrinimus ir sprendimus, ka
 
 ## Darbo įrašai
 
+### 2026-12-26 – kasdienis koordinatoriaus auditas (aktyvaus darbo laikas neatskirtas)
+
+- Privalomas startas PATIKRINTA: perskaityti AGENTS.md, SESSION_START.md, PROJECT_MEMORY.md, naujausią automation-history project-state/latest.md, work-log ir naujausią handover (2026-12-08). Main HEAD `e1ec515f405953c1b77083b3ebb76051f3095f72`.
+- Daily-suite schedule šiandien iki 09:54 UTC nebuvo. Po 60 min. grace patikrintas saugus bridge ir šiandienos run nebuvimas; pridėtas vienas /pettraffic-run-daily-suite komentaras #145 (8090208379). Bridge #51931166695 success; fallback Daily-suite #51931205769 success, analytics/topic-radar/live-check visi success. Manual fallback nėra schedule įrodymas ir neatveria Worker AI vartų.
+- Daily-suite D1 sync #51931329268 success; loguose du privacy-filtered event write/readback patvirtinimai. Control Center #51931381022 success, artifact #17905213171; jo D1 sync #51931435183 success, taip pat du write/readback patvirtinimai. Bridge užbaigtas success. Issue #145 paliktas open.
+- Worker /health 09:45:12Z: API/D1/schema connected, heartbeat site 200. Naujausias AI ciklas 2026-12-25 completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 spragos. 2026-12-26 13:20 LT ciklas šio audito metu dar LAUKIA.
+- Live: homepage, 4 gidai, about/privacy, robots, sitemap, 404 content patikrinti. Keturi gidai turi canonical/title/meta/OG/JSON-LD; sitemap turi 4 gidus. Homepage komercinio turinio nerasta; analytics įkeliamas tik po consent. About/privacy dar mini komercinį turinį ir click tracking; PR #366 taiso šį tekstą, bet PR senos bazės ir nesujungtas.
+- Analytics artifact: GA4 2026-12-19–25 no_data; GSC 2026-12-17–23 0 parodymų/0 paspaudimų, nėra query/page eilučių, sitemap pending, URL inspection nepatvirtinta. RSS temų radaras 18 unikalių antraščių, 2/7 temų be rezultatų; tai nėra search volume.
+- Lighthouse #50852166813 (2026-12-21 schedule), 10 HTML/JSON reportų. Mobile LCP regresijos prieš 2026-12-15: cat-diarrhea 2.39→4.61 s, cat-emergency 2.62→5.54 s, vet-visit 2.55→7.55 s; LCP image load 89–93%. Home mobile TBT 629→355 ms, CLS 0; dog-diarrhea LCP ~2.5 s. Kodo nekeista, nes reikia tikslinio image payload patikrinimo ir pakartotinio Lighthouse.
+- Main commit turi sėkmingą Cloudflare Pages check ir site-check 2026-12-25; šiandien fallback live-check success. Šios dienos production deployment ID atskirai nepatvirtinta.
+- Jokio merge, Worker deploy, production konfigūracijos, DNS, secrets, permissions, billing ar viešo turinio pakeitimo.
+- Kitas žingsnis: po 13:20 LT patikrinti vieną tos dienos AI ciklą; tada spręsti mobile LCP vaizdų dydį ir PR #366 bazės atnaujinimą.
+
+
 ### 2026-12-20 – papildomas taisymų ciklas (aktyvaus darbo laikas NEMATUOTA)
 
 - **Privalomas startas – PATIKRINTA:** perskaitytas `reports/history/project-state/latest.md` iš `automation-history` (prieš rašymą SHA bus atnaujintas pagal dabartinę versiją), tada `reports/work-log/README.md` iš `main`. Šakų atskyrimas išlaikytas.
