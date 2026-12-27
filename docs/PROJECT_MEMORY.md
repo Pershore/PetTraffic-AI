@@ -1,3 +1,16 @@
+## 2026-12-27 kasdienis auditas ir owner-bridge fallback
+
+- Main HEAD: `aa5b9c35396aeb7093f46ce5cf299a2e5860a3c7`. Naujausias automatinis Control Center snapshot: run #52093119544, generated_at `2026-12-27T10:12:27.839482Z`; automation-history latest.md/json atnaujinti workflow, rankiniu būdu nekeisti.
+- **Daily-suite schedule – NEVEIKIA / fallback ATLIKTA:** 2026-12-27 po 60 min. grace nėra event=schedule. Patikrintas main dispatch bridge; vienas savininko komentaras #145 `/pettraffic-run-daily-suite` (8117695521). Bridge #52092891026 success, fallback #52092953636 success, visi 3 job'ai success. Fallback workflow_dispatch nėra schedule įrodymas.
+- **D1 / Control Center – PATIKRINTA:** Daily-suite sync #52093060079 success, du privatumo filtruotų įvykių write/readback; Control Center #52093119544 success, artifact #17969826246; CC sync #52093201613 success, D1 write/readback. Issue #145 lieka open.
+- **Worker / AI – LAUKIA:** /health 2026-12-27T10:00:12.949Z rodo D1/schema connected, heartbeat 200. Naujausias AI run 2026-12-26 completed / 5 calls / error_code null, bet Control Core needs_evidence / 4 gaps; analytics ir content-review needs_evidence. 2026-12-27 13:20 LT ciklas dar laukia.
+- **Live Pages – PATIKRINTA:** homepage, 4 pagrindiniai gidai, about/privacy 200; robots/sitemap 200; unknown URL 404. Live-check 12 vidinių URL ir 20 permanent redirects success. Sitemap turi 7 URL; keturi gidai turi canonical/title/meta/OG/JSON-LD. Favicon source site/favicon.svg yra main, homepage jį nurodo.
+- **Viešos politikos neatitiktis – PATIKRINTA:** homepage neturi ARO Vet / komercinio turinio, bet About vis dar sako, kad svetainėje gali būti komercinio turinio / prekių kortelių, o Privacy dar aprašo komercinių produktų click tracking. Current-main PR #372 (70bce361) perkelia tą pačią pataisą su regresijos testu; Cloudflare Pages preview ir CI success, 176 testai success. PR #366 uždarytas kaip superseded. PR #372 ne merge; viešas turinys laukia atskiro patvirtinimo.
+- **Analytics – PATIKRINTA, riboti duomenys:** GA4 2026-12-19–25 no_data (tuščios API rows, ne nulis); GSC 2026-12-17–23 0 parodymų / 0 paspaudimų, query/page rows nėra, sitemap pending, URL Inspection nežinoma.
+- **Lighthouse – PATIKRINTA istoriškai:** paskutinis schedule #50852166813 (2026-12-21), 10 HTML/JSON. Mobile LCP home 1.81 s, cat-diarrhea 4.61 s, cat-emergency 5.54 s, dog-diarrhea 2.49 s, vet-visit 7.55 s; CLS 0, article TBT 0. Kitas schedule 2026-12-28; LCP image transfer optimizacija tik po matavimo.
+- **Kitas prioritetas:** 13:20 LT patikrinti vienintelį dienos AI ciklą ir to paties ciklo D1/memory readback; po to patikrinti 14:00 verifier. Toliau tikrinti tikrus schedule įvykius ir PR #372 sprendimą.
+
+---
 ## 2026-12-26 patikimumo, produkcijos ir greičio auditas
 
 - Main HEAD: `e1ec515f405953c1b77083b3ebb76051f3095f72`. Naujausias patikimas automatinis Control Center snapshot: run `51931381022`, generated_at `2026-12-26T09:58:00Z`; automation-history latest.md atnaujintas automatiškai. Atvirų PR – 24; PR #370 dokumentacija turi sėkmingą site-check ir Cloudflare Pages preview, bet base pasenęs / mergeable=false.
