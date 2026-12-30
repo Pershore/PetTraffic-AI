@@ -16,6 +16,20 @@ Paskirtis: fiksuoti atliktus darbus, jų trukmę, patikrinimus ir sprendimus, ka
 
 ## Darbo įrašai
 
+### 2026-12-30 12:41–12:46 LT – kasdienis Pet traffic koordinatoriaus auditas
+
+- Privalomas startas PATIKRINTA: perskaityti AGENTS.md, docs/SESSION_START.md, docs/PROJECT_MEMORY.md, reports/work-log/README.md, naujausią main handover ir automation-history project-state/latest.md. Main HEAD prieš darbą 8576ed9845c2137b1c5d628638d9880debeeb4d2.
+- Daily-suite schedule NEVEIKIA / owner fallback ATLIKTA: 2026-12-30 po 60 min. grace nėra event=schedule. Patikrintas aktyvus dispatch bridge; pridėtas vienas tikslus #145 komentaras /pettraffic-run-daily-suite (8218257495). Bridge #52733146004 success; fallback #52733182772 success, analytics/topic-radar/live-check visi success. Artefaktai #18233742318 ir #18233622927. Fallback nėra schedule įrodymas ir neatveria Worker AI vartų.
+- D1 / Control Center PATIKRINTA: Daily-suite sync #52733321930 success, du privatumo filtruoti D1 write/readback. Control Center #52733461830 success, artifact #18233770982; jo sync #52733542011 success, taip pat du D1 write/readback. Bridge success. automation-history latest.md automatiškai atnaujintas pagal CC run #52733461830; rankiniu būdu neliestas.
+- Worker / AI LAUKIA: audito metu dar nebuvo 13:20 LT. Control Center health suvestinė nurodė Worker API/D1 ir site heartbeat success, AI ciklą waiting. Po 13:20 būtina vieną kartą tikrinti /health ir to paties ciklo specialistų / Control Core / D1 readback; jokio rankinio AI ciklo.
+- Gyva svetainė PATIKRINTA: homepage, 4 pagrindiniai gidai, about/privacy HTTP 200; robots/sitemap 200; neegzistuojantis URL 404. Sitemap 7 URL; homepage nuorodos į visus 4 gidus. Homepage meta/canonical/OG/WebSite JSON-LD; gidų Article/Breadcrumb JSON-LD, canonical/title/description/OG. Viewport meta yra. Favicon nuoroda yra, bet SVG turinio Firecrawl neparsina. Main site.js consent logika: GA4 tik po accepted; rejected pašalina analitikos slapukus. Interaktyvus bannerio click-through šiame audite nebuvo automatizuotai patikrintas.
+- Viešos politikos neatitiktis PATIKRINTA: live About dar mini galimą komercinį turinį / prekių korteles, live Privacy – komercinių produktų click tracking. PR #372 open, 3 commitais behind / 2 ahead; viešo teksto pakeitimui reikia atskiro vartotojo patvirtinimo, todėl merge neatliktas.
+- Analytics PATIKRINTA, riboti duomenys: GA4 2026-12-23–29 no_data (ne nulis). GSC 2026-12-21–27 0 parodymų/paspaudimų, nėra query/page eilučių, sitemap pateiktas ir laukia apdorojimo, URL inspection nežinoma. RSS temų radaras 22 unikalios nuorodos, ne search volume.
+- Lighthouse PATIKRINTA: #52352712544 schedule 2026-12-28, artifact #18074312462 su 10 HTML/JSON reportų. Prieš 12-21: homepage LCP 1.81→1.73 s, TBT 355→456 ms, CLS 0; cat diarrhea 4.61→2.48 s; cat emergency 5.54→2.66 s; dog diarrhea 2.49→2.65 s; vet visit 7.55→2.34 s. Homepage performance 91→88, mobile long tasks 547/156/112 ms. Kodo nekeista.
+- Main / deploy PATIKRINTA: latest 100 Actions runs be failure; site-check #52535305259 success, Cloudflare Pages commit check success, deployment ID e4f4f49f-f9f8-4741-b2d4-c703374d0e0e; live URL patikrintas.
+- Saugumas: tik vienas #145 owner bridge komentaras; jokio main merge, production config, Worker/D1 pakeitimo, DNS, secrets, permissions, billing, ARO Vet ar viešo turinio pakeitimo. Kodo testai šiame audite nepaleisti, nes kodas nekeistas; esamų Actions patikros success.
+- Kitas veiksmas: po 13:20 LT vieną kartą tikrinti AI ciklą ir D1 readback; po to 14:00 verifier. Issue #145 palikti open, kol pilni AI įrodymai bus patvirtinti.
+
 ### 2026-12-27 12:09–12:17 LT – kasdienis Pet traffic koordinatoriaus auditas
 
 - **Privalomas startas – PATIKRINTA:** perskaityti AGENTS.md, docs/SESSION_START.md, docs/PROJECT_MEMORY.md, reports/work-log/README.md iš main, naujausią main handover ir automation-history project-state/latest.md. Main HEAD `aa5b9c35396aeb7093f46ce5cf299a2e5860a3c7`; automation-history latest snapshot automatiškai atnaujintas Control Center run #52093119544, generated_at `2026-12-27T10:12:27.839482Z`.
