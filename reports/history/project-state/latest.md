@@ -52,3 +52,13 @@ Spręsti pirmą aptiktą problemą: GA4, temų radaras ir svetainės stebėjimas
 - AI rekomendacijos yra patariamosios; modelio išvestys nesuteikia vykdymo teisių.
 
 > Tik agreguotos procesų būsenos ir rekomendacijų santrauka; be lankytojų lygmens duomenų, žalių paieškos užklausų ar paslapčių.
+
+
+## 2027-01-01 post-cycle audit papildymas
+
+- **PATIKRINTA:** Daily-suite fallback #53121330317 success (66 s), tačiau šiandien nėra `event=schedule`; paskutinis schedule #52980724479 (2026-12-31, 51 s). Dabartinio daily-suite cron failo SHA `28517f9cbde800879854af332381c5e805afec31`, cron `10 6,8,10,11 * * *`; ankstesnio schedule timestamp ir dabartinio cron laiko neatitikimas dar neišaiškintas.
+- **PATIKRINTA:** post-cycle bridge comment #8281061550; bridge #53138931712 success; Control Center #53138947743 success (26 s), artifact #18401537841. Worker API/D1 ir heartbeat agreguotai success; AI + memory agreguotai completed, bet 5 evidence gaps ir `recovery_confirmed=false`.
+- **LAUKIA:** 2027-01-01 AI ciklo griežtam patvirtinimui nėra tikslių run_date/started_at/status/ai_calls/error_code, D1 schema 4/4 ir memory_status laukų. Nenaudotas rankinis agentų endpointas.
+- **PATIKRINTA – paskutinis detalus ciklas 2026-12-31:** run #52980910635, artifact #18336336619; started_at 13:20:24 LT, completed, 5 AI calls, null error, D1 schema 4/4, memory present. Technical-SEO `invalid_json/model_output_incomplete_json`; coordinator `needs_evidence`, 6 spragos, 1 rekomendacija.
+- **ATLIKTA:** darbo žurnalas atnaujintas `main` commit `72af13553bda424bc06457cf2f170cc0cea28245`. Nekeista produkcija, Worker/D1, DNS, secrets ar viešas turinys; PR nejungti.
+- **Kitas veiksmas:** ištirti Daily-suite cron ir laiko neatitikimą; gauti sausio 1 d. read-only Worker agent diagnostics. Issue #145 lieka OPEN.
