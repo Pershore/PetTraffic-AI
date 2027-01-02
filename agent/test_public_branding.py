@@ -17,6 +17,17 @@ class PublicBrandingPolicyTests(unittest.TestCase):
         self.assertNotIn("data-commercial-outbound", content)
         self.assertNotIn("commercial_outbound_click", content)
 
+    def test_about_and_privacy_pages_match_noncommercial_policy(self):
+        about = (ROOT / "about.html").read_text(encoding="utf-8").lower()
+        privacy = (ROOT / "privacy.html").read_text(encoding="utf-8").lower()
+        for content in (about, privacy):
+            self.assertNotIn("komercinio turinio", content)
+            self.assertNotIn("prekių kortelės", content)
+            self.assertNotIn("komercinius prekių pasiūlymus", content)
+            self.assertNotIn("commercial_outbound_click", content)
+        self.assertIn("nėra reklamos", about)
+        self.assertIn("nėra komercinių prekių pasiūlymų", privacy)
+
     def test_commercial_landing_page_is_removed(self):
         self.assertFalse((ROOT / "rekomenduojamos-prekes.html").exists())
 
